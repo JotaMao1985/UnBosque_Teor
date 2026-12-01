@@ -66,12 +66,12 @@ El Censo Agrícola de EE. UU.: **3 078 condados**, con datos de 1982, 1987 y 19
 300 condados de **una sola urna**. Sirve de contraste.
 :::
 
-`acres92`: acres dedicados a fincas en 1992 (el material la llama «superficie sembrada»).
+`acres92`: acres dedicados a fincas en 1992 (el material la llama «superficie agrícola»).
 
 ???
 **Qué ilustra:** es la población de todo el capítulo. **De dónde sale:** Lohr, 3.ª ed., Ej. 2.6 (`agpop.csv`: el Census of Agriculture de EE. UU., N = 3 078 condados y equivalentes, datos de 1982, 1987 y 1992), Ej. 2.6 también para `agsrs.csv` (MAS de 300) y Ej. 3.2 para `agstrat.csv` (un MAS en cada una de las cuatro regiones, cerca del 10 % de cada una). **Por qué importa:** como `agpop` es un censo, cada estimación se puede contrastar con la verdad, cosa que en una encuesta real nunca pasa. Salvedad: 19 condados traen `acres92 = −99` (código de faltante); por decisión del capítulo 2, la «verdad» del material es la del marco completo con esos códigos (media 306 677, frente a 308 582 con solo los válidos).
 
-Sobre el nombre de la variable: Lohr define `acres92` como los acres dedicados a fincas («acres devoted to farms»); el material la llama «superficie sembrada» desde el capítulo 1. Decirlo de palabra una vez.
+Sobre el nombre de la variable: Lohr define `acres92` como los acres dedicados a fincas («acres devoted to farms»); el material la llama «superficie agrícola». No es la superficie sembrada: decirlo de palabra una vez.
 
 **Transición:** ¿qué tan distintas son las regiones? La gráfica siguiente.
 
