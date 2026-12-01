@@ -10389,4 +10389,4 @@ Javier: «Antes lo pequeño». Son los pendientes menores del cap. 1 y lo que de
   - En el navegador, por HTTP: el recuadro del M3 con el nombre y la sigla, las citas «(DANE, 2019, p. 3)», el pie sin
     editora, y el mazo del cap. 4 carga sus 43 láminas sin errores.
 
-**Sin commit.**
+**Commit `89c3b77`** (12 rutas por su nombre); en `origin/main` el 30 nov (`f0cd54b..89c3b77`). **Publicado** («Publica ahora»): `gh-pages` `21fd356..278370a`, árbol idéntico a `89c3b77:sitio`, Pages `built 278370a`; el cap. 1 y el mazo del cap. 4 en vivo, idénticos byte a byte.
