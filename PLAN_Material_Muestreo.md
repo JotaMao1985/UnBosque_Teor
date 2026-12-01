@@ -10390,3 +10390,48 @@ Javier: «Antes lo pequeño». Son los pendientes menores del cap. 1 y lo que de
     editora, y el mazo del cap. 4 carga sus 43 láminas sin errores.
 
 **Commit `89c3b77`** (12 rutas por su nombre); en `origin/main` el 30 nov (`f0cd54b..89c3b77`). **Publicado** («Publica ahora»): `gh-pages` `21fd356..278370a`, árbol idéntico a `89c3b77:sitio`, Pages `built 278370a`; el cap. 1 y el mazo del cap. 4 en vivo, idénticos byte a byte.
+
+### T7.163 — Las citas del capítulo 2, al sistema verificado (2026-12-01)
+
+Javier: «Sí, el cap. 2». Es el primer capítulo, después del 1, que pasa sus citas al sistema de la Fase GD: marcadas, con
+su afirmación en el registro, leídas en el ejemplar por un FU independiente y con el pie generado.
+
+- **Las seis citas** estaban escritas a mano en las listas de lecturas del M2 y del M11.
+  - **Cuatro con localizador**, cada una con su `data-afirma` y su entrada en `bibliografia/contraste/cap2.yml`, que
+    es nuevo:
+    - c2-m2-01: Gutiérrez, cap. 2.
+    - c2-m2-02: Lohr 2022, §2.2.
+    - c2-m11-01: Lohr 2022, cap. 2.
+    - c2-m11-02: Gutiérrez, caps. 2 y 3.
+  - **Dos sin ejemplar**, como lecturas recomendadas sin localizador:
+    - Särndal et al. (1992): antes decía «secciones 2.2 a 2.8», un localizador sin ejemplar (L4).
+    - Lumley (2004), el artículo que presenta el paquete `survey`, igual que en el cap. 1; antes era la documentación
+      del paquete, sin ficha en el catálogo.
+- **Lo que corrigió el FU** (Sonnet, contexto limpio; tres rondas de relectura):
+  - **c2-m2-02.** La línea remitía a la §2.1 de Lohr, pero la §2.1 es «Types of Probability Samples». El marco está
+    en la §2.2, «Framework for Probability Sampling»: $P(\mathcal{S})$ y $\pi_i$, sin probabilidades de inclusión
+    conjuntas. Ahora dice §2.2 y solo eso.
+  - **c2-m11-02.** Era una sola cita «cap. 2; cap. 3», y el auditor exige que cada localizador case con su pasaje. Se
+    partió en dos citas: el marco y Horvitz–Thompson en el cap. 2; el MAS y el Bernoulli en el cap. 3.
+  - **«Con las demostraciones completas»**, en c2-m2-01 y c2-m11-02, era fuerte: algunas pruebas del cap. 2 solo se
+    esbozan. Ahora dice «con sus demostraciones».
+  - Resultado: las cuatro afirmaciones respaldadas. Los once pasajes se rehicieron con `--pasaje`.
+- **Pie generado.**
+  - `genera_referencias.py --pie cap2` escribe `ensamblado/modulos/cap2/pie_referencias.html`.
+  - `ensambla_cap2.py` lo aplica con `pie_referencias.aplica()`, como el cap. 1.
+  - El pie lista solo las cuatro obras citadas. Ya no sale Cochran (1977), que el pie común traía y el capítulo no
+    citaba (L7).
+- **Línea base de citas.** `--anota` retiró lo arreglado: 230 → 224 citas sin marcar y 124 → 122 defectos. La fila
+  del cap. 2 queda vacía.
+- **Verificación:**
+  - Citas: `--cierre 2` y `--cierre 1` limpios, arnés 71/71, `--comprobar` sin cambios, `uso_fuentes.json`
+    regenerado.
+  - El cap. 2 da el mismo archivo en dos pasadas (`7f48f5c1…`).
+  - Cifras y código: `verifica_bloques --todos --prosa` con 0 cifras sin respaldo y 0 LaTeX con barra simple. El
+    código arranca en las 13 páginas y el cotejo da 0 desajustadas.
+  - Referencias: 600 resueltas. Las 4 nuevas eran la misma remisión «módulos 1 a 4», con su texto cambiado; se
+    revisaron y se anotaron.
+  - En el navegador, por HTTP: las siete citas del cap. 2 enlazan con su entrada del pie (cuatro obras), sin errores
+    de KaTeX ni de consola. A 393 px, el ancho que dio la emulación, el documento no desborda.
+
+**Sin commit.**

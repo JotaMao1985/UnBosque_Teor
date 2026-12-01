@@ -1,8 +1,6 @@
 {
  "_leeme": "Línea base con trinquete de precalculo/verifica_citas.py: las citas escritas a mano que el material ya traía y sus defectos conocidos. Solo puede encoger. No se edita a mano: `--anota` retira lo arreglado y `--anota --admite` añade lo nuevo, después de revisarlo.",
  "defectos": {
-  "capitulo-2|M11|193305fbcd|L4|sarndal-1992|localizador": "[L4] «sarndal-1992» no tiene ejemplar registrado y se cita con localizador (§2.2, §2.8)",
-  "capitulo-2|pie|L7|sobra|cochran-1977": "[L7] «cochran-1977» está en el pie y la página no la cita",
   "capitulo-3|M10|463080011a|L2|gutierrez-estrategias|gutierrez2016estrategias cap. 17": "[L2] «cap. 17» no existe en «gutierrez2016estrategias»",
   "capitulo-3|M10|62659501af|L3|lohr|2.ª ed.": "[L3] cita la 2.ª ed. de Lohr, de la que no hay ejemplar (§3.4); 1 de 1 existen con ese número en la 1.ª",
   "capitulo-3|M10|9289613a96|L4|sarndal-1992|localizador": "[L4] «sarndal-1992» no tiene ejemplar registrado y se cita con localizador (cap. 5, cap. 6)",
@@ -127,12 +125,6 @@
   "muestreo/index|pie|L7|sobra|sarndal1992model": "[L7] «sarndal1992model» está en el pie y la página no la cita"
  },
  "sin_marcar": {
-  "capitulo-2|M11|193305fbcd": "Särndal, Swensson y Wretman (1992). Model Assisted Survey Sampling , secciones 2.2 a 2.8 — la fuente de la not",
-  "capitulo-2|M11|c935850623": "Lumley, T. survey: Analysis of Complex Survey Samples — la documentación del paquete , en particular la viñeta",
-  "capitulo-2|M11|de294130b1": "Gutiérrez, H.A. Estrategias de muestreo , capítulos 2 y 3 — el marco $p(s)$, $\\pi_k$, $\\pi_{kl}$ y Horvitz–Tho",
-  "capitulo-2|M11|f122acc038": "Lohr, S.L. (2022). Sampling: Design and Analysis (3.ª ed.), capítulo 2 completo — el MAS, los intervalos, el t",
-  "capitulo-2|M2|1d7fec885c": "Lohr, Sampling: Design and Analysis (3.ª ed.), sección 2.1 — el mismo marco con la notación del texto guía.",
-  "capitulo-2|M2|f3cae4c859": "Gutiérrez, Estrategias de muestreo , capítulo 2 — la construcción de $p(s)$, $\\pi_k$ y $\\pi_{kl}$ con más deta",
   "capitulo-3|M10|463080011a": "Gutiérrez, Estrategias de muestreo , capítulo 17 — el enfoque asistido por modelos desarrollado en general.",
   "capitulo-3|M10|62659501af": "Lohr, sección 3.4 (2.ª ed.) o 4.6 (3.ª ed.) — modelos para la razón y la regresión, y el análisis basado en mo",
   "capitulo-3|M10|9289613a96": "Särndal, Swensson y Wretman (1992), capítulos 5 y 6 — la referencia canónica del enfoque asistido por modelos ",

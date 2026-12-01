@@ -1,0 +1,123 @@
+# Registro de contraste del capítulo 2 (diseño muestral, MAS y sistemático).
+# Qué es cada campo: precalculo/_contraste.py. Lo valida precalculo/verifica_citas.py.
+#
+# MIGRACIÓN (2026-12-01, T7.163). Las seis citas del capítulo eran texto escrito a mano en dos
+# listas de lecturas (M2 y M11). Pasan a citas marcadas: las cuatro con localizador llevan aquí su
+# afirmación; las dos sin ejemplar en el curso (Särndal et al., 1992; Lumley, 2004) van como
+# lectura recomendada, sin localizador, y no llevan entrada.
+afirmaciones:
+- id: c2-m2-01
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 2 de Gutiérrez (2016) construye el diseño muestral $p(s)$ y las probabilidades de inclusión
+    $\pi_k$ y $\pi_{kl}$ con más detalle que el módulo 2, y con sus demostraciones.
+  hash_texto: 6272cef802744869
+  veredicto: respaldada
+  motivo: >-
+    Cap. 2 («Muestras probabilísticas y estimadores»): §2.1.3.1 define el soporte y el diseño $p(\cdot)$, §2.1.4 las
+    probabilidades de inclusión de primer y segundo orden, y el capítulo trae 18 bloques «Prueba.» (de las
+    propiedades de $I_k$, $\pi_{kl}$ y Horvitz–Thompson). La línea decía «con las demostraciones completas»; el FU
+    vio que algunas pruebas del capítulo solo se esbozan, y pasó a «con sus demostraciones». La relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 2 (T7.163)
+  verificado_por: lector FU de la migración del cap. 2 (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-01
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 2
+    instantanea: cap2
+    hash_pasaje: 857c7430fdddca0b
+  - clave: gutierrez2016estrategias
+    loc: cap. 2
+    instantanea: cap2
+    hash_pasaje: bd6c637934566dd5
+- id: c2-m2-02
+  tipo: atribucion
+  afirmacion: >-
+    La sección 2.2 de Lohr (2022) presenta el marco de las muestras probabilísticas, la probabilidad de cada
+    muestra y las probabilidades de inclusión $\pi_i$, con la notación del texto guía; no trae las de segundo orden.
+  hash_texto: cd5e53cc72ef295e
+  veredicto: respaldada
+  motivo: >-
+    La línea remitía a la §2.1, que es «Types of Probability Samples» (pp. 32–34); el FU vio que el marco está en la
+    §2.2, «Framework for Probability Sampling» (pp. 34–39): $\mathcal{U}$, la muestra, $P(\mathcal{S})$ y la ec. (2.2)
+    de $\pi_i$, sin probabilidades de inclusión conjuntas. La línea pasó a la §2.2 y a decir solo eso, y la relectura
+    la respalda tal como queda. Lohr escribe $\pi_i$ y $P(\mathcal{S})$, que es la notación del texto guía.
+  redactado_por: sesión maestra, migración de citas del cap. 2 (T7.163)
+  verificado_por: lector FU de la migración del cap. 2 (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-01
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §2.2
+    pagina: 34
+    hash_pasaje: 038d3e8b9001673e
+  - clave: lohr2022sampling
+    loc: §2.2
+    pagina: 34
+    hash_pasaje: 38f1cdf26e1ded47
+- id: c2-m11-01
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 2 de Lohr (2022) trata el muestreo aleatorio simple, los intervalos de confianza, el tamaño de
+    muestra y el muestreo sistemático.
+  hash_texto: 740f7ab084261415
+  veredicto: respaldada
+  motivo: >-
+    §2.3 «Simple Random Sampling» (p. 39), §2.5 «Confidence Intervals» (p. 46), §2.7 «Determining the Sample Size»
+    (pp. 50–55) y §2.8 «Systematic Sampling» (pp. 55–56). El sistemático ocupa poco y Lohr remite a la §5.5 para
+    más detalle; no cambia la frase.
+  redactado_por: sesión maestra, migración de citas del cap. 2 (T7.163)
+  verificado_por: lector FU de la migración del cap. 2 (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-01
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 2
+    pagina: 39
+    hash_pasaje: 0a122141dfae9490
+  - clave: lohr2022sampling
+    loc: cap. 2
+    pagina: 46
+    hash_pasaje: 35cb75470181ad80
+  - clave: lohr2022sampling
+    loc: cap. 2
+    pagina: 54
+    hash_pasaje: 2f5d127c9c8fd79b
+  - clave: lohr2022sampling
+    loc: cap. 2
+    pagina: 55
+    hash_pasaje: 140b1164467c50b5
+- id: c2-m11-02
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 2 de Gutiérrez (2016) trata el marco $p(s)$, $\pi_k$, $\pi_{kl}$ y el estimador de Horvitz–Thompson
+    con sus demostraciones; el MAS y el Bernoulli, como casos particulares, están en su capítulo 3.
+  hash_texto: 3af783f14f7cc4dc
+  veredicto: respaldada
+  motivo: >-
+    La primera versión, una sola cita «cap. 2; cap. 3» con «las demostraciones completas», quedó con matiz: el marco y
+    HT están en el cap. 2, el MAS (§3.1, §3.3) y el Bernoulli (§3.2) en el cap. 3, y algunas pruebas solo se esbozan.
+    La línea se partió en dos citas, una por capítulo, y dice «con sus demostraciones». Dos relecturas; la última la
+    respalda tal como queda.
+  redactado_por: sesión maestra, migración de citas del cap. 2 (T7.163)
+  verificado_por: lector FU de la migración del cap. 2 (Sonnet 5.5, contexto limpio), con dos relecturas; los pasajes se rehicieron por guion
+  fecha: 2026-12-01
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 2
+    instantanea: cap2
+    hash_pasaje: 857c7430fdddca0b
+  - clave: gutierrez2016estrategias
+    loc: cap. 2
+    instantanea: cap2
+    hash_pasaje: bd6c637934566dd5
+  - clave: gutierrez2016estrategias
+    loc: cap. 3
+    instantanea: cap3
+    hash_pasaje: bc7e6eaf236edb55
+  - clave: gutierrez2016estrategias
+    loc: cap. 3
+    instantanea: cap3
+    hash_pasaje: a4338f8087e0b943
+  - clave: gutierrez2016estrategias
+    loc: cap. 3
+    instantanea: cap3
+    hash_pasaje: 232280c70a2e6ad7

@@ -1,7 +1,7 @@
 {
   "norma": 1,
   "curso": 20939,
-  "generado": "2026-11-24",
+  "generado": "2026-12-01",
   "obras": {
     "arnold1991intraclutch": {
       "rol": "primaria",
@@ -128,11 +128,11 @@
         7,
         8
       ],
-      "citas": 8,
+      "citas": 11,
       "afirmaciones": {
-        "respaldada": 7
+        "respaldada": 9
       },
-      "sin_marcar": 49
+      "sin_marcar": 47
     },
     "gutierrez2020teachingsampling": {
       "rol": "datos",
@@ -271,12 +271,12 @@
         7,
         8
       ],
-      "citas": 51,
+      "citas": 53,
       "afirmaciones": {
-        "respaldada": 41,
+        "respaldada": 43,
         "con-matiz": 2
       },
-      "sin_marcar": 122
+      "sin_marcar": 120
     },
     "lumley2004analysis": {
       "rol": "datos",
@@ -287,9 +287,9 @@
         2,
         3
       ],
-      "citas": 1,
+      "citas": 2,
       "afirmaciones": {},
-      "sin_marcar": 3
+      "sin_marcar": 2
     },
     "lumley2010complex": {
       "rol": "complementaria",
@@ -371,9 +371,9 @@
         6,
         7
       ],
-      "citas": 1,
+      "citas": 2,
       "afirmaciones": {},
-      "sin_marcar": 12
+      "sin_marcar": 11
     },
     "siniff1964aerial": {
       "rol": "primaria",
