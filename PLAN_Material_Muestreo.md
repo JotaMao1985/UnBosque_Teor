@@ -10341,3 +10341,52 @@ alcance. Antes de corregir, cada uno se comprobó en las fuentes y, cuando hací
 - El envoltorio se había borrado con la carpeta temporal. La primera pasada falló en silencio, porque la salida iba
   filtrada; se rehízo y se repitió.
 - La bitácora del 25 nov es nueva, con la sección «Muestreo · erratas de los capítulos 2 a 8, publicadas».
+
+### T7.162 — Lo pequeño que quedaba: diapositivas, remisiones, Zotero y la cita del DANE (2026-11-30)
+
+Javier: «Antes lo pequeño». Son los pendientes menores del cap. 1 y lo que dejaron las erratas de los caps. 2–8.
+
+- **Diapositivas del cap. 4, sesión 1.** No decían que `acres92` fuera superficie sembrada: avisaban «el material la
+  llama “superficie sembrada”», que dejó de ser cierto con T7.161. Ahora dice «superficie agrícola», y la nota del
+  ponente aclara que no es la superficie sembrada.
+  - Se corrigió la fuente `diapositivas/fuentes/cap4_sesion1.md` y se aplicó el mismo cambio al HTML construido, en dos
+    líneas.
+  - No se reconstruyó el mazo: la herramienta de diapositivas cambió desde entonces, y `construir.py` metía 200 líneas
+    ajenas. Con la fuente corregida, una reconstrucción futura dará el mismo texto.
+- **Las 58 remisiones nuevas de `verifica_referencias.py`.** Todas son del cap. 1: entre sus módulos y siete a otros
+  capítulos.
+  - Se revisaron una a una contra el título de destino, y también las 25 «sin capítulo claro». Las seis dudosas se
+    leyeron con más contexto: todas apuntan bien.
+  - `--anota` las grabó: 600/600 revisadas.
+- **Las tres decisiones del cap. 1:**
+  - **Autor de TeachingSampling y de su libro:** ya estaba resuelto el 16 nov («Gutiérrez, H. A.» en las dos obras,
+    por `enmiendas.yml`). Se cierra en el plan.
+  - **PDF del índice de Lohr 1999 en Zotero:** Javier eligió «Borrarlo». El adjunto «Table of Contents PDF» (5 pp.,
+    traído de un catálogo por el ISBN) se mandó a la papelera de Zotero, de donde se recupera si hace falta. Se
+    verificó por la API local: la ficha y su nota siguen; el adjunto ya no. El exportador ya lo ignoraba, así que el
+    candado no cambia.
+  - **Cita del DANE:** Javier eligió «Estilo APA». Antes de aplicarlo se leyó APA Style en línea:
+    - «Group author abbreviations»: la sigla vale si es conocida, y el nombre completo va en la primera mención del
+      texto.
+    - «Elements of reference list entries»: en la lista de referencias no va la sigla.
+    - «Report by a government agency»: la editora solo lleva las agencias matrices que no están en el nombre del
+      autor.
+
+    Como la prosa del M3 ya decía «el DANE» antes de la primera cita, la forma APA fue presentar la sigla ahí y usarla
+    en las dos citas:
+    - en la prosa del M3, «el Departamento Administrativo Nacional de Estadística (DANE) calculó…»;
+    - en las citas, «(DANE, 2019, p. 3)», mediante un diccionario `SIGLAS` nuevo en `genera_referencias.py`;
+    - en el pie, el nombre completo y sin editora. Lo hace una enmienda en `enmiendas.yml` (`publisher: null`, con la
+      evidencia de APA), aplicada con `exporta_zotero.py`, que solo cambió esa línea de `referencias.json`.
+  - c1-m3-03 cambió de huella. Un FU nuevo (Sonnet, contexto limpio) la releyó: respaldada. Su pasaje coincide con el
+    ya registrado. El FU anota que la glosa «las personas que el censo no contó» no está en el comunicado, porque es la
+    definición habitual; queda escrito en el registro.
+- **Verificación:**
+  - Citas: `--cierre 1` limpio, auditor general sin novedades, arnés 71/71, `--comprobar` sin cambios, `uso_fuentes`
+    al día.
+  - El cap. 1 da el mismo archivo en dos pasadas (`0d418c8c…`).
+  - Prosa: 0 cifras sin respaldo, cotejo con 0 desajustadas y 600 referencias revisadas.
+  - En el navegador, por HTTP: el recuadro del M3 con el nombre y la sigla, las citas «(DANE, 2019, p. 3)», el pie sin
+    editora, y el mazo del cap. 4 carga sus 43 láminas sin errores.
+
+**Sin commit.**

@@ -173,14 +173,28 @@ def leidas_de(texto: str) -> list[str]:
     return vistas
 
 
+# Siglas de autores corporativos (APA 7, «Group author abbreviations»: se puede abreviar si la
+# sigla es conocida; el nombre completo va en la primera mención del texto y en la lista de
+# referencias, nunca la sigla). La prosa del capítulo presenta la sigla en su primera mención y
+# las citas la usan siempre. Decisión de Javier del 2026-11-30 para el DANE.
+SIGLAS = {
+    "Departamento Administrativo Nacional de Estadística": "DANE",
+}
+
+
+def en_cita(autores: dict, clave: str) -> str:
+    """El autor tal como va dentro de una cita: la sigla, si el autor corporativo la tiene."""
+    return SIGLAS.get(autores[clave], autores[clave])
+
+
 def texto_cita(autores: dict, anios: dict, clave: str, via: str, loc: str, modo: str) -> str:
     cola = f", {html.escape(loc, quote=False)}" if loc else ""
-    dentro = anios[clave] + (f", citado en {autores[via]}, {anios[via]}" if via else "") + cola
+    dentro = anios[clave] + (f", citado en {en_cita(autores, via)}, {anios[via]}" if via else "") + cola
     if modo == "narrativa":
-        return f"{autores[clave]} ({dentro})"
+        return f"{en_cita(autores, clave)} ({dentro})"
     if modo == "suelta":
-        return f"{autores[clave]}, {dentro}"
-    return f"({autores[clave]}, {dentro})"
+        return f"{en_cita(autores, clave)}, {dentro}"
+    return f"({en_cita(autores, clave)}, {dentro})"
 
 
 def plano(entrada: str) -> str:

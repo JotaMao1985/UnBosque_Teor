@@ -353,16 +353,20 @@ afirmaciones:
   afirmacion: >-
     Tras el CNPV 2018, el DANE calculó la omisión censal y ajustó la cobertura en un 8,5 % para el total nacional, un
     6,4 % en las cabeceras municipales y un 15,0 % en los centros poblados y el rural disperso.
-  hash_texto: a3a2bb5d35813710
+  hash_texto: f346e603b2a8f4ec
   veredicto: respaldada
   motivo: >-
     El lector FU leyó las nueve páginas (y las pp. 1, 2 y 4 del PDF, cuyo diagrama y recuadro son imagen): las tres
     cifras, su ámbito y el término «ajuste de cobertura» son los del comunicado; la omisión incluye las viviendas con
     personas ausentes, cuyo número se imputa. Corrigió además el párrafo propio que sigue: la omisión fuera de las
     cabeceras es más del doble como proporción, no en número de personas.
+    El 30 nov la prosa pasa a «el Departamento Administrativo Nacional de Estadística (DANE)» y la cita a
+    «(DANE, 2019, p. 3)» (decisión de Javier, estilo APA para autores corporativos). La relectura la respalda tal como
+    queda; el comunicado usa «DANE» en el texto y el nombre completo en la firma (p. 9). Anota que la glosa «las
+    personas que el censo no contó» no está en el comunicado: es la definición habitual de omisión censal.
   redactado_por: sesión maestra, Fase 4 del plan del cap. 1 (tarea 4.3)
-  verificado_por: lector FU de la tarea 4.3 (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
-  fecha: 2026-11-16
+  verificado_por: lector FU de la tarea 4.3 (Sonnet 5.5, contexto limpio), con relectura el 30 nov sobre la frase nueva; los pasajes se rehicieron por guion
+  fecha: 2026-11-30
   fuentes:
   - clave: dane2019omision
     loc: 'p. 3'

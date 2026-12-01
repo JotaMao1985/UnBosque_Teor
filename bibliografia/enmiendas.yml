@@ -65,3 +65,9 @@ blumberg2010wireless:
     consulta: 2026-11-16
     nota: "Es el dato que la ficha guardaba en «Pages»."
 
+dane2019omision:
+  publisher:
+    valor: null
+    evidencia: "APA Style, «Report by a government agency» (https://apastyle.apa.org/style-grammar-guidelines/references/examples/report-government-agency-references): la editora solo lleva las agencias matrices que no están en el nombre del autor; y «Elements of reference list entries» (https://apastyle.apa.org/style-grammar-guidelines/references/elements-list-entry): en la lista no va la sigla del autor corporativo («Incorrect: National Institute of Mental Health (NIMH)»)."
+    consulta: 2026-11-30
+    nota: "Decisión de Javier del 2026-11-30 («Estilo APA»): el DANE es autor y editor del comunicado; la editora, que repetía el nombre con «(DANE)», se omite. La sigla se presenta en la prosa del cap. 1 y las citas usan «DANE»."
