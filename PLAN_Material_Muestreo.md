@@ -10434,4 +10434,4 @@ su afirmación en el registro, leídas en el ejemplar por un FU independiente y 
   - En el navegador, por HTTP: las siete citas del cap. 2 enlazan con su entrada del pie (cuatro obras), sin errores
     de KaTeX ni de consola. A 393 px, el ancho que dio la emulación, el documento no desborda.
 
-**Sin commit.**
+**Commit `b54e80a`** (10 rutas por su nombre); en `origin/main` el 1 dic (`d7985a6..b54e80a`). **Publicado** en `gh-pages` el 1 dic (`278370a..8f892bb`): el árbol publicado es `b54e80a:sitio`, Pages compiló `8f892bb` y el capítulo 2 en vivo es idéntico byte a byte al del commit (siete citas). Falta, opcional, refrescar el vault.
