@@ -10491,3 +10491,6 @@ el formulario del M13 usa n − 2 en la varianza de la regresión. `--cierre 3` 
 - En el navegador, las 52 citas enlazan con el pie, sin errores de KaTeX ni de consola, y no hay desplazamiento
   horizontal a 375 px. Sin commit.
 
+**Commit `e3af8a3`** (fases 3 y 4). En `origin/main` el 2 dic (`a102dea..e3af8a3`, que lleva las fases 0–4). **Publicado** en `gh-pages` el 2 dic (`8f892bb..b4d2a17`): el árbol
+publicado es `e3af8a3:sitio`, Pages compiló `b4d2a17` y el cap. 3 en vivo es idéntico byte a byte al del commit.
+Falta, opcional, refrescar el vault.
