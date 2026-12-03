@@ -1,10 +1,6 @@
 {
  "_leeme": "Línea base con trinquete de precalculo/verifica_citas.py: las citas escritas a mano que el material ya traía y sus defectos conocidos. Solo puede encoger. No se edita a mano: `--anota` retira lo arreglado y `--anota --admite` añade lo nuevo, después de revisarlo.",
  "defectos": {
-  "capitulo-3|pie|L7|falta|deville1992calibration": "[L7] «deville1992calibration» se cita en la página y no está en el pie",
-  "capitulo-3|pie|L7|falta|lumley2010complex": "[L7] «lumley2010complex» se cita en la página y no está en el pie",
-  "capitulo-3|pie|L7|falta|portela2007tecnicas": "[L7] «portela2007tecnicas» se cita en la página y no está en el pie",
-  "capitulo-3|pie|L7|sobra|cochran-1977": "[L7] «cochran-1977» está en el pie y la página no la cita",
   "capitulo-4|M11|c52a7f9689|L4|scikit-learn-guia|localizador": "[L4] «scikit-learn-guia» no tiene ejemplar registrado y se cita con localizador (§3.1)",
   "capitulo-4|M1|a22afbac14|L2|lohr|lohr2022sampling §1": "[L2] «§1» no existe en «lohr2022sampling»",
   "capitulo-4|M2|9a2566e491|L4|sarndal-1992|localizador": "[L4] «sarndal-1992» no tiene ejemplar registrado y se cita con localizador (§3.7)",

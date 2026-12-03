@@ -10484,3 +10484,10 @@ todas respaldadas en la relectura. Las 38 afirmaciones quedan `respaldada`, con 
 correcciones y cuatro observaciones fuera de las citas, para Javier, están en `PLAN_Cap3_Citas.md`; la principal es que
 el formulario del M13 usa n − 2 en la varianza de la regresión. `--cierre 3` limpio y protocolo en verde. Sin commit.
 
+**Fases 1 y 2 en commit `ef54da3`.** **Fases 3 y 4 (2 dic): pie y navegador.**
+- `genera_referencias.py --pie cap3` y `ensambla_cap3.py` con `pie_referencias.aplica`. El pie tiene siete obras: Kish
+  va de segunda mano y Cochran sale.
+- `--anota` deja vacía la fila del cap. 3 en la línea base, que queda en 93 defectos. El protocolo entero pasa.
+- En el navegador, las 52 citas enlazan con el pie, sin errores de KaTeX ni de consola, y no hay desplazamiento
+  horizontal a 375 px. Sin commit.
+
