@@ -10494,3 +10494,15 @@ el formulario del M13 usa n − 2 en la varianza de la regresión. `--cierre 3` 
 **Commit `e3af8a3`** (fases 3 y 4). En `origin/main` el 2 dic (`a102dea..e3af8a3`, que lleva las fases 0–4). **Publicado** en `gh-pages` el 2 dic (`8f892bb..b4d2a17`): el árbol
 publicado es `e3af8a3:sitio`, Pages compiló `b4d2a17` y el cap. 3 en vivo es idéntico byte a byte al del commit.
 Falta, opcional, refrescar el vault.
+
+**Vault y bitácora (2 dic, Javier: «Sí, refréscalo»):**
+- Las notas de Muestreo se midieron sobre un `git archive` de `508eef8`, con la fecha de cada archivo puesta a la de su
+  último commit. Cap. 3: 573 KB, `modificado` 2026-12-02. El curso queda en 3768 KB.
+- `Fuentes/` gana `portela2007tecnicas` (11 citas, 11 respaldadas) y `kish1965survey` (por conseguir). Cambian Lohr,
+  Gutiérrez, Särndal, Lumley (2004 y 2010) y Deville y Särndal, y nada más.
+- `prueba_fuentes` y `prueba_no_regresion` pasan. `audita_vault` da 5 hallazgos, ninguno de Muestreo.
+- Lo de Series que tocaron `genera_vault.py` (seis capítulos y el curso) y `genera_fuentes.py` (seis fuentes) se
+  devolvió byte a byte desde un respaldo previo.
+- La bitácora del 2 dic gana la sección «Muestreo · citas del capítulo 3, al sistema verificado y publicadas». En el
+  repositorio del vault no se hizo commit.
+
