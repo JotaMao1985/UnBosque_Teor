@@ -10466,3 +10466,21 @@ a mano: Lohr 18, Portela 11, Gutiérrez 9, Särndal 3, Lumley 3, Deville y Särn
   nombre. Javier: «Sí, admítelos». `--anota --admite` los grabó, y la línea base queda en 118 defectos (de 122): siete
   retirados y tres renombrados. El auditor no da nada nuevo, `--cierre 1` y `--cierre 2` están limpios y el arnés
   pasa 71/71.
+
+**Fase 0 en commit `fab8c68`.** **Fase 1 (2 dic): redacción.** Las 46 citas pasan a 51 citas marcadas, con 38 afirmaciones
+`pendiente` en `bibliografia/contraste/cap3.yml`, que es nuevo.
+- Al redactar salieron cuatro localizadores mal puestos:
+  - Gutiérrez §8.3 es la mediana, no la linealización (§8.1).
+  - Su «cap. 17» no existe en la web: el GREG es el cap. 9.
+  - Las áreas pequeñas de Lohr son la §14.2.
+  - Los intervalos de confianza para cuantiles están en la §9.5.2, no en la §7.3.
+- Kish va de segunda mano en la prosa del M4. El comentario del bloque R8 de `cadena.R` pierde sus localizadores.
+- El auditor da solo los 44 L6 esperados (las afirmaciones están pendientes), y el resto del protocolo pasa. Sin commit;
+  sigue la Fase 2 (FU).
+
+**Fase 2 (2 dic): FU.** Tres lectores independientes (Sonnet, contexto limpio), uno por obra. La primera lectura dio 22
+respaldadas y 16 con matiz, sin ninguna `discrepa`. Cada matiz se comprobó en el ejemplar. Se corrigieron 18 líneas,
+todas respaldadas en la relectura. Las 38 afirmaciones quedan `respaldada`, con 76 pasajes grabados. El detalle de las
+correcciones y cuatro observaciones fuera de las citas, para Javier, están en `PLAN_Cap3_Citas.md`; la principal es que
+el formulario del M13 usa n − 2 en la varianza de la regresión. `--cierre 3` limpio y protocolo en verde. Sin commit.
+

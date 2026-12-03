@@ -135,10 +135,10 @@ print(comparacion, row.names = FALSE, digits = 6)
 #>   regresion 950807843  5593972  0.726322    108.131
 #>  diferencia 950977961  5329882  0.744343    119.111
 cat("\n###BLOQUE-R8###\n")
-# Ejemplo 7.9 de Portela y Villeta (pp. 235-239): la produccion de tomates en
+# Los tomates del modulo 8 (la fuente se cita en su texto): la produccion en
 # tres regiones, con la cosecha de calabacin del ano anterior como auxiliar.
-# El libro NO publica los datos: solo los estadisticos por region (su tabla
-# 7.8). Todo lo que sigue se reconstruye a partir de ellos, que es exactamente
+# El libro NO publica los datos: solo los estadisticos por region. Todo lo
+# que sigue se reconstruye a partir de ellos, que es exactamente
 # lo que se puede hacer cuando la fuente da resumenes y no observaciones.
 reg <- data.frame(
   region = c("I", "II", "III"),

@@ -4082,11 +4082,11 @@
       <div class="note">
         <p style="margin-bottom:0;"><strong>Fíjate en lo que la definición <em>no</em> pide: $N$.</strong> El
           estimador de razón del total, $\hat{t}_r = \hat{B}\,t_x$, necesita conocer $t_x$ y nada más; el tamaño
-          de la población puede ser desconocido y el estimador sigue funcionando. Piensa en un camión cargado con
+          de la población puede ser desconocido y el estimador sigue funcionando. <span data-afirma="c3-m1-01">Piensa en un camión cargado con
           un número incierto de cestas de fresa del que se quiere saber el azúcar total: se pesa el camión —ése es
           $t_x$— y se analizan unas cuantas cestas, midiendo en cada una el azúcar ($y$) y el peso ($x$). El
           cociente azúcar/peso de la muestra, multiplicado por el peso del camión, da el total buscado <em>sin
-          contar una sola cesta</em> —el ejemplo es de Portela y Villeta, sección 7.1.1, p. 210—. El estimador
+          contar una sola cesta</em> —el ejemplo es de <cite class="cita" data-ref="portela2007tecnicas" data-loc="p. 210" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, p. 210)</span></cite>—.</span> El estimador
           de expansión $N\bar{y}$ del capítulo 2 no puede hacer eso. Es la
           primera vez en el curso que un estimador se libra de $N$, y no será la última: en el
           <strong>capítulo 5</strong>, con conglomerados, no conocer el número de elementos es la situación
@@ -4139,13 +4139,8 @@ round(c(N = N, n = n, t_x = t_x, t_y = t_y,
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <em>Sampling: Design and Analysis</em>, <strong>sección 3.1</strong> (2.ª ed.) o
-            <strong>4.1</strong> (3.ª ed.) — razón y variables auxiliares. La numeración cambió entre ediciones: en la
-            3.ª, razón y regresión es el capítulo 4.</li>
-          <li>Gutiérrez, <em>Estrategias de muestreo</em>, <strong>capítulo 8</strong> — el mismo material con la
-            notación $\pi$ y sin suponer muestreo aleatorio simple. De
-            <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">acceso
-            abierto</a>.</li>
+          <li data-afirma="c3-m1-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1)</span></cite> — la razón y las variables auxiliares, al comienzo de su capítulo 4, «Ratio and Regression Estimation».</li>
+          <li data-afirma="c3-m1-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 8" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 8)</span></cite> — el mismo material con la notación $\pi$ y sin suponer muestreo aleatorio simple. De <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">acceso abierto</a>.</li>
         </ul>
       </div>
     </div>
@@ -4367,10 +4362,8 @@ signif(abs(ee_mano - ee_razon) / ee_mano, 3)      # discrepancia relativa
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>secciones 3.1 y 3.1.1</strong> (2.ª ed.) o <strong>4.1 y 4.1.1</strong> (3.ª ed.) — el
-            estimador de razón, su error estándar y los ejemplos con <code>agsrs</code> que se reproducen aquí.</li>
-          <li>Gutiérrez, <strong>sección 8.2</strong> — la razón poblacional como parámetro no lineal, con la
-            linealización hecha en el marco $\pi$ general.</li>
+          <li data-afirma="c3-m2-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1)</span></cite> — el estimador de razón, su error estándar y los ejemplos con <code>agsrs</code> que se reproducen aquí.</li>
+          <li data-afirma="c3-m2-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§8.2" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §8.2)</span></cite> — la razón poblacional como parámetro no lineal, con la linealización hecha en el marco $\pi$ general.</li>
         </ul>
       </div>
     </div>
@@ -4744,15 +4737,8 @@ print(pd.DataFrame(
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>sección 3.1.1</strong> (2.ª ed.) o <strong>4.1.1 y 4.1.5</strong> (3.ª ed.) — cuándo usar el
-            estimador de razón. Son dos sitios: el 4.1.1 da el motivo, y la regla sobre las correlaciones y los
-            coeficientes de variación está en «Advantages of Ratio Estimation», al final del 4.1, con la desigualdad
-            $\rho \ge \mathrm{CV}(x) / [2\,\mathrm{CV}(y)]$ escrita tal cual — ojo, Lohr escribe $R$ donde este
-            material escribe $\rho$, y esa $R$ es la correlación, no la razón poblacional.</li>
-          <li>Lohr, <strong>sección 3.2</strong> (2.ª ed.) o <strong>4.2</strong> (3.ª ed.) — la regresión, que
-            aquí solo se anuncia para poder comparar. La <strong>diferencia</strong> es la sección 3.2.2 en la
-            2.ª ed.; en la 3.ª deja de ser sección y queda como el <strong>ejercicio 32</strong> del capítulo 4.
-            Los módulos 6 y 7 las construyen, y el 7 pone los cuatro estimadores en una misma tabla.</li>
+          <li data-afirma="c3-m3-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1.1; §4.1.5" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1.1; §4.1.5)</span></cite> — cuándo usar el estimador de razón. Son dos sitios: el primero da el motivo, y el segundo, «Advantages of Ratio Estimation», trae la regla sobre las correlaciones y los coeficientes de variación, con la desigualdad $\rho \ge \mathrm{CV}(x) / [2\,\mathrm{CV}(y)]$ escrita tal cual — ojo, allí la correlación se llama $R$, que no es la razón poblacional: este material la escribe $\rho$.</li>
+          <li data-afirma="c3-m3-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.2)</span></cite> — la regresión, que aquí solo se anuncia para poder comparar. La <strong>diferencia</strong> no tiene sección propia: va como un ejercicio <cite class="cita" data-ref="lohr2022sampling" data-loc="ejercicio 4.32"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejercicio 4.32)</span></cite>. Los módulos 6 y 7 las construyen, y el 7 pone los cuatro estimadores en una misma tabla.</li>
         </ul>
       </div>
     </div>
@@ -4866,9 +4852,9 @@ print(pd.DataFrame(
         una tercera vía de control sobre la simulación.</p>
 
       <div class="note">
-        <p><strong>La regla de Kish, y lo que hay que mirar cuando no se cumple.</strong> El criterio práctico
-          (Kish, 1965) es que si $\widehat{\text{CV}}(\hat{\bar{x}})$ no pasa de <strong>0,1–0,2</strong>, el
-          sesgo es despreciable frente a la variabilidad: con 0,2, el sesgo no llega a la quinta parte de un error
+        <p><strong>La regla de Kish, y lo que hay que mirar cuando no se cumple.</strong> <span data-afirma="c3-m4-01">El criterio práctico
+          <cite class="cita" data-ref="kish1965survey" data-via="portela2007tecnicas" data-loc="p. 212"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">(Kish, 1965, citado en Portela y Villeta, 2007, p. 212)</span></cite> es que si $\text{CV}(\hat{\bar{x}})$ no pasa de <strong>0,1–0,2</strong>, el
+          sesgo es despreciable frente a la variabilidad</span>: con 0,2, el sesgo no pasa de la quinta parte de un error
           estándar. En esta población el umbral <em>más laxo</em>, el de 0,2, se cruza en <strong>$n = 47$</strong>
           —el de 0,1 pide $n = 177$—; con menos de 47 la regla
           <em>no</em> da el sesgo por despreciable, y en efecto el simulador enseña $-1{,}5$ millones de acres en
@@ -4922,16 +4908,9 @@ print(pd.DataFrame(
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>sección 3.1.2</strong> (2.ª ed.) o <strong>4.1.2</strong> (3.ª ed.) — sesgo y error
-            cuadrático medio del estimador de razón, con la aproximación de Taylor completa.</li>
-          <li>Gutiérrez, <strong>sección 8.3</strong> — linealización de parámetros no lineales en el marco $\pi$,
-            que es la herramienta que reaparece en los capítulos 7 y 8.</li>
-          <li>Kish, L. (1965). <em>Survey Sampling</em>. Wiley — el origen de la regla del 0,1–0,2, que este
-            módulo usa por su nombre y hasta ahora citaba sin fuente. La referencia la da Portela en su
-            bibliografía.</li>
-          <li>Portela, J. y Villeta, M. <em>Técnicas de muestreo estadístico</em>, <strong>sección 7.1.2</strong>
-            (pp. 211–214) — la cota del sesgo relativo con su demostración, la regla de Kish y los tres factores.
-            Ojo: el libro trabaja siempre bajo m.a.s., sin $\pi_k$, y su software es SAS.</li>
+          <li data-afirma="c3-m4-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1.2)</span></cite> — sesgo y error cuadrático medio del estimador de razón, con aproximaciones por linealización.</li>
+          <li data-afirma="c3-m4-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§8.1" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §8.1)</span></cite> — la aproximación de Taylor de una función no lineal y su aplicación en muestreo, la linealización en el marco $\pi$, que es la herramienta que reaparece en el capítulo 7.</li>
+          <li data-afirma="c3-m4-04"><cite class="cita" data-ref="portela2007tecnicas" data-loc="§7.1.2" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, §7.1.2)</span></cite> — la cota del sesgo relativo con su demostración, la regla del 0,1–0,2 y los tres factores. Ojo: este capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin $\pi_k$, y su software es SAS.</li>
         </ul>
       </div>
     </div>
@@ -5054,12 +5033,8 @@ print(pd.DataFrame(
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>sección 3.1.3</strong> (2.ª ed.) o <strong>4.1.3</strong> (3.ª ed.) — razones con
-            variables indicadoras y estimación de proporciones. Los <em>dominios</em> no están ahí: son la
-            sección 3.3 (2.ª ed.) o 4.3 (3.ª ed.), que es el módulo 9.</li>
-          <li>Portela, J. y Villeta, M. <em>Técnicas de muestreo estadístico</em>, <strong>sección 7.1.1</strong>
-            (pp. 208–209) — el ejemplo de la epidemia, que abre su capítulo con esta misma confusión. Ojo: el libro
-            trabaja siempre bajo m.a.s., sin $\pi_k$, y su software es SAS.</li>
+          <li data-afirma="c3-m5-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1.3)</span></cite> — la estimación de proporciones como razones, con el ejemplo de las plántulas de la isla Santa Cruz. Los <em>dominios</em> no están ahí: tienen su propia sección <cite class="cita" data-ref="lohr2022sampling" data-loc="§4.3"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, §4.3)</span></cite>, que es el módulo 9.</li>
+          <li data-afirma="c3-m5-02"><cite class="cita" data-ref="portela2007tecnicas" data-loc="§7.1.1" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, §7.1.1)</span></cite> — el ejemplo de la epidemia, que abre su capítulo con esta misma confusión. Ojo: este capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin $\pi_k$, y su software es SAS.</li>
         </ul>
       </div>
     </div>
@@ -5195,13 +5170,9 @@ round(c(b0 = b0, b1 = b1, regresion_a_mano = t_regresion,
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>sección 3.2</strong> (2.ª ed.) o <strong>4.2</strong> (3.ª ed.) — el estimador de
-            regresión y su varianza.</li>
-          <li>Lumley, T. <em>Complex Surveys: A Guide to Analysis Using R</em> — el capítulo sobre
-            <code>calibrate()</code>, que explica el estimador de varianza que usa el paquete.</li>
-          <li>Portela, J. y Villeta, M. <em>Técnicas de muestreo estadístico</em>, <strong>sección 7.2.3</strong>
-            (pp. 229–232) — el criterio del intercepto para elegir entre razón y regresión, con dos ejemplos
-            resueltos. Ojo: el libro trabaja siempre bajo m.a.s., sin $\pi_k$, y su software es SAS.</li>
+          <li data-afirma="c3-m6-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.2)</span></cite> — el estimador de regresión y su varianza.</li>
+          <li><cite class="cita" data-ref="lumley2010complex" data-loc="" data-modo="narrativa"><span title="Lumley, T. (2010). Complex Surveys: A Guide to Analysis Using R (1.ª ed.). Wiley. https://doi.org/10.1002/9780470580066">Lumley (2010)</span></cite> — el libro del autor del paquete <code>survey</code>, que usa este módulo.</li>
+          <li data-afirma="c3-m6-02"><cite class="cita" data-ref="portela2007tecnicas" data-loc="§7.2.3" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, §7.2.3)</span></cite> — el criterio del intercepto para elegir entre razón y regresión, con un ejemplo resuelto. Ojo: este capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin $\pi_k$, y su software es SAS.</li>
         </ul>
       </div>
     </div>
@@ -5455,16 +5426,9 @@ print(comparacion, row.names = FALSE, digits = 6)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>sección 3.2.2</strong> (2.ª ed.) — el estimador de diferencia. En la 3.ª ed. deja de
-            ser sección: la diferencia queda como el <strong>ejercicio 32</strong> del capítulo 4, planteada como
-            el caso de la regresión con la pendiente fijada en 1, que es exactamente lo que dice el cuadrado
-            perfecto de arriba.</li>
-          <li>Lohr, <strong>sección 3.2</strong> (2.ª ed.) o <strong>4.2</strong> (3.ª ed.), Ejemplo 4.7 — el
-            ejemplo de los árboles muertos, que es el ejercicio 4 del módulo 14. Ojo: Lohr lo resuelve por
-            <em>regresión</em>, no por diferencia.</li>
-          <li>Portela, J. y Villeta, M. <em>Técnicas de muestreo estadístico</em>, <strong>sección 7.2.3</strong>
-            (pp. 228–229) — las dos desigualdades con sus condiciones de igualdad, y las salvedades sobre
-            $\hat{b}_1$ estimado. Ojo: el libro trabaja siempre bajo m.a.s., sin $\pi_k$, y su software es SAS.</li>
+          <li data-afirma="c3-m7-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejercicio 4.32" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejercicio 4.32)</span></cite> — el estimador de diferencia, que no tiene sección propia en el libro: se plantea como el caso de la regresión con la pendiente fijada en 1, que es exactamente lo que dice el cuadrado perfecto de arriba.</li>
+          <li data-afirma="c3-m7-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 4.7" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 4.7)</span></cite> — el ejemplo de los árboles muertos, que es el ejercicio 4 del módulo 14. Ojo: el libro lo resuelve por <em>regresión</em>, no por diferencia.</li>
+          <li data-afirma="c3-m7-03"><cite class="cita" data-ref="portela2007tecnicas" data-loc="§7.2.3" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, §7.2.3)</span></cite> — las dos desigualdades con sus condiciones de igualdad, y las salvedades sobre $\hat{b}_1$ estimado. Ojo: este capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin $\pi_k$, y su software es SAS.</li>
         </ul>
       </div>
     </div>
@@ -5496,9 +5460,9 @@ print(comparacion, row.names = FALSE, digits = 6)
         lo es. La relación entre $y$ y $x$ puede ser fuerte en una zona y no existir en otra; puede pasar por el
         origen aquí y no allá.</p>
 
-      <p>Este módulo reproduce el <strong>ejemplo 7.9 de Portela y Villeta</strong> (pp. 235–239), que es el caso
+      <p><span data-afirma="c3-m8-01">Este módulo reproduce un ejemplo de <cite class="cita" data-ref="portela2007tecnicas" data-loc="ejemplo 7.9" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, ejemplo 7.9)</span></cite>, que es el caso
         limpio de eso: la producción de tomates en <strong>tres regiones</strong>, con la cosecha de calabacín del
-        año anterior como variable auxiliar. Los tres criterios que el capítulo ya tiene —la regla del módulo 3,
+        año anterior como variable auxiliar.</span> Los tres criterios que el capítulo ya tiene —la regla del módulo 3,
         el contraste del módulo 6 y la comparación de varianzas del módulo 7— se aplican <em>por separado</em> en
         cada región, y dan <strong>tres respuestas distintas</strong>.</p>
 
@@ -5526,10 +5490,10 @@ print(comparacion, row.names = FALSE, digits = 6)
           <button class="code-tab-btn active" data-lang="r" role="tab" aria-selected="true">R</button>
         </div>
         <div class="code-tab-panel" data-lang="r">
-          <pre><code class="language-r"># Ejemplo 7.9 de Portela y Villeta (pp. 235-239): la produccion de tomates en
+          <pre><code class="language-r"># Los tomates del modulo 8 (la fuente se cita en su texto): la produccion en
 # tres regiones, con la cosecha de calabacin del ano anterior como auxiliar.
-# El libro NO publica los datos: solo los estadisticos por region (su tabla
-# 7.8). Todo lo que sigue se reconstruye a partir de ellos, que es exactamente
+# El libro NO publica los datos: solo los estadisticos por region. Todo lo
+# que sigue se reconstruye a partir de ellos, que es exactamente
 # lo que se puede hacer cuando la fuente da resumenes y no observaciones.
 reg &lt;- data.frame(
   region = c("I", "II", "III"),
@@ -5731,10 +5695,10 @@ round(c(total = sum(total), ee_total = sqrt(sum(v_total)),
       </div>
 
       <div class="note">
-        <p><strong>Dónde no coinciden estos números con los del libro, y por qué.</strong> La tabla 7.9 de Portela
-          publica 316,16 donde aquí sale 316,24, y un total de 494 670 contra 494 774. La diferencia es del
+        <p><strong>Dónde no coinciden estos números con los del libro, y por qué.</strong> <span data-afirma="c3-m8-02"><cite class="cita" data-ref="portela2007tecnicas" data-loc="tabla 7.9" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, tabla 7.9)</span></cite>
+          publican 316,16 donde aquí sale 316,24, y un total de 494 670 <cite class="cita" data-ref="portela2007tecnicas" data-loc="p. 239"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">(Portela y Villeta, 2007, p. 239)</span></cite> contra 494 774.</span> La diferencia es del
           <strong>0,02 %</strong> y tiene una sola causa: el libro <strong>trunca</strong> a dos decimales, en su
-          tabla 7.8, lo que él llama $\hat R$ y $\hat b$ —aquí $\hat B$ y $\hat b_1$— —escribe 20,80 donde la división da 20,8051— y sigue calculando con los
+          tabla 7.8, lo que él llama $\hat R$ y $\hat b$ —aquí $\hat B$ y $\hat b_1$— —escribe 20,8 donde la división da 20,8051— y sigue calculando con los
           valores truncados. Aquí se calcula con los exactos.</p>
         <p style="margin-bottom:0;">Merece la pena porque enseña algo: <strong>redondear a mitad de camino se
           paga al final</strong>. Dos decimales en una razón que después multiplica a 800 plantaciones son cien
@@ -5756,12 +5720,8 @@ round(c(total = sum(total), ee_total = sqrt(sum(v_total)),
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Portela, J. y Villeta, M. <em>Técnicas de muestreo estadístico</em>, <strong>sección 7.2.4</strong>
-            (pp. 232–239) — la estimación separada y combinada de regresión, y este Ejemplo 7.9 con sus figuras.
-            Ojo: el libro trabaja siempre bajo m.a.s., sin $\pi_k$, y su software es SAS.</li>
-          <li>Lohr, <strong>sección 4.5</strong> (3.ª ed.) — razón con muestreo estratificado, separada y
-            combinada, que es la maquinaria completa de la que aquí solo se toma prestada la independencia entre
-            estratos.</li>
+          <li data-afirma="c3-m8-03"><cite class="cita" data-ref="portela2007tecnicas" data-loc="§7.2.4" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, §7.2.4)</span></cite> — la estimación separada y combinada de regresión, y este ejemplo con su figura. Ojo: este capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin $\pi_k$, y su software es SAS.</li>
+          <li data-afirma="c3-m8-04"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.5" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.5)</span></cite> — razón con muestreo estratificado, separada y combinada, que es la maquinaria completa de la que aquí solo se toma prestada la independencia entre estratos.</li>
           <li>El <strong>módulo 12 del capítulo 4</strong>, «Razón en el estratificado», donde esa maquinaria se
             construye con el diseño ya presentado.</li>
         </ul>
@@ -5929,7 +5889,7 @@ options(scipen = 999)
         $-1{,}37\times 10^{-22}$ —cero, con ruido de coma flotante—, así que el error estándar de la diferencia es
         exactamente $\sqrt{21\,553{,}21^2 + 28\,852{,}24^2}$. No es casualidad: bajo m.a.s. cada unidad cae en un
         dominio <em>o</em> en el otro, nunca en los dos, y de ahí que las dos medias sean prácticamente
-        incorreladas. Lohr lo pide demostrar en el ejercicio 26 del capítulo 4.</p>
+        incorreladas. <span data-afirma="c3-m9-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejercicio 4.26" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejercicio 4.26)</span></cite> lo pide demostrar.</span></p>
 
       <div class="warning">
         <p style="margin-bottom:0;"><strong>Ojo: eso vale para dominios disjuntos bajo m.a.s.</strong> Si los
@@ -5967,14 +5927,9 @@ options(scipen = 999)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>sección 3.3</strong> (2.ª ed.) o <strong>4.3</strong> (3.ª ed.) — estimación en dominios,
-            con el ejemplo de los condados con 600 granjas o más que se reproduce en el bloque de arriba.</li>
-          <li>Lohr, <strong>ejercicio 26</strong> del capítulo 4 (3.ª ed.) — la demostración de que
-            $\mathrm{Cov}(\hat{\bar y}_1, \hat{\bar y}_2) \approx 0$ para dos dominios disjuntos bajo m.a.s.</li>
-          <li>Lohr, <strong>sección 11.3</strong> (3.ª ed.), «Using Regression to Compare Domain Means» — comparar
-            dominios en diseños complejos, donde la covarianza deja de ser nula; y el <strong>capítulo 14</strong>
-            (3.ª ed.) — estimación en áreas pequeñas, que es lo que se hace cuando $n_d$ es demasiado pequeño para
-            este enfoque.</li>
+          <li data-afirma="c3-m9-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.3)</span></cite> — estimación en dominios, con el ejemplo de los condados con 600 granjas o más que se reproduce en el bloque de arriba.</li>
+          <li data-afirma="c3-m9-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejercicio 4.26" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejercicio 4.26)</span></cite> — la demostración de que $\mathrm{Cov}(\hat{\bar y}_1, \hat{\bar y}_2) \approx 0$ para dos dominios disjuntos bajo m.a.s.</li>
+          <li data-afirma="c3-m9-04"><cite class="cita" data-ref="lohr2022sampling" data-loc="§11.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §11.3)</span></cite>, «Using Regression to Compare Domain Means» — comparar dominios en diseños complejos, donde la covarianza puede dejar de ser nula (por ejemplo, si hay conglomerados con unidades de los dos dominios); y la estimación en áreas pequeñas <cite class="cita" data-ref="lohr2022sampling" data-loc="§14.2"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, §14.2)</span></cite>, que es lo que se hace cuando $n_d$ es demasiado pequeño para este enfoque.</li>
         </ul>
       </div>
     </div>
@@ -6091,12 +6046,9 @@ options(scipen = 999)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>sección 3.4</strong> (2.ª ed.) o <strong>4.6</strong> (3.ª ed.) — modelos para la razón y
-            la regresión, y el análisis basado en modelos de <code>agsrs</code>.</li>
-          <li>Gutiérrez, <em>Estrategias de muestreo</em>, <strong>capítulo 17</strong> — el enfoque asistido por
-            modelos desarrollado en general.</li>
-          <li>Särndal, Swensson y Wretman (1992), <strong>capítulos 5 y 6</strong> — la referencia canónica del
-            enfoque asistido por modelos y del GREG.</li>
+          <li data-afirma="c3-m10-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.6" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.6)</span></cite> — modelos para la razón y la regresión, y el análisis basado en modelos de <code>agsrs</code>.</li>
+          <li data-afirma="c3-m10-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 9" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 9)</span></cite> — el estimador general de regresión, que es el enfoque asistido por modelos desarrollado en general.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><span title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</span></cite> — la referencia canónica del enfoque asistido por modelos y del GREG.</li>
         </ul>
       </div>
     </div>
@@ -6267,13 +6219,9 @@ print(pd.DataFrame({
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Särndal, Swensson y Wretman (1992), <strong>capítulo 6</strong> — el GREG en su forma general, con la
-            demostración de la insesgadez asintótica de diseño.</li>
-          <li>Gutiérrez, <em>Estrategias de muestreo</em>, <strong>capítulos 10 y 17</strong> — calibración y
-            estimadores asistidos por modelos.</li>
-          <li>Deville, J.-C. y Särndal, C.-E. (1992). «Calibration estimators in survey sampling».
-            <em>Journal of the American Statistical Association</em> 87 — el artículo que fundó la calibración
-            moderna.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><span title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</span></cite> — el GREG en su forma general.</li>
+          <li data-afirma="c3-m11-01"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 10" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 10)</span></cite> — los estimadores de calibración, de los que el estimador general de regresión <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 9"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">(Gutiérrez, 2016, cap. 9)</span></cite>.</li>
+          <li><cite class="cita" data-ref="deville1992calibration" data-loc="" data-modo="narrativa"><span title="Deville, J.-C., y Särndal, C.-E. (1992). Calibration Estimators in Survey Sampling. Journal of the American Statistical Association, 87(418), 376-382. https://doi.org/10.1080/01621459.1992.10475217">Deville y Särndal (1992)</span></cite> — el artículo original de los estimadores de calibración.</li>
         </ul>
       </div>
     </div>
@@ -6416,14 +6364,9 @@ print(pd.DataFrame({
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Gutiérrez, <em>Estrategias de muestreo</em>, <strong>secciones 8.2 y 8.3</strong> — parámetros no
-            lineales, la razón poblacional y los cuantiles estimados desde $\hat{F}$.</li>
-          <li>Lohr, <strong>sección 7.3</strong> (3.ª ed.) — estimación de cuantiles en encuestas complejas y sus
-            intervalos de confianza.</li>
-          <li>Lumley, T. — la documentación de
-            <a href="https://cran.r-project.org/package=survey" target="_blank" rel="noopener"><code>svyquantile</code></a>,
-            con la descripción de los doce convenios de <code>qrule</code>, nueve de ellos los de
-            Hyndman y Fan.</li>
+          <li data-afirma="c3-m12-01"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§8.2; §8.3" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §8.2; §8.3)</span></cite> — la razón poblacional, como función no lineal de totales, y la mediana, como parámetro distinto del total.</li>
+          <li data-afirma="c3-m12-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.3)</span></cite> — la función de distribución y los cuantiles en encuestas complejas; los intervalos de confianza para los cuantiles, más adelante <cite class="cita" data-ref="lohr2022sampling" data-loc="§9.5.2"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, §9.5.2)</span></cite>.</li>
+          <li><cite class="cita" data-ref="lumley2004analysis" data-loc="" data-modo="narrativa"><span title="Lumley, T. (2004). Analysis of Complex Survey Samples. Journal of Statistical Software, 9(8). https://doi.org/10.18637/jss.v009.i08">Lumley (2004)</span></cite> — el artículo que presenta el paquete <code>survey</code>. La ayuda de <a href="https://cran.r-project.org/package=survey" target="_blank" rel="noopener"><code>svyquantile</code></a> enumera los doce convenios de <code>qrule</code>, nueve de ellos los de Hyndman y Fan.</li>
         </ul>
       </div>
     </div>
@@ -6449,7 +6392,7 @@ print(pd.DataFrame({
         </div>
       </div>
 
-      <p>Las dos tablas de la <strong>sección 7.3 de Portela y Villeta</strong>, traducidas a la notación de este
+      <p><span data-afirma="c3-m13-01">Las dos primeras tablas de fórmulas de <cite class="cita" data-ref="portela2007tecnicas" data-loc="§7.3" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, §7.3)</span></cite></span>, traducidas a la notación de este
         material. Cada columna es <em>qué se quiere estimar</em>: la razón, la media o el total. Se leen en
         vertical: elegida la columna, la fila da el estimador, su varianza y cómo estimarla.</p>
 
@@ -6622,15 +6565,9 @@ print(pd.DataFrame({
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Portela, J. y Villeta, M. <em>Técnicas de muestreo estadístico</em>, <strong>sección 7.3</strong>
-            (pp. 239–241) — el formulario completo, del que aquí están las dos primeras tablas; las otras dos son
-            las del estimador separado y combinado, que corresponden al capítulo 4.</li>
-          <li>Lohr, <strong>secciones 4.1 y 4.2</strong> (3.ª ed.) — las mismas fórmulas con la deducción
-            completa y los ejemplos.</li>
-          <li>Gutiérrez, <strong>capítulo 8</strong> — las versiones $\pi$, que son las que sobreviven cuando el
-            diseño deja de ser m.a.s. De
-            <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">acceso
-            abierto</a>.</li>
+          <li data-afirma="c3-m13-02"><cite class="cita" data-ref="portela2007tecnicas" data-loc="§7.3" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, §7.3)</span></cite> — el formulario completo, del que aquí están las dos primeras tablas; las otras cuatro son las de los estimadores separado y combinado, de razón y de regresión; los de razón están en el capítulo 4.</li>
+          <li data-afirma="c3-m13-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1; §4.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1; §4.2)</span></cite> — las fórmulas de razón y regresión, con su justificación y los ejemplos.</li>
+          <li data-afirma="c3-m13-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 8" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 8)</span></cite> — la razón y los coeficientes de regresión en su versión $\pi$, que es la que sobrevive cuando el diseño deja de ser m.a.s. De <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">acceso abierto</a>.</li>
         </ul>
       </div>
     </div>
@@ -6952,24 +6889,11 @@ round(c(B_razon = mean(deadtrees$field) / mean(deadtrees$photo),
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Lecturas de este capítulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, S.L. <em>Sampling: Design and Analysis</em>, <strong>capítulo 3 completo en la 2.ª edición</strong>
-            —que es el <strong>capítulo 4 en la 3.ª</strong>—. Es la lectura obligatoria de las semanas 5 y 6, y la
-            fuente de los cuatro ejercicios de este módulo. La numeración cambió entre ediciones: si tienes la 3.ª,
-            razón y regresión está en el 4 y el 3 es muestreo estratificado.</li>
-          <li>Gutiérrez, H.A. <em>Estrategias de muestreo</em>, <strong>capítulos 8 y 9</strong> — la razón y los
-            parámetros no lineales en el marco $\pi$ general, sin suponer muestreo aleatorio simple, y con las
-            demostraciones que aquí solo se enuncian. De
-            <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">acceso
-            abierto</a>.</li>
-          <li>Gutiérrez, <strong>capítulos 10 y 17</strong> — calibración y estimadores asistidos por modelos, que es
-            adonde lleva el módulo 11.</li>
-          <li>Särndal, C.-E., Swensson, B. y Wretman, J. (1992). <em>Model Assisted Survey Sampling</em>,
-            <strong>capítulos 5 a 7</strong> — la referencia canónica del GREG y de la inferencia asistida por
-            modelos.</li>
-          <li>Lumley, T. <em>survey: Analysis of Complex Survey Samples</em> — la
-            <a href="https://cran.r-project.org/package=survey" target="_blank" rel="noopener">documentación del
-            paquete</a>, en particular <code>svyratio</code>, <code>calibrate</code>, <code>svyby</code> y
-            <code>svyquantile</code>.</li>
+          <li data-afirma="c3-m14-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 4" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 4)</span></cite>, completo — la lectura obligatoria de las semanas 5 y 6; los cuatro ejercicios de este módulo usan sus datos.</li>
+          <li data-afirma="c3-m14-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 8" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 8)</span></cite> — la razón y los parámetros no lineales en el marco $\pi$ general, sin suponer muestreo aleatorio simple; y el estimador general de regresión <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 9"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">(Gutiérrez, 2016, cap. 9)</span></cite>. De <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">acceso abierto</a>.</li>
+          <li data-afirma="c3-m14-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 10" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 10)</span></cite> — la calibración, que es adonde lleva el módulo 11.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><span title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</span></cite> — la referencia canónica del GREG y de la inferencia asistida por modelos.</li>
+          <li><cite class="cita" data-ref="lumley2004analysis" data-loc="" data-modo="narrativa"><span title="Lumley, T. (2004). Analysis of Complex Survey Samples. Journal of Statistical Software, 9(8). https://doi.org/10.18637/jss.v009.i08">Lumley (2004)</span></cite> — el artículo que presenta el paquete <code>survey</code>; su <a href="https://cran.r-project.org/package=survey" target="_blank" rel="noopener">documentación</a>, en CRAN, tiene la ayuda de <code>svyratio</code>, <code>calibrate</code>, <code>svyby</code> y <code>svyquantile</code>.</li>
         </ul>
       </div>
     </div>

@@ -77,9 +77,9 @@
         3,
         7
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 2
+      "sin_marcar": 1
     },
     "deville1998unequal": {
       "rol": "primaria",
@@ -128,11 +128,11 @@
         7,
         8
       ],
-      "citas": 11,
+      "citas": 22,
       "afirmaciones": {
-        "respaldada": 9
+        "respaldada": 18
       },
-      "sin_marcar": 47
+      "sin_marcar": 38
     },
     "gutierrez2020teachingsampling": {
       "rol": "datos",
@@ -211,9 +211,9 @@
         4,
         5
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 3
+      "sin_marcar": 2
     },
     "levy2008sampling": {
       "rol": "complementaria",
@@ -284,12 +284,12 @@
         7,
         8
       ],
-      "citas": 53,
+      "citas": 75,
       "afirmaciones": {
-        "respaldada": 43,
+        "respaldada": 61,
         "con-matiz": 2
       },
-      "sin_marcar": 120
+      "sin_marcar": 102
     },
     "lumley2004analysis": {
       "rol": "datos",
@@ -300,9 +300,9 @@
         2,
         3
       ],
-      "citas": 2,
+      "citas": 4,
       "afirmaciones": {},
-      "sin_marcar": 2
+      "sin_marcar": 0
     },
     "lumley2010complex": {
       "rol": "complementaria",
@@ -313,9 +313,9 @@
         4,
         7
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 5
+      "sin_marcar": 4
     },
     "meng2018statistical": {
       "rol": "primaria",
@@ -347,9 +347,11 @@
       "capitulos": [
         3
       ],
-      "citas": 0,
-      "afirmaciones": {},
-      "sin_marcar": 11
+      "citas": 11,
+      "afirmaciones": {
+        "respaldada": 11
+      },
+      "sin_marcar": 0
     },
     "rao1988resampling": {
       "rol": "primaria",
@@ -395,9 +397,9 @@
         6,
         7
       ],
-      "citas": 2,
+      "citas": 5,
       "afirmaciones": {},
-      "sin_marcar": 11
+      "sin_marcar": 8
     },
     "siniff1964aerial": {
       "rol": "primaria",

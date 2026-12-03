@@ -46,11 +46,11 @@
       <div class="note">
         <p style="margin-bottom:0;"><strong>Fíjate en lo que la definición <em>no</em> pide: $N$.</strong> El
           estimador de razón del total, $\hat{t}_r = \hat{B}\,t_x$, necesita conocer $t_x$ y nada más; el tamaño
-          de la población puede ser desconocido y el estimador sigue funcionando. Piensa en un camión cargado con
+          de la población puede ser desconocido y el estimador sigue funcionando. <span data-afirma="c3-m1-01">Piensa en un camión cargado con
           un número incierto de cestas de fresa del que se quiere saber el azúcar total: se pesa el camión —ése es
           $t_x$— y se analizan unas cuantas cestas, midiendo en cada una el azúcar ($y$) y el peso ($x$). El
           cociente azúcar/peso de la muestra, multiplicado por el peso del camión, da el total buscado <em>sin
-          contar una sola cesta</em> —el ejemplo es de Portela y Villeta, sección 7.1.1, p. 210—. El estimador
+          contar una sola cesta</em> —el ejemplo es de <cite class="cita" data-ref="portela2007tecnicas" data-loc="p. 210" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, p. 210)</span></cite>—.</span> El estimador
           de expansión $N\bar{y}$ del capítulo 2 no puede hacer eso. Es la
           primera vez en el curso que un estimador se libra de $N$, y no será la última: en el
           <strong>capítulo 5</strong>, con conglomerados, no conocer el número de elementos es la situación
@@ -85,13 +85,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <em>Sampling: Design and Analysis</em>, <strong>sección 3.1</strong> (2.ª ed.) o
-            <strong>4.1</strong> (3.ª ed.) — razón y variables auxiliares. La numeración cambió entre ediciones: en la
-            3.ª, razón y regresión es el capítulo 4.</li>
-          <li>Gutiérrez, <em>Estrategias de muestreo</em>, <strong>capítulo 8</strong> — el mismo material con la
-            notación $\pi$ y sin suponer muestreo aleatorio simple. De
-            <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">acceso
-            abierto</a>.</li>
+          <li data-afirma="c3-m1-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1)</span></cite> — la razón y las variables auxiliares, al comienzo de su capítulo 4, «Ratio and Regression Estimation».</li>
+          <li data-afirma="c3-m1-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 8" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 8)</span></cite> — el mismo material con la notación $\pi$ y sin suponer muestreo aleatorio simple. De <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">acceso abierto</a>.</li>
         </ul>
       </div>
     </div>
@@ -267,10 +262,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>secciones 3.1 y 3.1.1</strong> (2.ª ed.) o <strong>4.1 y 4.1.1</strong> (3.ª ed.) — el
-            estimador de razón, su error estándar y los ejemplos con <code>agsrs</code> que se reproducen aquí.</li>
-          <li>Gutiérrez, <strong>sección 8.2</strong> — la razón poblacional como parámetro no lineal, con la
-            linealización hecha en el marco $\pi$ general.</li>
+          <li data-afirma="c3-m2-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1)</span></cite> — el estimador de razón, su error estándar y los ejemplos con <code>agsrs</code> que se reproducen aquí.</li>
+          <li data-afirma="c3-m2-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§8.2" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §8.2)</span></cite> — la razón poblacional como parámetro no lineal, con la linealización hecha en el marco $\pi$ general.</li>
         </ul>
       </div>
     </div>
@@ -581,15 +574,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>sección 3.1.1</strong> (2.ª ed.) o <strong>4.1.1 y 4.1.5</strong> (3.ª ed.) — cuándo usar el
-            estimador de razón. Son dos sitios: el 4.1.1 da el motivo, y la regla sobre las correlaciones y los
-            coeficientes de variación está en «Advantages of Ratio Estimation», al final del 4.1, con la desigualdad
-            $\rho \ge \mathrm{CV}(x) / [2\,\mathrm{CV}(y)]$ escrita tal cual — ojo, Lohr escribe $R$ donde este
-            material escribe $\rho$, y esa $R$ es la correlación, no la razón poblacional.</li>
-          <li>Lohr, <strong>sección 3.2</strong> (2.ª ed.) o <strong>4.2</strong> (3.ª ed.) — la regresión, que
-            aquí solo se anuncia para poder comparar. La <strong>diferencia</strong> es la sección 3.2.2 en la
-            2.ª ed.; en la 3.ª deja de ser sección y queda como el <strong>ejercicio 32</strong> del capítulo 4.
-            Los módulos 6 y 7 las construyen, y el 7 pone los cuatro estimadores en una misma tabla.</li>
+          <li data-afirma="c3-m3-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1.1; §4.1.5" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1.1; §4.1.5)</span></cite> — cuándo usar el estimador de razón. Son dos sitios: el primero da el motivo, y el segundo, «Advantages of Ratio Estimation», trae la regla sobre las correlaciones y los coeficientes de variación, con la desigualdad $\rho \ge \mathrm{CV}(x) / [2\,\mathrm{CV}(y)]$ escrita tal cual — ojo, allí la correlación se llama $R$, que no es la razón poblacional: este material la escribe $\rho$.</li>
+          <li data-afirma="c3-m3-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.2)</span></cite> — la regresión, que aquí solo se anuncia para poder comparar. La <strong>diferencia</strong> no tiene sección propia: va como un ejercicio <cite class="cita" data-ref="lohr2022sampling" data-loc="ejercicio 4.32"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejercicio 4.32)</span></cite>. Los módulos 6 y 7 las construyen, y el 7 pone los cuatro estimadores en una misma tabla.</li>
         </ul>
       </div>
     </div>
@@ -703,9 +689,9 @@
         una tercera vía de control sobre la simulación.</p>
 
       <div class="note">
-        <p><strong>La regla de Kish, y lo que hay que mirar cuando no se cumple.</strong> El criterio práctico
-          (Kish, 1965) es que si $\widehat{\text{CV}}(\hat{\bar{x}})$ no pasa de <strong>0,1–0,2</strong>, el
-          sesgo es despreciable frente a la variabilidad: con 0,2, el sesgo no llega a la quinta parte de un error
+        <p><strong>La regla de Kish, y lo que hay que mirar cuando no se cumple.</strong> <span data-afirma="c3-m4-01">El criterio práctico
+          <cite class="cita" data-ref="kish1965survey" data-via="portela2007tecnicas" data-loc="p. 212"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">(Kish, 1965, citado en Portela y Villeta, 2007, p. 212)</span></cite> es que si $\text{CV}(\hat{\bar{x}})$ no pasa de <strong>0,1–0,2</strong>, el
+          sesgo es despreciable frente a la variabilidad</span>: con 0,2, el sesgo no pasa de la quinta parte de un error
           estándar. En esta población el umbral <em>más laxo</em>, el de 0,2, se cruza en <strong>$n = 47$</strong>
           —el de 0,1 pide $n = 177$—; con menos de 47 la regla
           <em>no</em> da el sesgo por despreciable, y en efecto el simulador enseña $-1{,}5$ millones de acres en
@@ -759,16 +745,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <strong>sección 3.1.2</strong> (2.ª ed.) o <strong>4.1.2</strong> (3.ª ed.) — sesgo y error
-            cuadrático medio del estimador de razón, con la aproximación de Taylor completa.</li>
-          <li>Gutiérrez, <strong>sección 8.3</strong> — linealización de parámetros no lineales en el marco $\pi$,
-            que es la herramienta que reaparece en los capítulos 7 y 8.</li>
-          <li>Kish, L. (1965). <em>Survey Sampling</em>. Wiley — el origen de la regla del 0,1–0,2, que este
-            módulo usa por su nombre y hasta ahora citaba sin fuente. La referencia la da Portela en su
-            bibliografía.</li>
-          <li>Portela, J. y Villeta, M. <em>Técnicas de muestreo estadístico</em>, <strong>sección 7.1.2</strong>
-            (pp. 211–214) — la cota del sesgo relativo con su demostración, la regla de Kish y los tres factores.
-            Ojo: el libro trabaja siempre bajo m.a.s., sin $\pi_k$, y su software es SAS.</li>
+          <li data-afirma="c3-m4-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1.2)</span></cite> — sesgo y error cuadrático medio del estimador de razón, con aproximaciones por linealización.</li>
+          <li data-afirma="c3-m4-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§8.1" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §8.1)</span></cite> — la aproximación de Taylor de una función no lineal y su aplicación en muestreo, la linealización en el marco $\pi$, que es la herramienta que reaparece en el capítulo 7.</li>
+          <li data-afirma="c3-m4-04"><cite class="cita" data-ref="portela2007tecnicas" data-loc="§7.1.2" data-modo="narrativa"><span title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">Portela y Villeta (2007, §7.1.2)</span></cite> — la cota del sesgo relativo con su demostración, la regla del 0,1–0,2 y los tres factores. Ojo: este capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin $\pi_k$, y su software es SAS.</li>
         </ul>
       </div>
     </div>

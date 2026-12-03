@@ -1,0 +1,768 @@
+# Registro de contraste del capítulo 3 (estimación de razón y regresión).
+# Qué es cada campo: precalculo/_contraste.py. Lo valida precalculo/verifica_citas.py.
+#
+# MIGRACIÓN (2026-12-02, T7.164, plan PLAN_Cap3_Citas.md). Las 46 citas del capítulo eran texto escrito a mano.
+# Pasan a citas marcadas: las que llevan localizador tienen aquí su afirmación; las obras sin ejemplar en el curso
+# (Särndal et al., 1992; Lumley, 2004 y 2010; Deville y Särndal, 1992) van como lecturas recomendadas, sin localizador,
+# y no llevan entrada. Kish (1965) se cita de segunda mano, por Portela y Villeta (c3-m4-01).
+afirmaciones:
+- id: c3-m1-01
+  tipo: atribucion
+  afirmacion: >-
+    El ejemplo del camión de fresas (pesar el camión, analizar unas cestas y multiplicar el cociente azúcar/peso por el peso total, sin contar las cestas) es de Portela y Villeta (2007, p. 210).
+  hash_texto: b715dfa40fcceda3
+  veredicto: respaldada
+  motivo: >-
+    Es el ejemplo 7.3, p. 210: un camión con N cestas de fresas, N desconocido y el peso de la carga conocido; se toma una m.a.s. de cestas, se miden azúcar y peso, y el libro subraya que no hizo falta conocer N.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: p. 210
+    pagina: 210
+    hash_pasaje: 6aa20857a05a1567
+  - clave: portela2007tecnicas
+    loc: p. 210
+    pagina: 210
+    hash_pasaje: 5333b37e22258bd7
+- id: c3-m1-02
+  tipo: atribucion
+  afirmacion: >-
+    La §4.1 de Lohr (2022), al comienzo de su capítulo 4, «Ratio and Regression Estimation», trata la razón y las variables auxiliares.
+  hash_texto: fe0b44e5149c15b9
+  veredicto: respaldada
+  motivo: >-
+    La p. 121 abre el cap. 4, «Ratio and Regression Estimation», y su §4.1 «Ratio Estimation in Simple Random Sampling» define la variable auxiliar.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.1
+    pagina: 121
+    hash_pasaje: 9e611bd7e0d9c956
+  - clave: lohr2022sampling
+    loc: §4.1
+    pagina: 121
+    hash_pasaje: 2a017d73e9c7c3c2
+- id: c3-m1-03
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 8 de Gutiérrez (2016) trata la razón con la notación π y sin suponer muestreo aleatorio simple.
+  hash_texto: 588a02f516b0fc0e
+  veredicto: respaldada
+  motivo: >-
+    El cap. 8 trabaja con Horvitz–Thompson, Δ_kl y π_k para cualquier diseño, y el m.a.s. aparece solo como caso particular (§8.2.1.1). El estimador de razón del total con t_x conocido está en el cap. 10, no en el 8; «el mismo material» se lee como la razón.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Gutiérrez (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 8
+    instantanea: cap8
+    hash_pasaje: e55d18d42fef762b
+  - clave: gutierrez2016estrategias
+    loc: cap. 8
+    instantanea: cap8
+    hash_pasaje: 286d4d6e6985728f
+- id: c3-m2-01
+  tipo: atribucion
+  afirmacion: >-
+    La §4.1 de Lohr (2022) presenta el estimador de razón, su error estándar y ejemplos con agsrs.
+  hash_texto: 4fbc7d11317682c1
+  veredicto: respaldada
+  motivo: >-
+    La §4.1 presenta el estimador de razón (4.2–4.4), sus errores estándar (4.11–4.14) y los ejemplos 4.2–4.4 con agsrs. El material reproduce los ejemplos con el t_x del archivo, y el módulo 1 explica la diferencia con las cifras del libro.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.1
+    pagina: 125
+    hash_pasaje: 7cbf8a983ea581b9
+  - clave: lohr2022sampling
+    loc: §4.1
+    pagina: 130
+    hash_pasaje: cc7f81e3caed41ea
+- id: c3-m2-02
+  tipo: atribucion
+  afirmacion: >-
+    La §8.2 de Gutiérrez (2016) trata la razón poblacional como parámetro no lineal, linealizada en el marco π general.
+  hash_texto: add550a9cb266ccc
+  veredicto: respaldada
+  motivo: >-
+    La §8.2 llama a la razón poblacional función no lineal de totales y la linealiza siguiendo la §8.1, con varianza en Δ_kl y π_k.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Gutiérrez (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §8.2
+    instantanea: cap8
+    hash_pasaje: 26234c3f5992baf4
+  - clave: gutierrez2016estrategias
+    loc: §8.2
+    instantanea: cap8
+    hash_pasaje: 1764410f5e555d3f
+- id: c3-m3-01
+  tipo: atribucion
+  afirmacion: >-
+    Lohr (2022) da el motivo del estimador de razón en la §4.1.1, y en la §4.1.5, «Advantages of Ratio Estimation», la regla ρ ≥ CV(x)/[2 CV(y)], con la correlación escrita R.
+  hash_texto: 9a00a23dff7509c5
+  veredicto: respaldada
+  motivo: >-
+    La §4.1.1 «Why Use Ratio Estimation?» da el motivo; la §4.1.5 «Advantages of Ratio Estimation» deduce la condición R ≥ CV(x)/(2 CV(y)), donde R es la correlación (ec. 4.1).
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.1.1; §4.1.5
+    pagina: 123
+    hash_pasaje: 46dae54305d28c92
+  - clave: lohr2022sampling
+    loc: §4.1.1; §4.1.5
+    pagina: 135
+    hash_pasaje: 95ceb8a803640e0e
+- id: c3-m3-02
+  tipo: atribucion
+  afirmacion: >-
+    La §4.2 de Lohr (2022) trata la regresión; el estimador de diferencia no tiene sección propia y aparece en el ejercicio 4.32.
+  hash_texto: b6238f89c11e7ac3
+  veredicto: respaldada
+  motivo: >-
+    La §4.2 «Regression Estimation in Simple Random Sampling» trata la regresión; la diferencia no tiene sección y es el ejercicio 4.32 (p. 162), numerado por las remisiones internas del libro.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.2
+    pagina: 135
+    hash_pasaje: 16b41e5cdd3ef8db
+  - clave: lohr2022sampling
+    loc: ejercicio 4.32
+    pagina: 162
+    hash_pasaje: 73a35ee3ec64decc
+- id: c3-m4-01
+  tipo: regla
+  afirmacion: >-
+    Portela y Villeta (2007, p. 212) atribuyen a Kish (1965) el criterio de que, si el CV de la media de x no pasa de 0,1–0,2, el sesgo de la razón es despreciable frente a su variabilidad.
+  hash_texto: 37d253267300b71c
+  veredicto: respaldada
+  motivo: >-
+    En la p. 212 (teorema 7.3 y párrafo siguiente) Portela y Villeta dan el criterio CV(x̄) entre 0,1 y 0,2 y lo atribuyen a Kish (1965), que está en su bibliografía (p. 473). La línea usaba el CV estimado; el libro escribe el CV teórico, que es además el que usa el material para el n = 47. Sin gorro, la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: p. 212
+    pagina: 212
+    hash_pasaje: 99cbae79db5d7f4a
+  - clave: portela2007tecnicas
+    loc: p. 212
+    pagina: 212
+    hash_pasaje: 2a2a7a44bae9feed
+- id: c3-m4-02
+  tipo: atribucion
+  afirmacion: >-
+    La §4.1.2 de Lohr (2022) trata el sesgo y el error cuadrático medio del estimador de razón con aproximaciones por linealización.
+  hash_texto: d781a8d815b0ad55
+  veredicto: respaldada
+  motivo: >-
+    La §4.1.2 trata el sesgo (4.5–4.8) y el MSE (4.9–4.10) del estimador de razón con «linearization approach» (p. 128). La línea decía «con la aproximación de Taylor», palabra que no está en la sección; pasó a «aproximaciones por linealización» y la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.1.2
+    pagina: 125
+    hash_pasaje: b9843fd4e836825c
+  - clave: lohr2022sampling
+    loc: §4.1.2
+    pagina: 128
+    hash_pasaje: 4a4298cc62253fdf
+- id: c3-m4-03
+  tipo: atribucion
+  afirmacion: >-
+    La §8.1 de Gutiérrez (2016) trata la aproximación de Taylor de una función no lineal y su aplicación en muestreo (la linealización en el marco π).
+  hash_texto: bcfbb1934d71fe7f
+  veredicto: respaldada
+  motivo: >-
+    La §8.1 tiene la aproximación de Taylor (§8.1.1) y su aplicación en muestreo (§8.1.1.1), con Horvitz–Thompson y Δ_kl. La línea decía que la linealización reaparece «en los capítulos 7 y 8» del curso; el FU no la encontró en el 8 y pasó a «en el capítulo 7». La relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Gutiérrez (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §8.1
+    instantanea: cap8
+    hash_pasaje: cb181ebae96c5f90
+  - clave: gutierrez2016estrategias
+    loc: §8.1
+    instantanea: cap8
+    hash_pasaje: 9d4078a6a8b88031
+- id: c3-m4-04
+  tipo: atribucion
+  afirmacion: >-
+    La §7.1.2 de Portela y Villeta (2007) trae la cota del sesgo relativo con su demostración, la regla del 0,1–0,2 y los tres factores; ese capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin π_k, y con SAS.
+  hash_texto: 6b144a2a9df4291e
+  veredicto: respaldada
+  motivo: >-
+    La §7.1.2 trae el teorema 7.3 (cota del sesgo relativo) con su demostración (p. 212), la regla del 0,1–0,2 y los tres factores (p. 213). El «Ojo» decía que «el libro trabaja siempre bajo m.a.s.», falso para el libro entero (su cap. 8 usa probabilidades de inclusión); pasó a «este capítulo del libro … (sencillo o por estratos)», como dice la p. 243.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: §7.1.2
+    pagina: 212
+    hash_pasaje: 8ace3f8242dbb59b
+  - clave: portela2007tecnicas
+    loc: §7.1.2
+    pagina: 213
+    hash_pasaje: 02c00effb2e7e9dc
+- id: c3-m5-01
+  tipo: atribucion
+  afirmacion: >-
+    La §4.1.3 de Lohr (2022) trata la estimación de proporciones como razones, con el ejemplo de las plántulas de la isla Santa Cruz; los dominios están en la §4.3.
+  hash_texto: aae61951f7a0d92f
+  veredicto: respaldada
+  motivo: >-
+    La §4.1.3 estima proporciones como razón de conteos, con el ejemplo 4.5 de las plántulas de la isla Santa Cruz; no usa variables indicadoras, como decía la línea. Los dominios están en la §4.3. Corregida, la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.1.3
+    pagina: 132
+    hash_pasaje: ec454018f4df41b4
+  - clave: lohr2022sampling
+    loc: §4.1.3
+    pagina: 132
+    hash_pasaje: 811e22dcf268bd3a
+  - clave: lohr2022sampling
+    loc: §4.3
+    pagina: 139
+    hash_pasaje: ea22307b24fb2cb7
+- id: c3-m5-02
+  tipo: atribucion
+  afirmacion: >-
+    La §7.1.1 de Portela y Villeta (2007) abre su capítulo con un ejemplo de una epidemia que muestra la confusión que trata el módulo 5; ese capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin π_k, y con SAS.
+  hash_texto: 62fb1aa0f4a19791
+  veredicto: respaldada
+  motivo: >-
+    La §7.1.1 abre el capítulo con tres ejemplos; el primero es la epidemia de gripe (ej. 7.1), y la p. 209 distingue la razón de la media de cocientes, que es la confusión del módulo 5. El «Ojo» decía que «el libro trabaja siempre bajo m.a.s.», falso para el libro entero (su cap. 8 usa probabilidades de inclusión); pasó a «este capítulo del libro … (sencillo o por estratos)», como dice la p. 243.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: §7.1.1
+    pagina: 207
+    hash_pasaje: 0ed571f525d0c69b
+  - clave: portela2007tecnicas
+    loc: §7.1.1
+    pagina: 209
+    hash_pasaje: e8c751386d260224
+- id: c3-m6-01
+  tipo: atribucion
+  afirmacion: >-
+    La §4.2 de Lohr (2022) trata el estimador de regresión y su varianza.
+  hash_texto: af5a1f3d3219faeb
+  veredicto: respaldada
+  motivo: >-
+    La §4.2 da el estimador de regresión (4.16), su MSE aproximado (4.18–4.19) y su error estándar (4.20–4.21).
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.2
+    pagina: 136
+    hash_pasaje: e868b04ff5aac088
+  - clave: lohr2022sampling
+    loc: §4.2
+    pagina: 137
+    hash_pasaje: db0b3ca445c3ba8e
+- id: c3-m6-02
+  tipo: atribucion
+  afirmacion: >-
+    La §7.2.3 de Portela y Villeta (2007) da el criterio del intercepto para elegir entre razón y regresión, con un ejemplo resuelto; ese capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin π_k, y con SAS.
+  hash_texto: c31ddb64d1bddaa8
+  veredicto: respaldada
+  motivo: >-
+    La p. 229 da el contraste de la constante como criterio para decidirse por la razón, con un solo ejemplo resuelto en la sección (el 7.7). La línea decía «dos ejemplos resueltos»; corregida, la relectura la respalda. El «Ojo» decía que «el libro trabaja siempre bajo m.a.s.», falso para el libro entero (su cap. 8 usa probabilidades de inclusión); pasó a «este capítulo del libro … (sencillo o por estratos)», como dice la p. 243.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: §7.2.3
+    pagina: 229
+    hash_pasaje: 893d9ee45f598540
+  - clave: portela2007tecnicas
+    loc: §7.2.3
+    pagina: 231
+    hash_pasaje: bf5c103759161d70
+- id: c3-m7-01
+  tipo: atribucion
+  afirmacion: >-
+    El ejercicio 4.32 de Lohr (2022) plantea el estimador de diferencia como la regresión con la pendiente fijada en 1; Lohr no le dedica sección.
+  hash_texto: a37a4ea8a423d403
+  veredicto: respaldada
+  motivo: >-
+    El ejercicio 4.32 (p. 162) plantea la diferencia como la regresión con pendiente fijada en 1; el índice de contenidos no le da sección y el alfabético remite solo a la p. 162.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejercicio 4.32
+    pagina: 162
+    hash_pasaje: 73a35ee3ec64decc
+- id: c3-m7-02
+  tipo: atribucion
+  afirmacion: >-
+    El ejemplo 4.7 de Lohr (2022) es el de los árboles muertos, y el libro lo resuelve por regresión, no por diferencia.
+  hash_texto: 42e35ef9cc8c52c7
+  veredicto: respaldada
+  motivo: >-
+    El ejemplo 4.7 es el de los árboles muertos y se resuelve solo por regresión (ŷ_reg = 11,99). La línea decía «allí», ambiguo; pasó a «el libro».
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 4.7
+    pagina: 137
+    hash_pasaje: 0a78bf701e60d8d2
+- id: c3-m7-03
+  tipo: atribucion
+  afirmacion: >-
+    La §7.2.3 de Portela y Villeta (2007) trae las dos desigualdades con sus condiciones de igualdad y salvedades sobre la pendiente estimada; ese capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin π_k, y con SAS.
+  hash_texto: 9a8d49ef6ab38ea3
+  veredicto: respaldada
+  motivo: >-
+    El teorema 7.12 (p. 228) da las dos desigualdades con sus condiciones de igualdad, y la p. 229 las salvedades sobre la pendiente estimada. El «Ojo» decía que «el libro trabaja siempre bajo m.a.s.», falso para el libro entero (su cap. 8 usa probabilidades de inclusión); pasó a «este capítulo del libro … (sencillo o por estratos)», como dice la p. 243.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: §7.2.3
+    pagina: 228
+    hash_pasaje: 83e4f6fb74608e52
+  - clave: portela2007tecnicas
+    loc: §7.2.3
+    pagina: 229
+    hash_pasaje: 83648a601563d82b
+- id: c3-m8-01
+  tipo: atribucion
+  afirmacion: >-
+    El ejemplo 7.9 de Portela y Villeta (2007) es la producción de tomates en tres regiones, con la cosecha de calabacín del año anterior como variable auxiliar.
+  hash_texto: d2b7885cb7d601b3
+  veredicto: respaldada
+  motivo: >-
+    Ejemplo 7.9, p. 235: tomates en tres regiones, con la cosecha de calabacín del año anterior como variable auxiliar.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: ejemplo 7.9
+    pagina: 235
+    hash_pasaje: afc21ab739687a27
+  - clave: portela2007tecnicas
+    loc: ejemplo 7.9
+    pagina: 235
+    hash_pasaje: 0f495b37132dab4b
+- id: c3-m8-02
+  tipo: dato
+  afirmacion: >-
+    Portela y Villeta (2007) publican 316,16 en su tabla 7.9 y un total de 494 670 en la p. 239.
+  hash_texto: 8bf4bafb204d4f4b
+  veredicto: respaldada
+  motivo: >-
+    316,16 está en la tabla 7.9 (p. 236); 494 670 no está en la tabla, sino en el texto de la p. 239. Se añadió una segunda cita, a la p. 239, para ese total. Fuera de la etiqueta, la tabla 7.8 imprime 20,8 (no 20,80): se corrigió.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: tabla 7.9
+    pagina: 236
+    hash_pasaje: 38abfec73273da47
+  - clave: portela2007tecnicas
+    loc: p. 239
+    pagina: 239
+    hash_pasaje: a240945b3827847d
+- id: c3-m8-03
+  tipo: atribucion
+  afirmacion: >-
+    La §7.2.4 de Portela y Villeta (2007) trata la estimación separada y combinada de regresión y trae el ejemplo de los tomates con su figura; ese capítulo del libro trabaja bajo m.a.s. (sencillo o por estratos), sin π_k, y con SAS.
+  hash_texto: 5b93a51280ebc2ed
+  veredicto: respaldada
+  motivo: >-
+    La §7.2.4 trata los estimadores separado y combinado de regresión y contiene el ejemplo de los tomates con su figura 7.9 (p. 238). La línea decía «sus figuras»; corregida. El «Ojo» decía que «el libro trabaja siempre bajo m.a.s.», falso para el libro entero (su cap. 8 usa probabilidades de inclusión); pasó a «este capítulo del libro … (sencillo o por estratos)», como dice la p. 243.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: §7.2.4
+    pagina: 232
+    hash_pasaje: 6128658cdf2d7480
+  - clave: portela2007tecnicas
+    loc: §7.2.4
+    pagina: 238
+    hash_pasaje: db247097608fa5ae
+- id: c3-m8-04
+  tipo: atribucion
+  afirmacion: >-
+    La §4.5 de Lohr (2022) trata la estimación de razón con muestreo estratificado, separada y combinada.
+  hash_texto: aed57aeac22b3ee1
+  veredicto: respaldada
+  motivo: >-
+    La §4.5 «Ratio Estimation with Stratified Sampling» define los estimadores combinado y separado, con el ejemplo 4.10.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.5
+    pagina: 146
+    hash_pasaje: e239baf5a9616834
+  - clave: lohr2022sampling
+    loc: §4.5
+    pagina: 146
+    hash_pasaje: 6867431570b85981
+- id: c3-m9-01
+  tipo: atribucion
+  afirmacion: >-
+    Lohr (2022) pide demostrar en su ejercicio 4.26 que las medias de dos dominios disjuntos son prácticamente incorreladas bajo m.a.s.
+  hash_texto: 6e2e173adbbac766
+  veredicto: respaldada
+  motivo: >-
+    El ejercicio 4.26 (p. 161) pide mostrar que la covarianza de dos medias de dominio es aproximadamente nula en un m.a.s.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejercicio 4.26
+    pagina: 161
+    hash_pasaje: c0febf8d27d6e653
+  - clave: lohr2022sampling
+    loc: ejercicio 4.26
+    pagina: 161
+    hash_pasaje: efe979258c9104c5
+- id: c3-m9-02
+  tipo: atribucion
+  afirmacion: >-
+    La §4.3 de Lohr (2022) trata la estimación en dominios con el ejemplo de los condados con 600 granjas o más.
+  hash_texto: 82983f8e77583ea3
+  veredicto: respaldada
+  motivo: >-
+    La §4.3 «Estimation in Domains» y su ejemplo 4.8: 129 condados con al menos 600 granjas y 171 con menos, que el módulo 9 reproduce con las cifras del libro.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.3
+    pagina: 139
+    hash_pasaje: ea22307b24fb2cb7
+  - clave: lohr2022sampling
+    loc: §4.3
+    pagina: 140
+    hash_pasaje: 371e1c77b17187d1
+- id: c3-m9-03
+  tipo: atribucion
+  afirmacion: >-
+    El ejercicio 4.26 de Lohr (2022) pide demostrar que Cov(ȳ1, ȳ2) ≈ 0 para dos dominios disjuntos bajo m.a.s.
+  hash_texto: 7615ea9d21b0422b
+  veredicto: respaldada
+  motivo: >-
+    El ejercicio 4.26 (p. 161) pide demostrar que la covarianza de las medias de dos dominios es aproximadamente cero bajo m.a.s.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejercicio 4.26
+    pagina: 161
+    hash_pasaje: 5380335d95a2638c
+  - clave: lohr2022sampling
+    loc: ejercicio 4.26
+    pagina: 161
+    hash_pasaje: b57f57ba2ffe984e
+- id: c3-m9-04
+  tipo: atribucion
+  afirmacion: >-
+    La §11.3 de Lohr (2022), «Using Regression to Compare Domain Means», compara dominios en diseños complejos, donde la covarianza puede no ser nula (por ejemplo, con conglomerados que tienen unidades de los dos dominios); la §14.2 trata la estimación en áreas pequeñas.
+  hash_texto: ffeda4e1468ec981
+  veredicto: respaldada
+  motivo: >-
+    La §11.3 dice que, si los conglomerados tienen unidades de los dos dominios, las medias están correlacionadas; la §14.2 trata dominios con muestras pequeñas. La línea decía que la covarianza «deja de ser nula» sin condición; pasó a «puede dejar de ser nula (por ejemplo, …)» y la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §11.3
+    pagina: 433
+    hash_pasaje: 1acb3adc2ec69b3f
+  - clave: lohr2022sampling
+    loc: §14.2
+    pagina: 507
+    hash_pasaje: 26a892c68cec4f15
+- id: c3-m10-01
+  tipo: atribucion
+  afirmacion: >-
+    La §4.6 de Lohr (2022) trata los modelos para la razón y la regresión y el análisis basado en modelos de agsrs.
+  hash_texto: b96db86688c4a727
+  veredicto: respaldada
+  motivo: >-
+    La §4.6 «Model-Based Theory for Ratio and Regression Estimation» trae los modelos de razón y de regresión; el ejemplo 4.11 es el análisis basado en modelos de agsrs.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.6
+    pagina: 148
+    hash_pasaje: 213663ebe8e7030d
+  - clave: lohr2022sampling
+    loc: §4.6
+    pagina: 150
+    hash_pasaje: 98f86b0242831fd2
+- id: c3-m10-02
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 9 de Gutiérrez (2016) desarrolla el estimador general de regresión como enfoque asistido por modelos en general.
+  hash_texto: ccc225f8aae96014
+  veredicto: respaldada
+  motivo: >-
+    El cap. 9 presenta la inferencia asistida por modelos y construye en la §9.2 el estimador general de regresión como su forma general.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Gutiérrez (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 9
+    instantanea: cap9
+    hash_pasaje: d9714519f113b6f4
+  - clave: gutierrez2016estrategias
+    loc: cap. 9
+    instantanea: cap9
+    hash_pasaje: 94063f90e8599697
+- id: c3-m11-01
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 10 de Gutiérrez (2016) trata los estimadores de calibración, de los que el estimador general de regresión de su capítulo 9 es el caso particular con la distancia ji cuadrado.
+  hash_texto: 0eb4404fdaf9bc80
+  veredicto: respaldada
+  motivo: >-
+    La línea decía que la calibración «parte del» GREG; el libro lo dice al revés (§10.4.1: con la distancia ji cuadrado la calibración toma la forma del GREG, que es un caso particular de la familia). Se corrigió, y la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Gutiérrez (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 10
+    instantanea: cap10
+    hash_pasaje: 2717086b27c2687c
+  - clave: gutierrez2016estrategias
+    loc: cap. 9
+    instantanea: cap9
+    hash_pasaje: 14ebeedbe241268c
+- id: c3-m12-01
+  tipo: atribucion
+  afirmacion: >-
+    Las §8.2 y §8.3 de Gutiérrez (2016) tratan la razón poblacional, como función no lineal de totales, y la mediana, como parámetro distinto del total.
+  hash_texto: 0a95599149884af1
+  veredicto: respaldada
+  motivo: >-
+    La §8.2 llama a la razón función no lineal de totales; la §8.3 trata la mediana sin llamarla no lineal. La línea decía «las dos, como parámetros no lineales» y pasó a distinguirlas; la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Gutiérrez (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §8.2; §8.3
+    instantanea: cap8
+    hash_pasaje: 26234c3f5992baf4
+  - clave: gutierrez2016estrategias
+    loc: §8.2; §8.3
+    instantanea: cap8
+    hash_pasaje: 6f142ddfe346bf75
+- id: c3-m12-02
+  tipo: atribucion
+  afirmacion: >-
+    La §7.3 de Lohr (2022) trata la función de distribución y los cuantiles en encuestas complejas; los intervalos de confianza para cuantiles están en la §9.5.2.
+  hash_texto: 5797795ccfe8124b
+  veredicto: respaldada
+  motivo: >-
+    La §7.3 «Estimating Distribution Functions and Quantiles» estima F y los cuantiles con pesos y remite a la §9.5.2, «Confidence Intervals for Population Quantiles», para sus errores estándar.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §7.3
+    pagina: 285
+    hash_pasaje: c13bf57d06b2c324
+  - clave: lohr2022sampling
+    loc: §9.5.2
+    pagina: 382
+    hash_pasaje: 657eae10fb03df4f
+- id: c3-m13-01
+  tipo: atribucion
+  afirmacion: >-
+    Las dos tablas del módulo 13 son las dos primeras tablas de fórmulas de la §7.3 de Portela y Villeta (2007).
+  hash_texto: 99f30abc729f87b7
+  veredicto: respaldada
+  motivo: >-
+    La §7.3 empieza con la tabla «ESTIMACIÓN DE RAZÓN bajo m.a.s.» (p. 239) y sigue con «ESTIMACIÓN DE REGRESIÓN» (p. 240), seguida de sus expresiones alternativas; son las dos del módulo 13.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: §7.3
+    pagina: 239
+    hash_pasaje: 5bc4f9b66e84ab16
+  - clave: portela2007tecnicas
+    loc: §7.3
+    pagina: 240
+    hash_pasaje: eb9a673141469a3c
+- id: c3-m13-02
+  tipo: atribucion
+  afirmacion: >-
+    La §7.3 de Portela y Villeta (2007) es el formulario completo, de seis tablas: las dos primeras, de razón y regresión bajo m.a.s.; las otras cuatro, de los estimadores separado y combinado de razón y de regresión.
+  hash_texto: 1711504e86386fb3
+  veredicto: respaldada
+  motivo: >-
+    La §7.3 tiene seis tablas: razón y regresión bajo m.a.s., y los estimadores separado y combinado de razón y de regresión. La línea decía «las otras dos … que corresponden al capítulo 4»; son cuatro, y el cap. 4 del material solo trata los de razón. Corregida, la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: §7.3
+    pagina: 239
+    hash_pasaje: 5bc4f9b66e84ab16
+  - clave: portela2007tecnicas
+    loc: §7.3
+    pagina: 240
+    hash_pasaje: e1ec05f02285560f
+  - clave: portela2007tecnicas
+    loc: §7.3
+    pagina: 241
+    hash_pasaje: 7aed4b72d07a0885
+- id: c3-m13-03
+  tipo: atribucion
+  afirmacion: >-
+    Las §4.1 y §4.2 de Lohr (2022) dan las fórmulas de razón y regresión, con su justificación y ejemplos.
+  hash_texto: 868b94fd735845a3
+  veredicto: respaldada
+  motivo: >-
+    Las §4.1 y §4.2 dan las fórmulas de razón y regresión con su justificación (parte de los pasos queda como ejercicio) y los ejemplos. La línea decía «las mismas fórmulas, deducidas»; el formulario usa en la regresión la variante con n − 2 que Lohr da como alternativa (p. 137), y la deducción no es completa. Corregida, la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.1; §4.2
+    pagina: 128
+    hash_pasaje: 1738021bbe5e7785
+  - clave: lohr2022sampling
+    loc: §4.1; §4.2
+    pagina: 136
+    hash_pasaje: 861f05e75dceed22
+- id: c3-m13-04
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 8 de Gutiérrez (2016) da la razón y los coeficientes de regresión en su versión π, válida fuera del m.a.s.
+  hash_texto: f9e2915f5b6d0594
+  veredicto: respaldada
+  motivo: >-
+    El cap. 8 da la razón (§8.2) y los coeficientes de regresión (§8.4) en versión π para cualquier diseño; el GREG del total está en el cap. 9. La línea atribuía al cap. 8 todas las versiones π del formulario y pasó a la razón y los coeficientes; la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Gutiérrez (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 8
+    instantanea: cap8
+    hash_pasaje: df3b50d99487e793
+  - clave: gutierrez2016estrategias
+    loc: cap. 8
+    instantanea: cap8
+    hash_pasaje: c3bd4df787066542
+- id: c3-m14-01
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 4 de Lohr (2022) es el de razón y regresión, y los cuatro ejercicios del módulo 14 usan sus datos.
+  hash_texto: 1510c9c4633aff9c
+  veredicto: respaldada
+  motivo: >-
+    Los cuatro ejercicios del módulo 14 usan datos del cap. 4: agsrs (ej. 4.2 y ejercicio de farms87, p. 158), cherry.csv (p. 158), la región Oeste de la tabla 4.4 (p. 144) y deadtrees (ej. 4.7). La línea decía que el capítulo era «la fuente» de los ejercicios, que son del material; pasó a «usan sus datos». «Semanas 5 y 6» es del cronograma, no del libro.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Lohr (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 4
+    pagina: 158
+    hash_pasaje: 1c8e6e86aba6177d
+  - clave: lohr2022sampling
+    loc: cap. 4
+    pagina: 137
+    hash_pasaje: c5b64dcaf9c52686
+- id: c3-m14-02
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 8 de Gutiérrez (2016) trata la razón y los parámetros no lineales en el marco π general, sin suponer m.a.s., y su capítulo 9 el estimador general de regresión.
+  hash_texto: d5709b0efbd96643
+  veredicto: respaldada
+  motivo: >-
+    El cap. 8 estima la razón y los parámetros no lineales linealizando con Horvitz–Thompson, sin suponer m.a.s.; la §9.2 es el estimador general de regresión.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Gutiérrez (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 8
+    instantanea: cap8
+    hash_pasaje: 63095e94f0bdfd68
+  - clave: gutierrez2016estrategias
+    loc: cap. 9
+    instantanea: cap9
+    hash_pasaje: b6b56a22ee4bd1ae
+- id: c3-m14-03
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 10 de Gutiérrez (2016) trata la calibración.
+  hash_texto: 1833bf53cd01d479
+  veredicto: respaldada
+  motivo: >-
+    El cap. 10, «Estimadores de calibración», trata íntegramente la calibración.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Gutiérrez (Sonnet 5.5, contexto limpio); los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 10
+    instantanea: cap10
+    hash_pasaje: d7643ae1ec68e79f
+  - clave: gutierrez2016estrategias
+    loc: cap. 10
+    instantanea: cap10
+    hash_pasaje: 200bc8650b81ddee
