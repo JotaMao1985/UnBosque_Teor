@@ -10434,4 +10434,16 @@ su afirmación en el registro, leídas en el ejemplar por un FU independiente y 
   - En el navegador, por HTTP: las siete citas del cap. 2 enlazan con su entrada del pie (cuatro obras), sin errores
     de KaTeX ni de consola. A 393 px, el ancho que dio la emulación, el documento no desborda.
 
-**Commit `b54e80a`** (10 rutas por su nombre); en `origin/main` el 1 dic (`d7985a6..b54e80a`). **Publicado** en `gh-pages` el 1 dic (`278370a..8f892bb`): el árbol publicado es `b54e80a:sitio`, Pages compiló `8f892bb` y el capítulo 2 en vivo es idéntico byte a byte al del commit (siete citas). Falta, opcional, refrescar el vault.
+**Commit `b54e80a`** (10 rutas por su nombre); en `origin/main` el 1 dic (`d7985a6..b54e80a`). **Publicado** en `gh-pages` el 1 dic (`278370a..8f892bb`): el árbol publicado es `b54e80a:sitio`, Pages compiló `8f892bb` y el capítulo 2 en vivo es idéntico byte a byte al del commit (siete citas). Nota de la publicación: `6e0ce37`, en `origin/main`.
+
+**Vault y bitácora (2 dic, Javier: «Sí, refréscalo»):**
+- Las notas de Muestreo se midieron sobre un `git archive` de `6e0ce37`. Antes se le dio a cada archivo la fecha de su
+  último commit: `git archive` les pone a todos la del commit, y `modificado` habría marcado hoy los ocho capítulos.
+- Cap. 1: `modificado` 2026-11-30 (la cita del DANE, T7.162). Cap. 2: 447 KB, 2026-12-01. El curso queda en 3754 KB.
+- En `Fuentes/` cambian solo las cuatro obras del cap. 2: Gutiérrez pasa de 8 a 11 citas, Lohr de 51 a 53, y Lumley y
+  Särndal de 1 a 2.
+- `prueba_fuentes` y `prueba_no_regresion` pasan. `audita_vault` da 5 hallazgos, ninguno de Muestreo.
+- Antes se respaldaron `Capitulos/`, `Cursos/` y `Fuentes/` del vault. Lo que no es de Muestreo se restauró byte a byte:
+  `genera_vault.py` tocaba cuatro notas de Series y `genera_fuentes.py`, seis fuentes de Series.
+- La bitácora del 2 dic es nueva, con la sección «Muestreo · citas del capítulo 2, al sistema verificado y
+  publicadas». Como en las pasadas anteriores, en el repositorio del vault no se hizo commit.
