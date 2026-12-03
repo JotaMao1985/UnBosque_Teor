@@ -10506,3 +10506,10 @@ Falta, opcional, refrescar el vault.
 - La bitácora del 2 dic gana la sección «Muestreo · citas del capítulo 3, al sistema verificado y publicadas». En el
   repositorio del vault no se hizo commit.
 
+**Las tres observaciones del FU, atendidas (2 dic, Javier: «Sí, atiéndelas»).**
+- El formulario del M13 explica ya, frente a Portela, que usa n − 2 en la varianza de la regresión. Es la afirmación
+  nueva c3-m13-05 (cuasivarianzas de divisor n − 1, pp. 24 y 240), leída por el FU, corregida y releída.
+- El M6 dice «un criterio práctico» en lugar de «el modo estándar».
+- La instantánea del cap. 9 de Gutiérrez está completa: la web tampoco tiene la §9.4.
+- Protocolo en verde, ensamblado `33e8c2df…`. Sin commit.
+

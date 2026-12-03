@@ -5138,7 +5138,7 @@ round(c(b0 = b0, b1 = b1, regresion_a_mano = t_regresion,
 
       <div class="note">
         <p><strong>El criterio, y su letra pequeña.</strong> Ajustar la recta libre y mirar el p-valor del
-          intercepto es el modo estándar de elegir entre razón y regresión: si no es significativo, la recta pasa
+          intercepto es un criterio práctico para elegir entre razón y regresión: si no es significativo, la recta pasa
           por el origen y se prefiere la razón, que estima un parámetro menos; si lo es, se paga ese parámetro y se
           usa la regresión. Tres cosas que el contraste no dice solo:</p>
         <ul style="margin-bottom:0;">
@@ -6546,11 +6546,14 @@ print(pd.DataFrame({
         región II.</p>
 
       <div class="note">
-        <p><strong>Si lo comparas con el libro, dos cambios de letra.</strong> Portela llama $R$ a la razón
+        <p><strong>Si lo comparas con el libro, dos cambios de letra y uno de fondo.</strong> Portela llama $R$ a la razón
           poblacional, que aquí es $B$; y escribe $\hat{\bar y}$ para la media <em>muestral</em>, que aquí es
           $\bar y$ a secas. Su $\bar x$ es la media poblacional del auxiliar, que aquí lleva subíndice:
           $\bar x_U$. El glosario del módulo 1 cruza esta notación con la de Lohr y la de Gutiérrez; el cruce
-          con Portela es el de este recuadro.</p>
+          con Portela es el de este recuadro. <span data-afirma="c3-m13-05">El de fondo es el del aviso de arriba: el libro
+          estima la varianza del estimador de regresión con las cuasivarianzas muestrales ($s_y^2$, $s_x^2$,
+          $s_{xy}$, de divisor $n-1$), sin el factor $\frac{n-1}{n-2}$
+          <cite class="cita" data-ref="portela2007tecnicas" data-loc="p. 24; p. 240"><a class="cita-enlace" href="#pie-portela2007tecnicas" title="Portela, J., y Villeta, M. (2007). Técnicas básicas de muestreo con SAS (1.ª ed.).">(Portela y Villeta, 2007, p. 24; p. 240)</a></cite>.</span></p>
         <p style="margin-bottom:0;">Un aviso de citación: el capítulo 7 del libro <strong>repite números de
           teorema</strong> —hay dos «Teorema 7.7» y dos «Corolario 7.7»—, así que conviene citarlo por sección y
           página, nunca por número.</p>

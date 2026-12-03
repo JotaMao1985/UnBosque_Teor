@@ -706,6 +706,26 @@ afirmaciones:
     loc: cap. 8
     instantanea: cap8
     hash_pasaje: c3bd4df787066542
+- id: c3-m13-05
+  tipo: atribucion
+  afirmacion: >-
+    Portela y Villeta (2007) estiman la varianza del estimador de regresión (p. 240) con las cuasivarianzas muestrales, que definen con divisor n − 1 (p. 24), sin el factor (n − 1)/(n − 2) que usa el formulario del módulo 13.
+  hash_texto: a3e6b69d25a04efe
+  veredicto: respaldada
+  motivo: >-
+    La p. 240 estima V(ȳ_reg) con s_y², s_x² y s_xy (o (1 − r²) s_y²), sin factor (n − 1)/(n − 2); el ejemplo 7.7 (p. 231) lo confirma con números. La p. 24 llama «cuasivarianza muestral» a s², con divisor n − 1 (se lee en el render de la fórmula; el texto extraído lo pierde), y «varianza muestral» a la de divisor n. La primera versión decía «varianzas muestrales» y citaba solo la p. 240; corregida, la relectura la respalda.
+  redactado_por: sesión maestra, migración de citas del cap. 3 (T7.164)
+  verificado_por: lector FU de la migración del cap. 3, tanda Portela (Sonnet 5.5, contexto limpio), con relectura; los pasajes se rehicieron por guion
+  fecha: 2026-12-02
+  fuentes:
+  - clave: portela2007tecnicas
+    loc: p. 24; p. 240
+    pagina: 240
+    hash_pasaje: 3fa52e847a8b6b4f
+  - clave: portela2007tecnicas
+    loc: p. 24; p. 240
+    pagina: 24
+    hash_pasaje: f0808ad28a9d3d85
 - id: c3-m14-01
   tipo: atribucion
   afirmacion: >-
