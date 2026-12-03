@@ -10513,3 +10513,8 @@ Falta, opcional, refrescar el vault.
 - La instantánea del cap. 9 de Gutiérrez está completa: la web tampoco tiene la §9.4.
 - Protocolo en verde, ensamblado `33e8c2df…`. Sin commit.
 
+**Commit `6556390`**, en `origin/main` el 3 dic (`b083754..6556390`). **Publicado** en `gh-pages` el 3 dic (`b4d2a17..d24e8f3`):
+el árbol es `6556390:sitio`, Pages compiló `d24e8f3` y el cap. 3 en vivo es idéntico byte a byte al commit. El vault no
+cambia de forma apreciable: el cap. 3 crece unos cientos de bytes y las fuentes ganan una afirmación de Portela. Se
+refresca con la próxima pasada.
+
