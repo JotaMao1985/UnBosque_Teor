@@ -1,7 +1,7 @@
 {
   "norma": 1,
   "curso": 20939,
-  "generado": "2026-12-01",
+  "generado": "2026-12-02",
   "obras": {
     "arnold1991intraclutch": {
       "rol": "primaria",
@@ -202,6 +202,19 @@
       "afirmaciones": {},
       "sin_marcar": 1
     },
+    "kish1965survey": {
+      "rol": "complementaria",
+      "ejemplar": false,
+      "edicion_comprobada": null,
+      "capitulos": [
+        3,
+        4,
+        5
+      ],
+      "citas": 0,
+      "afirmaciones": {},
+      "sin_marcar": 3
+    },
     "levy2008sampling": {
       "rol": "complementaria",
       "ejemplar": false,
@@ -326,6 +339,17 @@
       "citas": 0,
       "afirmaciones": {},
       "sin_marcar": 1
+    },
+    "portela2007tecnicas": {
+      "rol": "complementaria",
+      "ejemplar": true,
+      "edicion_comprobada": "1.ª ed., 2007 (página de créditos del PDF)",
+      "capitulos": [
+        3
+      ],
+      "citas": 0,
+      "afirmaciones": {},
+      "sin_marcar": 11
     },
     "rao1988resampling": {
       "rol": "primaria",

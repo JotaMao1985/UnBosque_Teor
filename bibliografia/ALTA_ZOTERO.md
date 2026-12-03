@@ -101,13 +101,10 @@ la ficha.
 
 ## Lo que falta
 
-- **Portela y Villeta (2007):** Zotero no resolvió el ISBN 9788496866133 («Lookup Failed»).
-  Hay que crear la ficha a mano desde la página de créditos del PDF, con la etiqueta
-  `origen: portada`. El ejemplar ya está registrado e indexado como `portela2007tecnicas`.
 - **Thompson (2012):** Crossref dice edición 1 y el syllabus dice 3.ª. Falta evidencia para
   enmendarlo: se comprueba en la portada cuando haya ejemplar.
 - **Etiqueta `rol: texto-guia`** en la ficha de Lohr 3.ª.
-- **Esperan ejemplar** (el ISBN se toma de su portada): Cochran (1977), Kish (1965), Groves
+- **Esperan ejemplar** (el ISBN se toma de su portada): Cochran (1977), Groves
   et al. (*Survey Methodology*).
 - **Web o informe:** Owen, Settles, AAPOR *Standard Definitions*, Penn State STAT 506, guía de
   scikit-learn, NHANES.
@@ -134,3 +131,14 @@ propio, van como cita de segunda mano y en la lista de referencias aparece Lohr.
   al cambiar de ítem, lo escrito desaparece. Hace falta tomar la pantalla (con permiso), escribir
   cada campo y confirmarlo con Intro. Conviene rellenar de abajo arriba: el título, al ocupar
   varias líneas, desplaza los campos que tiene debajo.
+
+## Hecho a mano el 2026-12-02 (migración de citas del cap. 3)
+
+- **Portela y Villeta (2007)** (`portela2007tecnicas`, Zotero `VMNNAZ32`, en «2 Complementaria»): desde la primera
+  página del PDF, que da título, autores, 1.ª edición, 2007 e ISBN, con la etiqueta `origen: portada`. No da editorial
+  ni lugar, y quedan vacíos. Los autores van como «Portela, Javier» y «Villeta, María», que es como firman el pie de
+  cada página («© J. Portela, M. Villeta»); la portada da los dos apellidos.
+- **Kish (1965)** (`kish1965survey`, Zotero `7SGHU2SJ`, en «2 Complementaria»): sin ejemplar, con lo que da la
+  bibliografía de Portela y Villeta («Kish, L. (1965) Survey Sampling. Wiley. New York.», p. 474 del PDF), con la
+  etiqueta `origen: segunda mano`. Se cita solo de segunda mano, por Portela.
+

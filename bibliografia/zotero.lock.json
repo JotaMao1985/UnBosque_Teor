@@ -157,6 +157,15 @@
       "tipo": "journalArticle",
       "zotero": "N5AXKW8F"
     },
+    "kish1965survey": {
+      "adjuntos": [],
+      "etiquetas": [
+        "origen: segunda mano"
+      ],
+      "rol": "complementaria",
+      "tipo": "book",
+      "zotero": "7SGHU2SJ"
+    },
     "levy2008sampling": {
       "adjuntos": [],
       "etiquetas": [],
@@ -226,6 +235,15 @@
       "rol": "primaria",
       "tipo": "journalArticle",
       "zotero": "YIMLZNGS"
+    },
+    "portela2007tecnicas": {
+      "adjuntos": [],
+      "etiquetas": [
+        "origen: portada"
+      ],
+      "rol": "complementaria",
+      "tipo": "book",
+      "zotero": "VMNNAZ32"
     },
     "rao1988resampling": {
       "adjuntos": [],

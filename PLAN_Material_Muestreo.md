@@ -10447,3 +10447,22 @@ su afirmación en el registro, leídas en el ejemplar por un FU independiente y 
   `genera_vault.py` tocaba cuatro notas de Series y `genera_fuentes.py`, seis fuentes de Series.
 - La bitácora del 2 dic es nueva, con la sección «Muestreo · citas del capítulo 2, al sistema verificado y
   publicadas». Como en las pasadas anteriores, en el repositorio del vault no se hizo commit.
+
+### T7.164 — Las citas del capítulo 3, al sistema verificado (en curso, desde 2026-12-02)
+
+Javier: «Sí, el cap. 3» y, sobre el plan, «Sí, empieza». El plan está en `PLAN_Cap3_Citas.md`, fuera de git. Hay 46 citas
+a mano: Lohr 18, Portela 11, Gutiérrez 9, Särndal 3, Lumley 3, Deville y Särndal 1, Kish 1. Decisiones:
+- **D1.** De Lohr, solo la 3.ª edición.
+- **D2.** Kish, de segunda mano por Portela, p. 212.
+- **D3.** Fichas de Portela y Kish dadas de alta a mano en Zotero.
+
+**Fase 0 (2 dic): fichas.**
+- `portela2007tecnicas` y `kish1965survey`, en «20939 › 2 Complementaria», con control de pantalla. Comprobadas por la
+  API local; los conteos de las demás colecciones no cambian.
+- `exporta_zotero.py` las lleva a `referencias.json`, que coincide con Zotero (38 obras). `obras.tsv`,
+  `ALTA_ZOTERO.md` y `uso_fuentes.json` quedan al día.
+- Línea base: `--anota` retiró cuatro L1 (122 → 115 defectos).
+- Quedan 3 hallazgos: el L7 de Kish con su clave nueva, en los caps. 3, 4 y 5. Es el mismo defecto de antes con otro
+  nombre. Javier: «Sí, admítelos». `--anota --admite` los grabó, y la línea base queda en 118 defectos (de 122): siete
+  retirados y tres renombrados. El auditor no da nada nuevo, `--cierre 1` y `--cierre 2` están limpios y el arnés
+  pasa 71/71.

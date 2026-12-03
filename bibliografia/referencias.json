@@ -640,6 +640,27 @@
     "volume": "87"
   },
   {
+    "author": [
+      {
+        "family": "Kish",
+        "given": "L."
+      }
+    ],
+    "citation-key": "kish1965survey",
+    "id": "kish1965survey",
+    "issued": {
+      "date-parts": [
+        [
+          "1965"
+        ]
+      ]
+    },
+    "publisher": "Wiley",
+    "publisher-place": "New York",
+    "title": "Survey sampling",
+    "type": "book"
+  },
+  {
     "DOI": "10.1002/9780470374597",
     "ISBN": "978-0-470-04007-2",
     "URL": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470374597",
@@ -979,6 +1000,31 @@
     "title-short": "On the Two Different Aspects of the Representative Method",
     "type": "article-journal",
     "volume": "97"
+  },
+  {
+    "ISBN": "978-84-96866-13-3",
+    "author": [
+      {
+        "family": "Portela",
+        "given": "Javier"
+      },
+      {
+        "family": "Villeta",
+        "given": "María"
+      }
+    ],
+    "citation-key": "portela2007tecnicas",
+    "edition": "1",
+    "id": "portela2007tecnicas",
+    "issued": {
+      "date-parts": [
+        [
+          "2007"
+        ]
+      ]
+    },
+    "title": "Técnicas básicas de muestreo con SAS",
+    "type": "book"
   },
   {
     "DOI": "10.1080/01621459.1988.10478591",
