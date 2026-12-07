@@ -63,6 +63,10 @@ PERFILES = {
         "calidad": "paginas",
         "secciones": "ninguna",
     },
+    "kohavi1995study": {          # escaneo con OCR; el número impreso va al pie, no en la cabecera
+        "calidad": "probable",
+        "secciones": "ninguna",
+    },
     "portela2007tecnicas": {
         "calidad": "paginas",
         "secciones": "indice",
@@ -220,11 +224,12 @@ def main() -> int:
     desfase, acuerdo = desfase_votado(hojas)
     manual = (lee_yaml(EJEMPLARES).get(args.clave) or {}).get("desfase")
     fallas = 0
-    if manual is not None and manual != desfase:
+    if manual is not None and acuerdo and manual != desfase:   # sin votos no hay con qué comparar
         print(f"FALLA  desfase: ejemplares.yml dice {manual} y las cabeceras votan {desfase}")
         fallas += 1
     desfase = manual if manual is not None else desfase
     ultima = max(hojas) - desfase
+    primera = max(1, min(hojas) - desfase)   # un artículo de actas no empieza en la página 1
     print(f"OK     desfase {desfase} (página del archivo − página impresa); "
           f"{acuerdo:.0%} de las cabeceras con número lo confirman"
           + ("" if manual is not None else "; falta fijarlo a mano en ejemplares.yml"))
@@ -253,7 +258,7 @@ def main() -> int:
         for numero, pagina in rotulos(hojas, desfase, perfil[tipo]).items():
             loc[f"{tipo} {numero}"] = {"p": [pagina, pagina]}
 
-    guarda_indice(args.clave, perfil["calidad"], EXTRACTOR, loc, paginas=[1, ultima])
+    guarda_indice(args.clave, perfil["calidad"], EXTRACTOR, loc, paginas=[primera, ultima])
 
     cuenta = collections.Counter(k.split(" ")[0] if not k.startswith("§") else "§" for k in loc)
     print(f"OK     {args.clave} ({perfil['calidad']}): " + ", ".join(f"{n} {t}" for t, n in cuenta.items()))

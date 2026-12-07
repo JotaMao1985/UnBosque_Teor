@@ -1,7 +1,7 @@
 {
   "norma": 1,
   "curso": 20939,
-  "generado": "2026-12-02",
+  "generado": "2026-12-03",
   "obras": {
     "arnold1991intraclutch": {
       "rol": "primaria",
@@ -44,6 +44,18 @@
       "citas": 0,
       "afirmaciones": {},
       "sin_marcar": 1
+    },
+    "cochran1977sampling": {
+      "rol": "basica",
+      "ejemplar": false,
+      "edicion_comprobada": null,
+      "capitulos": [
+        4,
+        5
+      ],
+      "citas": 0,
+      "afirmaciones": {},
+      "sin_marcar": 2
     },
     "dalenius1959minimum": {
       "rol": "primaria",
@@ -214,6 +226,17 @@
       "citas": 1,
       "afirmaciones": {},
       "sin_marcar": 2
+    },
+    "kohavi1995study": {
+      "rol": "primaria",
+      "ejemplar": true,
+      "edicion_comprobada": "Ponencia de 1995 en las actas de IJCAI-95, por su primera página («A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection», Ron Kohavi, Stanford University) y por el pie de cada página, que alterna «KOHAVI» y «LEARNING» con el número impreso: las 7 páginas del PDF son las 1137 a 1143. La tabla de contenido del volumen 2 en el sitio de IJCAI dice «Pages 1137–1144».",
+      "capitulos": [
+        4
+      ],
+      "citas": 0,
+      "afirmaciones": {},
+      "sin_marcar": 1
     },
     "levy2008sampling": {
       "rol": "complementaria",

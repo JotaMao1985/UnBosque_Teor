@@ -44,6 +44,15 @@
       "tipo": "journalArticle",
       "zotero": "NXLIYXXV"
     },
+    "cochran1977sampling": {
+      "adjuntos": [],
+      "etiquetas": [
+        "origen: segunda mano"
+      ],
+      "rol": "basica",
+      "tipo": "book",
+      "zotero": "APD4DP7T"
+    },
     "dalenius1959minimum": {
       "adjuntos": [],
       "etiquetas": [],
@@ -165,6 +174,15 @@
       "rol": "complementaria",
       "tipo": "book",
       "zotero": "7SGHU2SJ"
+    },
+    "kohavi1995study": {
+      "adjuntos": [],
+      "etiquetas": [
+        "origen: portada"
+      ],
+      "rol": "primaria",
+      "tipo": "conferencePaper",
+      "zotero": "BZ6SFN49"
     },
     "levy2008sampling": {
       "adjuntos": [],

@@ -40,6 +40,21 @@ heck201865:
   procedencia: PDF de acceso abierto que Zotero descargó al dar de alta la obra por su DOI\n    (adjunto
     TUEQ57JS); su huella coincide con la que anotó el candado de Zotero.
   sha256: 593b4cedc3580a4b7265961732d5ee90d272f96d455fa132aa36b95a13190e5f
+kohavi1995study:
+  archivo: kohavi1995study.pdf
+  desfase: -1136
+  edicion_comprobada: 'Ponencia de 1995 en las actas de IJCAI-95, por su primera página («A Study of Cross-Validation
+    and Bootstrap for Accuracy Estimation and Model Selection», Ron Kohavi, Stanford University) y por el pie
+    de cada página, que alterna «KOHAVI» y «LEARNING» con el número impreso: las 7 páginas del PDF son las
+    1137 a 1143. La tabla de contenido del volumen 2 en el sitio de IJCAI dice «Pages 1137–1144».'
+  formato: pdf
+  paginas: 7
+  paginas_sin_texto: 0
+  procedencia: PDF escaneado con capa de OCR, descargado el 2026-12-03 de https://ijcai.org/proceedings/1995/0147.pdf
+    (enlazado desde https://www.ijcai.org/Proceedings/1995-2, actas de la Fourteenth International Joint
+    Conference on Artificial Intelligence, vol. 2), con permiso de Javier, para la migración de citas del cap. 4
+    (T7.165).
+  sha256: ebdde714dd108cf3342f8d0ee15deaa81ab2a65aea6ab5fcede1757626553d82
 lohr1999sampling:
   archivo: lohr1999sampling.pdf
   desfase: 9

@@ -104,11 +104,10 @@ la ficha.
 - **Thompson (2012):** Crossref dice edición 1 y el syllabus dice 3.ª. Falta evidencia para
   enmendarlo: se comprueba en la portada cuando haya ejemplar.
 - **Etiqueta `rol: texto-guia`** en la ficha de Lohr 3.ª.
-- **Esperan ejemplar** (el ISBN se toma de su portada): Cochran (1977), Groves
-  et al. (*Survey Methodology*).
+- **Espera ejemplar** (el ISBN se toma de su portada): Groves et al. (*Survey Methodology*).
 - **Web o informe:** Owen, Settles, AAPOR *Standard Definitions*, Penn State STAT 506, guía de
   scikit-learn, NHANES.
-- **Sin DOI:** Kohavi (1995), Schouten, Cobben y Bethlehem (2009), Schaul et al. (2016),
+- **Sin DOI:** Schouten, Cobben y Bethlehem (2009), Schaul et al. (2016),
   Basu (1971), Hájek (1960), Lahiri (1951), Gnap (1995).
 - **Paquetes de R:** rsample y SDAResources (con `citation("paquete")`).
 - **Dos formas del mismo autor:** «Gutiérrez, Andrés» (el libro, por su portada) y «Gutierrez Rojas,
@@ -142,3 +141,12 @@ propio, van como cita de segunda mano y en la lista de referencias aparece Lohr.
   bibliografía de Portela y Villeta («Kish, L. (1965) Survey Sampling. Wiley. New York.», p. 474 del PDF), con la
   etiqueta `origen: segunda mano`. Se cita solo de segunda mano, por Portela.
 
+## Hecho a mano el 2026-12-03 (migración de citas del cap. 4)
+
+- **Cochran (1977)** (`cochran1977sampling`, Zotero `APD4DP7T`, en «1 Básica»): sin ejemplar, con lo que da la lista
+  de referencias de Lohr 3.ª, p. 601 («Cochran, W. G. (1977). Sampling Techniques, 3rd ed. New York: Wiley.»), con la
+  etiqueta `origen: segunda mano`. Se cita de segunda mano, por Lohr (p. 101).
+- **Kohavi (1995)** (`kohavi1995study`, Zotero `BZ6SFN49`, en «3 Fuentes primarias»): ponencia de las actas de IJCAI-95,
+  vol. 2, desde la primera página del PDF y el pie de cada página (pp. 1137–1143), con la etiqueta `origen: portada`. El
+  PDF, de acceso abierto en ijcai.org, se bajó con permiso de Javier y quedó registrado como ejemplar
+  (`fuentes/kohavi1995study.pdf`, fuera de git). El índice del volumen en ijcai.org dice «Pages 1137–1144».

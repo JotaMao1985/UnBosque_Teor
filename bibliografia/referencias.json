@@ -153,6 +153,28 @@
     "volume": "45"
   },
   {
+    "author": [
+      {
+        "family": "Cochran",
+        "given": "W. G."
+      }
+    ],
+    "citation-key": "cochran1977sampling",
+    "edition": "3",
+    "id": "cochran1977sampling",
+    "issued": {
+      "date-parts": [
+        [
+          "1977"
+        ]
+      ]
+    },
+    "publisher": "Wiley",
+    "publisher-place": "New York",
+    "title": "Sampling Techniques",
+    "type": "book"
+  },
+  {
     "DOI": "10.1080/01621459.1959.10501501",
     "ISSN": "0162-1459, 1537-274X",
     "URL": "http://www.tandfonline.com/doi/abs/10.1080/01621459.1959.10501501",
@@ -659,6 +681,29 @@
     "publisher-place": "New York",
     "title": "Survey sampling",
     "type": "book"
+  },
+  {
+    "URL": "https://www.ijcai.org/proceedings/1995/0147.pdf",
+    "author": [
+      {
+        "family": "Kohavi",
+        "given": "Ron"
+      }
+    ],
+    "citation-key": "kohavi1995study",
+    "container-title": "Proceedings of the Fourteenth International Joint Conference on Artificial Intelligence",
+    "id": "kohavi1995study",
+    "issued": {
+      "date-parts": [
+        [
+          "1995"
+        ]
+      ]
+    },
+    "page": "1137-1143",
+    "title": "A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection",
+    "type": "paper-conference",
+    "volume": "2"
   },
   {
     "DOI": "10.1002/9780470374597",
