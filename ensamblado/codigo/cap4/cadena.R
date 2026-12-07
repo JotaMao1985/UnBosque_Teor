@@ -608,13 +608,14 @@ round(c(lohr_4.27 = ee_lohr, survey = SE(svymean(~acres92, disP))[[1]],
 # Y survey no calcula ninguna de las dos: trata la postestratificacion como una
 # CALIBRACION y estima la varianza de diseno del estimador calibrado,
 # linealizando los residuos con los factores g_h = N_h / N_h estimado. Es la
-# receta de linealizacion de Lohr (la cita el texto), y reproduce su cifra:
+# receta de Lohr con los factores de calibracion (la cita el texto), con un
+# factor por postestrato, y reproduce su cifra:
 g_h <- as.numeric(Nh) / (w0 * as.numeric(n_obs))
 z_i <- g_h[match(agsrs$region, names(Nh))] *
        (agsrs$acres92 - tapply(agsrs$acres92, agsrs$region, mean)[agsrs$region])
 print(round(c(survey = SE(svymean(~acres92, disP))[[1]],
-              receta_4.1.4 = sqrt((1 - 300 / N) * var(z_i) / 300)), 4), digits = 9)
-#>       survey receta_4.1.4
+              receta_calib = sqrt((1 - 300 / N) * var(z_i) / 300)), 4), digits = 9)
+#>       survey receta_calib
 #>   17513.4478   17513.4478
 
 cat("\n###BLOQUE-R15###\n")

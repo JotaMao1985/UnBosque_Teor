@@ -142,8 +142,7 @@
       ],
       "citas": 28,
       "afirmaciones": {
-        "respaldada": 18,
-        "pendiente": 6
+        "respaldada": 24
       },
       "sin_marcar": 32
     },
@@ -237,7 +236,7 @@
       ],
       "citas": 1,
       "afirmaciones": {
-        "pendiente": 1
+        "respaldada": 1
       },
       "sin_marcar": 0
     },
@@ -311,9 +310,8 @@
       ],
       "citas": 107,
       "afirmaciones": {
-        "respaldada": 61,
-        "con-matiz": 2,
-        "pendiente": 35
+        "respaldada": 96,
+        "con-matiz": 2
       },
       "sin_marcar": 75
     },
