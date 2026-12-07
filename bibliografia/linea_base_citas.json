@@ -1,11 +1,6 @@
 {
  "_leeme": "Línea base con trinquete de precalculo/verifica_citas.py: las citas escritas a mano que el material ya traía y sus defectos conocidos. Solo puede encoger. No se edita a mano: `--anota` retira lo arreglado y `--anota --admite` añade lo nuevo, después de revisarlo.",
  "defectos": {
-  "capitulo-4|pie|L7|falta|dalenius1959minimum": "[L7] «dalenius1959minimum» se cita en la página y no está en el pie",
-  "capitulo-4|pie|L7|falta|holt1979post": "[L7] «holt1979post» se cita en la página y no está en el pie",
-  "capitulo-4|pie|L7|falta|kohavi1995study": "[L7] «kohavi1995study» se cita en la página y no está en el pie",
-  "capitulo-4|pie|L7|falta|lumley2010complex": "[L7] «lumley2010complex» se cita en la página y no está en el pie",
-  "capitulo-4|pie|L7|sobra|lumley2004analysis": "[L7] «lumley2004analysis» está en el pie y la página no la cita",
   "capitulo-5|M10|7b6b68e226|L4|scikit-learn-guia|localizador": "[L4] «scikit-learn-guia» no tiene ejemplar registrado y se cita con localizador (§3.1.2)",
   "capitulo-5|M10|b435938ed9|L4|gelman-hill|localizador": "[L4] «gelman-hill» no tiene ejemplar registrado y se cita con localizador (cap. 12)",
   "capitulo-5|M4|b3055def42|L4|kish-1965|localizador": "[L4] «kish-1965» no tiene ejemplar registrado y se cita con localizador (§5.4)",
