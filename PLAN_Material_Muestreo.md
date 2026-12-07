@@ -10518,3 +10518,74 @@ el árbol es `6556390:sitio`, Pages compiló `d24e8f3` y el cap. 3 en vivo es id
 cambia de forma apreciable: el cap. 3 crece unos cientos de bytes y las fuentes ganan una afirmación de Portela. Se
 refresca con la próxima pasada.
 
+
+### T7.165 — Las citas del capítulo 4, al sistema verificado (hecha y publicada, 2026-12-03 a 2026-12-07)
+
+Javier: «Sí, el cap. 4» y, sobre el plan, «Sí, empieza». El plan está en `PLAN_Cap4_Citas.md`, fuera de git. Decisiones:
+- **D1.** De Lohr, solo la 3.ª edición.
+- **D2.** Kish, de segunda mano por Lohr, p. 286 (§7.4).
+- **D3.** Cochran, con ficha a mano desde la lista de referencias de Lohr, p. 601 (no la 600 que decía el plan). Se
+  cita de segunda mano por la p. 101.
+- **D4.** Kohavi (1995), con ficha y ejemplar de acceso abierto.
+- **D5.** scikit-learn y rsample se nombran en el texto, sin cita.
+- **D6.** Las atribuciones sueltas a Lohr se marcan.
+- **D7.** Fuera los localizadores de `cadena.R` y de `simuladores.js`.
+
+**Fase 0 (3 dic): fichas y ejemplar.** Commit `e112937`.
+- `cochran1977sampling`, en «1 Básica», y `kohavi1995study`, en «3 Fuentes primarias», dadas de alta en Zotero con
+  control de pantalla y comprobadas por la API local.
+- El PDF de Kohavi se bajó con permiso de Javier. Está en `Muestreo/fuentes/`, fuera de git: OCR a dos columnas,
+  pp. 1137–1143, desfase −1136.
+- `indexa_pdf.py` ya admite obras que no empiezan en la p. 1 y que no llevan el número de página en la cabecera. Los
+  cinco índices que había salen idénticos byte a byte.
+- Javier: «Sí, admítelos». Así entraron en la línea base 5 L7 renombrados.
+
+**Fase 1 (7 dic): redacción.** Commit `5b8cb59`.
+- **Citas.** Hay 47 citas marcadas. 42 son afirmaciones `pendiente` en `bibliografia/contraste/cap4.yml`, que es
+  nuevo. Särndal, Lumley 2010, Dalenius y Hodges, y Holt y Smith van sin localizador.
+- **Errores que salieron al redactar:**
+  - `pitcount.csv` es de la ciudad ficticia del ejercicio 3.29, no de Nueva York (ejemplo 3.13);
+  - la cita textual del M11 era de la 1.ª ed.;
+  - los «30 casos» son de la muestra;
+  - el «cap. 17» de Gutiérrez es su §15.2.2;
+  - su calibración está en la §10.5, no en la §10.1.
+
+**Fase 2 (7 dic): FU.** Commit `1096223`.
+- **Lectura.** Leyeron tres lectores independientes (Sonnet, contexto limpio):
+  - Lohr cap. 3;
+  - Lohr caps. 4–7 con Kish y Kohavi;
+  - Gutiérrez.
+- **Primera lectura.** 31 respaldadas y 11 con matiz, sin ninguna `discrepa`. Cada matiz se comprobó en el ejemplar y
+  se corrigieron 13 frases. Las más visibles:
+  - «De acceso abierto» pasa a «versión en línea».
+  - El M9 no «reproduce» el ejemplo de Gutiérrez: el libro usa el ingreso como medida de tamaño.
+  - En el caribú, Neyman fue la guía y el tercio, un ajuste.
+  - Nueva York frente a las agencias en general.
+  - En la §3.6, «mismos estimadores y error estándar» en lugar de «término a término».
+  - «§4.3; §4.4».
+  - La ec. 4.27 ya no va con la etiqueta de «incondicional».
+  - La receta de la §4.1.4 es la del estimador de razón.
+  - En `cadena.R`, la columna `receta_4.1.4` pasa a `receta_calib`.
+- **Relectura.** Un cuarto lector releyó las 15 frases corregidas y afinó dos.
+- **Resultado.** Las 42 quedan `respaldada`, con 91 pasajes grabados.
+
+**Fases 3 y 4 (7 dic): pie y navegador.** Commit `970d15f`.
+- `ensambla_cap4.py` aplica `pie_referencias`. El pie tiene 7 obras; Neyman, Kish y Cochran van de segunda mano.
+- La fila del cap. 4 en la línea base queda vacía, y `--cierre 1` a `--cierre 4` salen limpios.
+- En el navegador, a 1280 y 375 px:
+  - las 47 citas enlazan con el pie;
+  - 0 errores de KaTeX y de consola;
+  - sin desbordes.
+
+**Publicado.** En `origin/main` el 7 dic (`13007f3..970d15f`, fases 0–4). En `gh-pages` el 7 dic (`d24e8f3..5e851a1`):
+el árbol es `970d15f:sitio`, y el cap. 4 en vivo es idéntico byte a byte al del commit (`0f7abb7…`).
+
+**Observaciones para Javier,** en `PLAN_Cap4_Citas.md`:
+1. **Comentario interno publicado.** `modulos_10_12.html` trae un comentario HTML con notas del Taller 2 que llega al
+   código fuente publicado.
+2. **Archivos duplicados.** Hay 402 «pNNNN 2.txt» duplicados en `_local/texto/lohr2022sampling`.
+3. **Holt y Smith (1979).** Sale en el pie con la página «33» sola. Crossref y OpenAlex no dan la última.
+4. **Enlaces invisibles.** En la plantilla, los enlaces de los recuadros «Para ampliar» no se distinguen del texto.
+5. **Botón de la barra lateral.** Tapa el primer icono del pie a 1280 px.
+
+Falta, opcional, refrescar el vault.
