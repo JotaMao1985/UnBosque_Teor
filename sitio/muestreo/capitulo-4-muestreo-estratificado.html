@@ -3974,9 +3974,8 @@ data.frame(
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr, <em>Sampling: Design and Analysis</em> — cap. 4 (1.ª ed.) / cap. 3 (3.ª ed.), §1: qué es y por qué
-            funciona. Ojo: la numeración de capítulos cambió entre ediciones.</li>
-          <li>Gutiérrez, <em>Estrategias de muestreo</em> — cap. 5: el estratificado dentro del marco π.</li>
+          <li data-afirma="c4-m1-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.1)</span></cite> — qué es el muestreo estratificado y por qué se usa, al comienzo de su capítulo 3, «Stratified Sampling».</li>
+          <li data-afirma="c4-m1-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 5" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 5)</span></cite> — el estratificado dentro del marco π. De <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">acceso abierto</a>.</li>
         </ul>
       </div>
     </div>
@@ -4120,9 +4119,9 @@ sum(agstrat$strwt)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §4.2 (1.ª ed.) / §3.2 (3.ª ed.): teoría del muestreo estratificado.</li>
-          <li>Gutiérrez — §5.1–5.2: STSI como caso del π-estimador, con las mismas π que aquí.</li>
-          <li>Särndal, Swensson y Wretman, <em>Model Assisted Survey Sampling</em> — §3.7.</li>
+          <li data-afirma="c4-m2-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.2)</span></cite> — la teoría del muestreo estratificado.</li>
+          <li data-afirma="c4-m2-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§5.1; §5.2" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §5.1; §5.2)</span></cite> — el STSI como caso del π-estimador, con las mismas π que aquí.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><span title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</span></cite> — la teoría general del muestreo de poblaciones finitas, para quien quiera ir más allá del curso.</li>
         </ul>
       </div>
     </div>
@@ -4287,7 +4286,7 @@ svymean(~menor200k, dis)
           <button class="code-tab-btn active" data-lang="r" role="tab" aria-selected="true">R</button>
         </div>
         <div class="code-tab-panel" data-lang="r">
-          <pre><code class="language-r"># Por que la formula de Lohr (3.8) lleva n_h - 1 y no n_h: porque var() de
+          <pre><code class="language-r"># Por que la formula de la varianza lleva n_h - 1 y no n_h: porque var() de
 # una variable 0/1 ES exactamente n_h/(n_h - 1) * p_h (1 - p_h).
 round(rbind(var_R   = v_h,
             formula = as.numeric(nh) / (as.numeric(nh) - 1) * p_h * (1 - p_h)), 6)
@@ -4389,9 +4388,8 @@ round(cua, 3)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §4.3 (1.ª ed.) / §3.3 (3.ª ed.): pesos de muestreo en el estratificado.</li>
-          <li>Lumley, <em>Complex Surveys: A Guide to Analysis Using R</em> — cap. 2: <code>svydesign</code> con
-            estratos y fpc.</li>
+          <li data-afirma="c4-m3-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.3)</span></cite> — los pesos de muestreo en el estratificado.</li>
+          <li><cite class="cita" data-ref="lumley2010complex" data-loc="" data-modo="narrativa"><span title="Lumley, T. (2010). Complex Surveys: A Guide to Analysis Using R (1.ª ed.). Wiley. https://doi.org/10.1002/9780470580066">Lumley (2010)</span></cite> — <code>svydesign</code> con estratos y fpc, en el libro del autor del paquete <code>survey</code>.</li>
         </ul>
       </div>
     </div>
@@ -4646,7 +4644,7 @@ c(directa = (sum(Wh * S2h) - Sbarra^2) / 300,
         pero <strong>no pierde en ninguna</strong>: es la única que no necesita saber qué se va a medir, porque no
         usa ninguna $S_{y,h}$. En una encuesta multipropósito eso vale más que un óptimo prestado de otra variable.</p>
 
-      <p>La segunda tabla es la salida de verdad, y es la que Lohr sugiere: <em>interpolar</em>. La familia
+      <p><span data-afirma="c4-m4-06">La segunda tabla es la salida de verdad, y es la que sugiere <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 3.12" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 3.12)</span></cite>: una asignación <em>entre</em> la proporcional y la de Neyman.</span> Es decir, <em>interpolar</em>. La familia
         $n_h \propto N_h S_{y,h}^{\alpha}$ va de la proporcional ($\alpha = 0$) a Neyman ($\alpha = 1$) pasando
         por todo lo de en medio — y en medio está lo bueno. Con $\alpha = 0{,}25$ el deff de <code>acres92</code>
         baja a <strong>0,6919</strong> y el de <code>farms92</code> a <strong>0,9237</strong>:
@@ -4655,19 +4653,14 @@ c(directa = (sum(Wh * S2h) - Sbarra^2) / 300,
         <strong>0,6108</strong> y <code>farms92</code>
         aguanta en <strong>0,9304</strong>. Solo al acercarse a Neyman, en $\alpha = 1$, se rompe.</p>
 
-      <p>El otro compromiso que sugiere Lohr llega al mismo sitio por otro camino: fijar un <strong>mínimo por
-        estrato</strong> y repartir el resto proporcionalmente. Con un piso de 20 condados sobre los 300, los deff
+      <p><span data-afirma="c4-m4-07">El otro compromiso que sugiere <cite class="cita" data-ref="lohr2022sampling" data-loc="§3.4.4" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.4.4)</span></cite> llega al mismo sitio por otro camino: fijar un <strong>mínimo por estrato</strong> y repartir el resto proporcionalmente.</span> Con un piso de 20 condados sobre los 300, los deff
         quedan en <strong>0,75</strong> y <strong>0,9491</strong>. Sirve además para lo que la fórmula no mira:
         que ningún estrato se quede con tan poca muestra que no se pueda estimar $s^2_h$ ni publicar su cifra.</p>
 
       <div class="note">
         <p><strong>Neyman necesita conocer las $S_{y,h}$, y nadie las conoce.</strong> Se aproximan con un censo
           anterior, un piloto o una variable correlacionada (aquí serviría <code>acres87</code>). La buena noticia:
-          la varianza es plana cerca del óptimo — equivocarse moderadamente en las $S_{y,h}$ cuesta poco. Así se
-          diseñó el conteo de caribú que Lohr usa de ejemplo: los investigadores tomaron el conteo estimado de cada
-          estrato <em>como si fuera</em> la desviación, y trataron la asignación resultante como una guía, no como
-          una orden. Donde Neyman pedía menos de cinco unidades en un estrato de treinta, ellos pusieron diez —un
-          tercio del estrato, que era el piso que se habían fijado— y el total, planeado en 225, acabó en 211.</p>
+          la varianza es plana cerca del óptimo — equivocarse moderadamente en las $S_{y,h}$ cuesta poco. <span data-afirma="c4-m4-08">Así se diseñó el conteo de caribú que pone de ejemplo <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 3.10" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 3.10)</span></cite>: los investigadores tomaron el conteo estimado de cada estrato <em>como si fuera</em> la desviación, y trataron la asignación resultante como una guía, no como una orden. Donde Neyman pedía menos de cinco unidades en un estrato de treinta, ellos pusieron diez —un tercio del estrato, que era el piso que se habían fijado— y el total, planeado en 225, acabó en 211.</span></p>
       </div>
 
       <div class="note">
@@ -4684,15 +4677,11 @@ c(directa = (sum(Wh * S2h) - Sbarra^2) / 300,
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §4.4 (1.ª ed.) / §3.4 (3.ª ed.): asignación de observaciones.</li>
-          <li>Lohr — §3.4.4 (3.ª ed.) y Ej. 3.12: qué asignación usar, y el ejemplo con el que muestra que la
-            óptima para una variable puede ser mala para otra.</li>
-          <li>Lohr — §4.4.3 y Ej. 4.9 (1.ª ed.) / §3.4.3 y Ej. 3.11 (3.ª ed.): asignación para una precisión
-            fijada dentro de cada estrato.</li>
-          <li>Lohr — Ej. 4.8 y Tabla 4.4 (1.ª ed.) / Ej. 3.10 (3.ª ed.): Neyman en la práctica, con el mínimo por
-            estrato del conteo de caribú.</li>
-          <li>Neyman (1934), «On the two different aspects of the representative method» — el artículo que fundó
-            esto y de paso el muestreo probabilístico moderno.</li>
+          <li data-afirma="c4-m4-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.4" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.4)</span></cite> — la asignación de observaciones a los estratos.</li>
+          <li data-afirma="c4-m4-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.4.4; ejemplo 3.12" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.4.4; ejemplo 3.12)</span></cite> — qué asignación usar, y el ejemplo con el que muestra que la óptima para una variable puede ser mala para otra.</li>
+          <li data-afirma="c4-m4-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.4.3; ejemplo 3.11" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.4.3; ejemplo 3.11)</span></cite> — la asignación para una precisión fijada dentro de cada estrato.</li>
+          <li data-afirma="c4-m4-04"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 3.10" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 3.10)</span></cite> — Neyman en la práctica, con el mínimo por estrato del conteo de caribú.</li>
+          <li data-afirma="c4-m4-05"><cite class="cita" data-ref="neyman1934two" data-via="lohr2022sampling" data-loc="p. 101" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Neyman (1934, citado en Lohr, 2022, p. 101)</span></cite> — uno de los artículos más importantes de la historia del muestreo: propone el marco del muestreo estratificado y muestra que supera a la selección intencional.</li>
         </ul>
       </div>
     </div>
@@ -4824,9 +4813,9 @@ round(c(n_total = sum(nh_opt), costo_total = sum(ch * nh_opt),
           <pre><code class="language-r"># Hasta aqui n = 300 fue un DATO. De donde sale? Del margen de error que se
 # quiera. El capitulo 2 ya lo resolvio para el MAS: un 10% de error relativo
 # sobre acres92 pedia 595 condados. La cuenta estratificada es la misma, con
-# S^2 cambiado por v, la "variabilidad media por unidad" de Lohr (3.16):
+# S^2 cambiado por v, la "variabilidad media por unidad" (la cita el modulo):
 #   v = sum_h W_h^2 S_h^2 / a_h,  con a_h = n_h/n la asignacion RELATIVA
-#   n = z^2 v / (e^2 + z^2 sum_h W_h S_h^2 / N)                      (3.18)
+#   n = z^2 v / (e^2 + z^2 sum_h W_h S_h^2 / N)
 # Notese que v depende de COMO se reparte, no de cuanto: por eso se puede
 # decidir la asignacion antes que el tamano.
 z &lt;- qnorm(0.975)
@@ -4890,8 +4879,7 @@ ceiling(c(acres92 = unname(n_str["proporcional"]), farms92 = n_f,
           (<em>take-all</em>) reúne las unidades demasiado grandes para dejarlas al azar y las <strong>censa</strong>.
           Se seleccionan con probabilidad 1, su peso es 1, se representan solo a sí mismas y —esto es lo que
           importa— <strong>no aportan nada a la varianza</strong>, porque su fpc $(1 - n_h/N_h)$ vale exactamente 0.
-          En la Encuesta de Empleo, Nóminas y Horas de Canadá que cita Lohr, unas 800 empresas están en la muestra
-          permanentemente por esa razón.</p>
+          <span data-afirma="c4-m5-05">En la Encuesta de Empleo, Nóminas y Horas de Canadá <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 3.8"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 3.8)</span></cite>, unas 800 empresas están en la muestra permanentemente por esa razón.</span></p>
       </div>
 
       <div class="code-tabs">
@@ -4948,11 +4936,10 @@ ceiling(c(censados = sum(gigante), resto = n_resto,
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §4.4.2 (1.ª ed.) / §3.4.2 (3.ª ed.): asignación con costos.</li>
-          <li>Lohr — §4.4.4 (1.ª ed.) / §3.4.5 (3.ª ed.), ecs. 3.16 a 3.18: el tamaño total a partir del margen de
-            error, y por qué debe cubrir todas las variables clave.</li>
-          <li>Lohr — Ej. 3.8 y término clave <em>certainty stratum</em> (3.ª ed.): los estratos que se censan.</li>
-          <li>Cochran, <em>Sampling Techniques</em> — §5.5: el tratamiento clásico, con costo fijo $c_0$ incluido.</li>
+          <li data-afirma="c4-m5-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.4.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.4.2)</span></cite> — la asignación con costos.</li>
+          <li data-afirma="c4-m5-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.4.5" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.4.5)</span></cite> — el tamaño total a partir del margen de error, y por qué debe cubrir todas las variables clave.</li>
+          <li data-afirma="c4-m5-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 3.8" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 3.8)</span></cite> — los estratos que se censan (<em>certainty strata</em>).</li>
+          <li data-afirma="c4-m5-04"><cite class="cita" data-ref="cochran1977sampling" data-via="lohr2022sampling" data-loc="p. 101" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Cochran (1977, citado en Lohr, 2022, p. 101)</span></cite> — más resultados sobre la asignación y la construcción de estratos.</li>
         </ul>
       </div>
     </div>
@@ -5050,9 +5037,7 @@ round(c(acres87 = cor(agpop$acres92, agpop$acres87),
           deff todavía baja de 0,448 a 0,341, casi una cuarta parte menos de varianza. Es porque
           <code>acres87</code> predice <code>acres92</code> casi a la perfección, y cada corte más fino separa
           condados que de verdad tienen superficies distintas; con una variable que predijera peor, la curva se
-          aplanaría antes, porque lo que la variable no predice se queda dentro de cualquier estrato. La regla de
-          Lohr va en esa dirección: cuanta más información tenga el marco, más estratos, y muchas encuestas
-          estratifican hasta dejar solo dos unidades por estrato, el mínimo para poder estimar su varianza.</p>
+          aplanaría antes, porque lo que la variable no predice se queda dentro de cualquier estrato. <span data-afirma="c4-m6-03">La regla de <cite class="cita" data-ref="lohr2022sampling" data-loc="§3.5" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.5)</span></cite> va en esa dirección: cuanta más información tenga el marco, más estratos, y muchas encuestas estratifican hasta dejar solo dos unidades por estrato</span>, el mínimo para poder estimar su varianza.</p>
         <div class="simulador-controles"></div>
         <p class="grafico-etiqueta">deff al aumentar el número de estratos por cuantiles de acres87</p>
         <div class="grafico-wrapper" style="height:260px;">
@@ -5126,21 +5111,18 @@ round(c(acres = cor(agpop$acres92, agpop$acres87),
       </div>
 
       <p><strong>Estratos que persiguen dos objetivos.</strong> A veces la partición no se diseña solo para bajar la
-        varianza. Lohr cuenta el conteo anual de personas sin hogar de Nueva York: una sola noche de enero,
-        voluntarios recorriendo la ciudad, y dos metas a la vez — estimar bien <em>y</em> llegar a cuanta más gente
-        mejor, porque la noche del conteo también se reparte información sobre servicios sociales. La ciudad
-        clasifica sus áreas en de alta y baja densidad con los conteos de años anteriores, censa las de alta y
-        muestrea las de baja:</p>
+        varianza. <span data-afirma="c4-m6-04"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 3.13" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 3.13)</span></cite> cuenta el conteo anual de personas sin hogar de Nueva York: una sola noche de enero, voluntarios recorriendo la ciudad, y dos metas a la vez — estimar bien <em>y</em> llegar a cuanta más gente mejor, porque la noche del conteo también se reparte información sobre servicios sociales. La ciudad clasifica sus áreas en de alta y baja densidad con los conteos de años anteriores, censa las de alta y muestrea las de baja.</span> <span data-afirma="c4-m6-05">Los datos de abajo no son de Nueva York: son los de una ciudad ficticia con el mismo tipo de diseño, que el libro propone en un ejercicio <cite class="cita" data-ref="lohr2022sampling" data-loc="ejercicio 3.29"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejercicio 3.29)</span></cite>, con los estratos de alta densidad censados y uno de cada dieciséis en los de baja:</span></p>
 
       <div class="code-tabs">
-        <div class="code-tabs-nav" role="tablist" aria-label="El conteo de personas sin hogar de Nueva York">
+        <div class="code-tabs-nav" role="tablist" aria-label="Un conteo de personas sin hogar con el diseño del de Nueva York">
           <button class="code-tab-btn active" data-lang="r" role="tab" aria-selected="true">R</button>
         </div>
         <div class="code-tab-panel" data-lang="r">
-          <pre><code class="language-r"># Estratos con dos objetivos a la vez (Lohr, Ej. 3.13): el conteo anual de
-# personas sin hogar de Nueva York. La ciudad clasifica sus areas en de ALTA
-# y BAJA densidad con los conteos de anos anteriores; censa las de alta
-# (fraccion 1) y muestrea las de baja 1 de cada 16.
+          <pre><code class="language-r"># Estratos con dos objetivos a la vez: el diseno del conteo anual de personas
+# sin hogar de Nueva York (lo cita el texto del modulo), con los datos de una
+# ciudad ficticia que lo imita (pitcount.csv). Las areas se clasifican en de
+# ALTA y BAJA densidad; se censan las de alta (fraccion 1) y se muestrea 1 de
+# cada 16 de las de baja.
 pit &lt;- read.csv("CSV data sets for SDA 3e/pitcount.csv")
 dis_pit &lt;- svydesign(id = ~1, strata = ~strat, weights = ~areawt,
                      fpc = ~popsize, data = pit)
@@ -5180,12 +5162,9 @@ svyby(~y, ~density, dis_pit, svytotal)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §4.5 (1.ª ed.) / §3.5 (3.ª ed.): definición de estratos, con la regla de «más información,
-            más estratos» y por qué clasificar mal no invalida la estimación.</li>
-          <li>Lohr — Ej. 3.13 (3.ª ed.): el conteo de personas sin hogar de Nueva York, con los datos de
-            <code>pitcount.csv</code>.</li>
-          <li>Dalenius y Hodges (1959): el método clásico de cortes óptimos por cuantiles acumulados de
-            $\sqrt{f}$.</li>
+          <li data-afirma="c4-m6-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.5" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.5)</span></cite> — la definición de estratos, con la regla de «más información, más estratos» y por qué clasificar mal no invalida la estimación.</li>
+          <li data-afirma="c4-m6-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 3.13; ejercicio 3.29" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 3.13; ejercicio 3.29)</span></cite> — el conteo de personas sin hogar de Nueva York, y el ejercicio con los datos de <code>pitcount.csv</code>, de una ciudad ficticia con el mismo diseño.</li>
+          <li><cite class="cita" data-ref="dalenius1959minimum" data-loc="" data-modo="narrativa"><span title="Dalenius, T., y Hodges, J. L. (1959). Minimum Variance Stratification. Journal of the American Statistical Association, 54(285), 88-101. https://doi.org/10.1080/01621459.1959.10501501">Dalenius y Hodges (1959)</span></cite> — el método clásico de cortes óptimos por cuantiles acumulados de $\sqrt{f}$.</li>
         </ul>
       </div>
     </div>
@@ -5262,7 +5241,7 @@ round(100 * rbind(R2_entre = R2_part, ahorro = 1 - opciones / V_mas), 2)
 #&gt; ahorro    17.88             46.04              1.28   -0.09
 
 # Puede la proporcional perder contra el MAS? Restando las dos varianzas
-# sale una identidad exacta (Lohr, ec. 3.12 de la 3.a ed.): pierde solo si
+# sale una identidad exacta (la cita el modulo): pierde solo si
 #   SSB  &lt;  cota = suma_h (1 - N_h/N) S_h^2.
 # Por region y por la particion al azar del modulo 6, en miles de millones:
 cond_prop &lt;- function(f) {
@@ -5395,11 +5374,9 @@ round(cbind(identidad = dif, modulo_6 = V_mas - opciones[c("region", "al_azar")]
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §4.4.1 (1.ª ed., ec. 4.11) / §3.4.1 (3.ª ed., ecs. 3.12–3.13): cuándo la asignación
-            proporcional pierde contra el MAS.</li>
-          <li>Lohr — §4.6 (1.ª ed.) / §3.6 (3.ª ed.): el modelo del muestreo estratificado, y por qué su error
-            cuadrático medio coincide término a término con la varianza de diseño.</li>
-          <li>Gutiérrez — cap. 17: el enfoque asistido por modelos, del que este módulo es un caso.</li>
+          <li data-afirma="c4-m7-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.4.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.4.1)</span></cite> — cuándo la asignación proporcional pierde contra el MAS.</li>
+          <li data-afirma="c4-m7-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§3.6" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.6)</span></cite> — el modelo del muestreo estratificado, y por qué su error cuadrático medio coincide término a término con la varianza de diseño.</li>
+          <li data-afirma="c4-m7-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§15.2.2" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §15.2.2)</span></cite> — un modelo para el muestreo aleatorio estratificado, dentro de su capítulo sobre la inferencia basada en modelos.</li>
         </ul>
       </div>
     </div>
@@ -5430,8 +5407,7 @@ round(cbind(identidad = dif, modulo_6 = V_mas - opciones[c("region", "al_azar")]
         acres y el estratificado del módulo 3, <strong>16 380</strong>. La vara para resumir esa mejora en un solo
         número ya está fijada desde el capítulo 2 —el <strong>deff</strong> de la Definición 2.10, la varianza del
         diseño dividida entre la del MAS del mismo $n$—, y este capítulo lleva cuatro módulos midiendo con ella. Lo
-        que falta es calcularla sobre datos reales y traducirla a la moneda que todo el mundo entiende. La vara la
-        propuso Kish:</p>
+        que falta es calcularla sobre datos reales y traducirla a la moneda que todo el mundo entiende. <span data-afirma="c4-m8-03">El nombre de <em>efecto de diseño</em> se lo puso <cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</span></cite></span>:</p>
 
       <div class="definition">
         <h4>Efecto de diseño (deff) y tamaño de muestra efectivo</h4>
@@ -5512,8 +5488,8 @@ round(300 / (ee_str / ee_srs)^2, 0)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Kish, <em>Survey Sampling</em> (1965) — §8.2: el efecto de diseño original.</li>
-          <li>Lohr — §7.5 (1.ª ed.) / §7.4 (3.ª ed.): deff en encuestas complejas, el destino de esta idea.</li>
+          <li data-afirma="c4-m8-01"><cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</span></cite> — de él viene el nombre de <em>efecto de diseño</em> (deff).</li>
+          <li data-afirma="c4-m8-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.4" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.4)</span></cite> — el deff en encuestas complejas, el destino de esta idea.</li>
         </ul>
       </div>
     </div>
@@ -5543,9 +5519,7 @@ round(300 / (ee_str / ee_srs)^2, 0)
 
       <p>Dentro de un estrato nada obliga a sortear con probabilidades iguales. Si el marco trae una medida de
         tamaño $x_k$ — empleados de una empresa, camas de un hospital, matrícula de un colegio — conviene que las
-        unidades grandes entren con más probabilidad, porque son las que mandan en los totales. Este módulo
-        presenta la versión <em>con reemplazo</em>, que es la de arranque de Gutiérrez (§5.3) y la puerta de
-        entrada al capítulo 6, donde las probabilidades desiguales toman el escenario completo.</p>
+        unidades grandes entren con más probabilidad, porque son las que mandan en los totales. <span data-afirma="c4-m9-03">Este módulo presenta la versión <em>con reemplazo</em>, que es la de arranque de <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§5.3" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §5.3)</span></cite></span>, y la puerta de entrada al capítulo 6, donde las probabilidades desiguales toman el escenario completo.</p>
 
       <div class="definition">
         <h4>Diseño STPPS y el estimador de Hansen–Hurwitz</h4>
@@ -5649,10 +5623,8 @@ round(c(t_hat_Big = mean(d), ee_Big = sd(d) / sqrt(sum(big))), 0)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Gutiérrez — §5.3: el diseño STPPS con <code>S.STPPS</code>/<code>E.STPPS</code> y BigLucy, que este
-            módulo reproduce.</li>
-          <li>Lohr — §6.2 (ambas ediciones): muestreo con probabilidades desiguales con reemplazo, la teoría que el
-            capítulo 6 desarrolla.</li>
+          <li data-afirma="c4-m9-01"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§5.3" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §5.3)</span></cite> — el diseño STPPS con <code>S.STPPS</code>/<code>E.STPPS</code> y BigLucy, que este módulo reproduce.</li>
+          <li data-afirma="c4-m9-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§6.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.2)</span></cite> — el muestreo con probabilidades desiguales con reemplazo, la teoría que el capítulo 6 desarrolla.</li>
         </ul>
       </div>
     </div>
@@ -5825,9 +5797,9 @@ round(c(ee_prop = sqrt(V_prop_pob), ee_post = sqrt(V_post_pob),
 #&gt;  21109.07  21272.24      0.77
 
 # Con la muestra en la mano hay mas de una forma de estimar esa varianza. La
-# que publica Lohr (ec. 4.27 de la 3.a ed.) es la de la asignacion
+# que publica Lohr (la cita el texto del modulo) es la de la asignacion
 # proporcional, usada como aproximacion: solo vale para un MAS y pide
-# postestratos con bastantes casos esperados ("30 o asi", dice el texto). La
+# postestratos con bastantes casos en la muestra ("30 o asi"). La
 # otra condiciona a los n_h que salieron: la formula del estratificado, con
 # esos n_h en vez de unos fijados al disenar.
 s2h_srs &lt;- tapply(agsrs$acres92, agsrs$region, var)
@@ -5842,7 +5814,7 @@ round(c(lohr_4.27 = ee_lohr, survey = SE(svymean(~acres92, disP))[[1]],
 # Y survey no calcula ninguna de las dos: trata la postestratificacion como una
 # CALIBRACION y estima la varianza de diseno del estimador calibrado,
 # linealizando los residuos con los factores g_h = N_h / N_h estimado. Es la
-# receta de §4.1.4 de Lohr, y reproduce su cifra al decimal:
+# receta de linealizacion de Lohr (la cita el texto), y reproduce su cifra:
 g_h &lt;- as.numeric(Nh) / (w0 * as.numeric(n_obs))
 z_i &lt;- g_h[match(agsrs$region, names(Nh))] *
        (agsrs$acres92 - tapply(agsrs$acres92, agsrs$region, mean)[agsrs$region])
@@ -5914,14 +5886,10 @@ print(round(c(survey = SE(svymean(~acres92, disP))[[1]],
           la forma condicionada a los $n_h$ que salieron, <strong>17 635</strong>. No es un bug de nadie: la
           varianza de este estimador se puede calcular <em>condicional</em> a los $n_h$ observados o
           <em>incondicional</em>, promediando sobre lo que pudo salir.</p>
-        <p>La de Lohr (ec. 4.27 de la 3.ª ed.) es del segundo tipo y además una <em>aproximación</em>: usa la
-          varianza de la asignación proporcional —$\hat{V} = (1 - n/N)\sum_h W_h s_h^2 / n$—, vale solo para un MAS
-          y pide postestratos con bastantes casos esperados, «30 o así» según el texto. Es la cifra que publica su
-          Ejemplo 4.9 con esta misma muestra.</p>
+        <p><span data-afirma="c4-m10-04">La de <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 4.27" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ec. 4.27)</span></cite> es del segundo tipo y además una <em>aproximación</em>: usa la varianza de la asignación proporcional —$\hat{V} = (1 - n/N)\sum_h W_h s_h^2 / n$—, vale solo para un MAS y pide postestratos con bastantes casos en la muestra, «30 o así». Es la cifra que publica el libro con esta misma muestra <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 4.9"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 4.9)</span></cite>.</span></p>
         <p><code>survey</code> no calcula ninguna de las dos. Trata la postestratificación como lo que es —una
           <strong>calibración</strong>— y estima la varianza de diseño del estimador calibrado, linealizando los
-          residuos de cada postestrato con sus factores $g_h = N_h / \hat{N}_h$. El final del bloque lo reproduce a
-          mano con la receta de §4.1.4 de Lohr y sale su misma cifra al decimal, <strong>17 513,4478</strong>. Esa
+          residuos de cada postestrato con sus factores $g_h = N_h / \hat{N}_h$. <span data-afirma="c4-m10-05">El final del bloque lo reproduce a mano con la receta de linealización de <cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1.4" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1.4)</span></cite></span> y sale su misma cifra al decimal, <strong>17 513,4478</strong>. Esa
           varianza de diseño promedia sobre todas las muestras que el MAS pudo dar, los $n_h$ incluidos: los que
           salieron entran como <em>datos</em>, no como condición. Por eso su cifra queda del lado de la
           incondicional, entre la aproximación de Lohr y la forma condicional.</p>
@@ -5935,8 +5903,7 @@ print(round(c(survey = SE(svymean(~acres92, disP))[[1]],
         <p><strong>Cuándo postestratificar.</strong> (1) El marco no traía la variable, pero sus totales se conocen
           por otra fuente — el censo, un registro administrativo. (2) Como ajuste parcial de no respuesta, el uso
           estrella del capítulo 8. (3) Nunca con celdas casi vacías: un $n_h$ de 2 o 3 fabrica pesos gigantes y una
-          varianza peor que la que venía. Lohr pide del orden de <strong>30 casos esperados por celda</strong> para
-          dar por buena su aproximación de la varianza; por debajo de ahí, fusionar celdas.</p>
+          varianza peor que la que venía. <span data-afirma="c4-m10-06"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.4" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.4)</span></cite> pide del orden de <strong>30 casos de la muestra por celda</strong> para dar por buena su aproximación de la varianza</span>; por debajo de ahí, fusionar celdas.</p>
       </div>
 
       <div class="note">
@@ -5958,12 +5925,10 @@ print(round(c(survey = SE(svymean(~acres92, disP))[[1]],
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §4.7 (1.ª ed.) / §4.4 (3.ª ed.): postestratificación, con su derivación como razón y los
-            pesos ajustados (ecs. 4.26 a 4.29 de la 3.ª).</li>
-          <li>Lohr — §3.3 (1.ª ed.) / §4.3 (3.ª ed.): estimación en dominios, de la que el postestrato es el caso
-            con $N_h$ conocido.</li>
-          <li>Gutiérrez — §10.1: calibración, donde esta idea se vuelve sistema.</li>
-          <li>Holt y Smith (1979), «Post stratification» — la defensa clásica del análisis condicional.</li>
+          <li data-afirma="c4-m10-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.4" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.4)</span></cite> — la postestratificación, con su derivación como razón y los pesos ajustados.</li>
+          <li data-afirma="c4-m10-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.3)</span></cite> — la estimación en dominios, de la que el postestrato es el caso con $N_h$ conocido.</li>
+          <li data-afirma="c4-m10-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§10.5" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §10.5)</span></cite> — la postestratificación como caso de la calibración, donde esta idea se vuelve sistema.</li>
+          <li><cite class="cita" data-ref="holt1979post" data-loc="" data-modo="narrativa"><span title="Holt, D., y Smith, T. M. F. (1979). Post Stratification. Journal of the Royal Statistical Society. Series A (General), 142(1), 33. https://doi.org/10.2307/2344652">Holt y Smith (1979)</span></cite> — la defensa clásica del análisis condicional.</li>
         </ul>
       </div>
     </div>
@@ -5995,9 +5960,7 @@ print(round(c(survey = SE(svymean(~acres92, disP))[[1]],
         «verdadera» del modelo sobre los datos que verá en producción, estimada con un conjunto de prueba. Todo lo
         que este curso dice de las encuestas aplica: si el conjunto de prueba no representa la población, la
         métrica sale sesgada — con el agravante de que nadie publica el error estándar de su <em>accuracy</em>. La
-        conexión no es una metáfora de este material: la cuarta razón para estratificar con la que Lohr abre el
-        capítulo es que el muestreo estratificado, «si se hace correctamente, dará estimaciones más precisas»
-        (§4.1 de la 1.ª ed. / §3.1 de la 3.ª), y la comunidad de ML redescubrió la regla con el nombre de
+        conexión no es una metáfora de este material: <span data-afirma="c4-m11-02">la cuarta razón para estratificar con la que <cite class="cita" data-ref="lohr2022sampling" data-loc="§3.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §3.1)</span></cite> abre su capítulo es que el muestreo estratificado «a menudo da estimaciones más precisas (de menor varianza)»</span>, y la comunidad de ML redescubrió la regla con el nombre de
         <em>stratified split</em>.</p>
 
       <p>El caso donde más duele es el desbalance de clases. En <code>agpop</code>, los condados «grandes» (más de
@@ -6118,11 +6081,9 @@ print(f"prueba estratificada:    {y_prueba_estr.mean():.4f}")
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Kohavi (1995), «A study of cross-validation and bootstrap» — la recomendación empírica original de
-            estratificar la validación cruzada.</li>
-          <li>scikit-learn, <em>User Guide</em> §3.1 (Cross-validation) y <code>rsample::vfold_cv</code> — la
-            documentación de <code>pool</code> que este módulo invita a leer con lupa.</li>
+          <li data-afirma="c4-m11-01"><cite class="cita" data-ref="kohavi1995study" data-loc="p. 1137; p. 1143" data-modo="narrativa"><span title="Kohavi, R. (1995). A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection. Proceedings of the Fourteenth International Joint Conference on Artificial Intelligence, 2, 1137-1143. https://www.ijcai.org/proceedings/1995/0147.pdf">Kohavi (1995, p. 1137; p. 1143)</span></cite> — un experimento a gran escala tras el cual recomienda la validación cruzada estratificada de diez particiones: estratificar resultó, en general, mejor en sesgo y en varianza.</li>
         </ul>
+        <p style="margin-top:0.5rem;">Y la documentación que este módulo invita a leer con lupa: la <a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener">guía de usuario de scikit-learn sobre la validación cruzada</a> y la <a href="https://rsample.tidymodels.org/reference/vfold_cv.html" target="_blank" rel="noopener">ayuda de <code>vfold_cv</code></a>, en R, con su argumento <code>pool</code>.</p>
       </div>
     </div>
   </template>
@@ -6352,11 +6313,8 @@ print(pd.DataFrame(
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §4.5 (3.ª ed.): razón combinada y separada, con la observación de que la postestratificación
-            es un caso particular de la separada. <em>Se cita solo por la 3.ª edición a propósito</em>: en la 1.ª,
-            el capítulo de razón y regresión no tiene una sección dedicada a esto, y la 2.ª no está disponible para
-            comprobarlo.</li>
-          <li>Lohr — §4.1.2 (3.ª ed.): el sesgo del estimador de razón, que es el que la separada comete $H$ veces.</li>
+          <li data-afirma="c4-m12-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.5" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.5)</span></cite> — la razón combinada y la separada, con la observación de que la postestratificación es un caso particular de la separada.</li>
+          <li data-afirma="c4-m12-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.1.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.1.2)</span></cite> — el sesgo del estimador de razón, que es el que la separada comete $H$ veces.</li>
           <li>Capítulo 3, módulos 2 a 4: el estimador de razón de donde sale todo esto. El 4 es donde se mide su
             sesgo.</li>
           <li>Capítulo 3, módulo 8: un estimador distinto en cada estrato, sumados después. La separada es el caso
@@ -10516,7 +10474,7 @@ round(c(razon = coef(razon)[[1]], ee = SE(razon)[[1]],
         pista: '¿Qué pasa con la variable exigente si te quedas en el tamaño que le basta a la otra?',
         opciones: [
           { texto: '506, el mayor: el tamaño lo fija la variable más exigente, y las demás salen mejor estimadas de lo que se pidió.', correcta: true,
-            retro: 'Eso es. Con 214 condados <code>farms92</code> cumpliría y <code>acres92</code> se quedaría muy por encima del 10 % prometido. Al revés no hay problema: con 506, <code>farms92</code> sale bastante mejor que su objetivo. Por eso Lohr cierra §3.4.5 diciendo que el tamaño debe cubrir todas las variables clave.' },
+            retro: 'Eso es. Con 214 condados <code>farms92</code> cumpliría y <code>acres92</code> se quedaría muy por encima del 10 % prometido. Al revés no hay problema: con 506, <code>farms92</code> sale bastante mejor que su objetivo. Por eso el tamaño debe cubrir todas las variables clave, como dice la fuente que cita el módulo.' },
           { texto: '214, el menor: es el que cumple el objetivo con menos costo.', correcta: false,
             retro: 'Cumple el objetivo <em>de una</em> variable. Con 214 condados el error de <code>acres92</code> se va muy por encima del 10 % que la encuesta prometió, y esa promesa también hay que cumplirla.' },
           { texto: 'El promedio de los dos, 360, que reparte el incumplimiento entre las dos variables.', correcta: false,
@@ -10703,7 +10661,7 @@ round(c(razon = coef(razon)[[1]], ee = SE(razon)[[1]],
           { texto: 'Conocer los tamaños poblacionales $N_h$ de las celdas (del marco o de un censo).', correcta: true },
           { texto: 'Observar la variable de estratificación en cada unidad muestreada.', correcta: true },
           { texto: 'Haber fijado los $n_h$ antes de sortear.', correcta: false },
-          { texto: 'Celdas con suficientes observaciones (Lohr pide del orden de 30 casos esperados por celda, o fusionar).', correcta: true }
+          { texto: 'Celdas con suficientes observaciones (del orden de 30 casos de la muestra por celda, como dice el módulo 10, o fusionar).', correcta: true }
         ],
         retroAcierto: 'Las tres verdaderas son el contrato completo. Fijar los $n_h$ antes de sortear es justo lo que la postestratificación NO pide — su razón de existir es llegar tarde al diseño y aun así cobrar parte de la ganancia.',
         retroFallo: 'Son todas menos la de fijar los $n_h$ antes de sortear. Eso es el estratificado de diseño; la postestratificación existe para cuando eso ya no fue posible. Y por tener los $n_h$ al azar se paga poco: sobre la población, 21 272,24 de error estándar contra 21 109,07 del estratificado proporcional, un 0,77 %. Lo caro de llegar tarde es no poder elegir la asignación.'
@@ -10719,7 +10677,7 @@ round(c(razon = coef(razon)[[1]], ee = SE(razon)[[1]],
           { texto: 'Que rsample no implementa estratificación; había que usar scikit-learn.', correcta: false,
             retro: 'La implementa y bien — solo que con un umbral de protección (pool) pensado para variables continuas, que con clases raras hace exactamente lo contrario de lo que el usuario cree.' },
           { texto: 'Estratificar la validación cruzada sesga las métricas y no debe hacerse.', correcta: false,
-            retro: 'Al contrario: Kohavi (1995) recomendó estratificar precisamente porque estabiliza las métricas sin sesgarlas. El problema del enunciado es que NO se estratificó de verdad.' },
+            retro: 'Al contrario: la fuente que cita el módulo encontró que estratificar suele dar mejores estimaciones, en sesgo y en varianza. El problema del enunciado es que NO se estratificó de verdad.' },
           { texto: 'Con el 5 % de prevalencia no tiene sentido evaluar el modelo.', correcta: false,
             retro: 'Tiene todo el sentido — fraude, enfermedad rara, churn — y por eso importa tanto que cada pliegue conserve sus positivos: son las clases raras las que más necesitan la estratificación.' }
         ]

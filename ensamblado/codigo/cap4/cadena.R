@@ -105,7 +105,7 @@ svymean(~menor200k, dis)
 #> menor200k 0.51391 0.0248
 
 cat("\n###BLOQUE-R5B###\n")
-# Por que la formula de Lohr (3.8) lleva n_h - 1 y no n_h: porque var() de
+# Por que la formula de la varianza lleva n_h - 1 y no n_h: porque var() de
 # una variable 0/1 ES exactamente n_h/(n_h - 1) * p_h (1 - p_h).
 round(rbind(var_R   = v_h,
             formula = as.numeric(nh) / (as.numeric(nh) - 1) * p_h * (1 - p_h)), 6)
@@ -250,9 +250,9 @@ cat("\n###BLOQUE-R7B###\n")
 # Hasta aqui n = 300 fue un DATO. De donde sale? Del margen de error que se
 # quiera. El capitulo 2 ya lo resolvio para el MAS: un 10% de error relativo
 # sobre acres92 pedia 595 condados. La cuenta estratificada es la misma, con
-# S^2 cambiado por v, la "variabilidad media por unidad" de Lohr (3.16):
+# S^2 cambiado por v, la "variabilidad media por unidad" (la cita el modulo):
 #   v = sum_h W_h^2 S_h^2 / a_h,  con a_h = n_h/n la asignacion RELATIVA
-#   n = z^2 v / (e^2 + z^2 sum_h W_h S_h^2 / N)                      (3.18)
+#   n = z^2 v / (e^2 + z^2 sum_h W_h S_h^2 / N)
 # Notese que v depende de COMO se reparte, no de cuanto: por eso se puede
 # decidir la asignacion antes que el tamano.
 z <- qnorm(0.975)
@@ -384,10 +384,11 @@ round(c(acres = cor(agpop$acres92, agpop$acres87),
 #> 0.9951 0.9944
 
 cat("\n###BLOQUE-R8C###\n")
-# Estratos con dos objetivos a la vez (Lohr, Ej. 3.13): el conteo anual de
-# personas sin hogar de Nueva York. La ciudad clasifica sus areas en de ALTA
-# y BAJA densidad con los conteos de anos anteriores; censa las de alta
-# (fraccion 1) y muestrea las de baja 1 de cada 16.
+# Estratos con dos objetivos a la vez: el diseno del conteo anual de personas
+# sin hogar de Nueva York (lo cita el texto del modulo), con los datos de una
+# ciudad ficticia que lo imita (pitcount.csv). Las areas se clasifican en de
+# ALTA y BAJA densidad; se censan las de alta (fraccion 1) y se muestrea 1 de
+# cada 16 de las de baja.
 pit <- read.csv("CSV data sets for SDA 3e/pitcount.csv")
 dis_pit <- svydesign(id = ~1, strata = ~strat, weights = ~areawt,
                      fpc = ~popsize, data = pit)
@@ -436,7 +437,7 @@ round(100 * rbind(R2_entre = R2_part, ahorro = 1 - opciones / V_mas), 2)
 #> ahorro    17.88             46.04              1.28   -0.09
 
 # Puede la proporcional perder contra el MAS? Restando las dos varianzas
-# sale una identidad exacta (Lohr, ec. 3.12 de la 3.a ed.): pierde solo si
+# sale una identidad exacta (la cita el modulo): pierde solo si
 #   SSB  <  cota = suma_h (1 - N_h/N) S_h^2.
 # Por region y por la particion al azar del modulo 6, en miles de millones:
 cond_prop <- function(f) {
@@ -590,9 +591,9 @@ round(c(ee_prop = sqrt(V_prop_pob), ee_post = sqrt(V_post_pob),
 #>  21109.07  21272.24      0.77
 
 # Con la muestra en la mano hay mas de una forma de estimar esa varianza. La
-# que publica Lohr (ec. 4.27 de la 3.a ed.) es la de la asignacion
+# que publica Lohr (la cita el texto del modulo) es la de la asignacion
 # proporcional, usada como aproximacion: solo vale para un MAS y pide
-# postestratos con bastantes casos esperados ("30 o asi", dice el texto). La
+# postestratos con bastantes casos en la muestra ("30 o asi"). La
 # otra condiciona a los n_h que salieron: la formula del estratificado, con
 # esos n_h en vez de unos fijados al disenar.
 s2h_srs <- tapply(agsrs$acres92, agsrs$region, var)
@@ -607,7 +608,7 @@ round(c(lohr_4.27 = ee_lohr, survey = SE(svymean(~acres92, disP))[[1]],
 # Y survey no calcula ninguna de las dos: trata la postestratificacion como una
 # CALIBRACION y estima la varianza de diseno del estimador calibrado,
 # linealizando los residuos con los factores g_h = N_h / N_h estimado. Es la
-# receta de §4.1.4 de Lohr, y reproduce su cifra al decimal:
+# receta de linealizacion de Lohr (la cita el texto), y reproduce su cifra:
 g_h <- as.numeric(Nh) / (w0 * as.numeric(n_obs))
 z_i <- g_h[match(agsrs$region, names(Nh))] *
        (agsrs$acres92 - tapply(agsrs$acres92, agsrs$region, mean)[agsrs$region])

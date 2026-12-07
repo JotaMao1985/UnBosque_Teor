@@ -1,7 +1,7 @@
 {
   "norma": 1,
   "curso": 20939,
-  "generado": "2026-12-03",
+  "generado": "2026-12-07",
   "obras": {
     "arnold1991intraclutch": {
       "rol": "primaria",
@@ -53,9 +53,9 @@
         4,
         5
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 2
+      "sin_marcar": 1
     },
     "dalenius1959minimum": {
       "rol": "primaria",
@@ -64,9 +64,9 @@
       "capitulos": [
         4
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "dane2019omision": {
       "rol": "primaria",
@@ -140,11 +140,12 @@
         7,
         8
       ],
-      "citas": 22,
+      "citas": 28,
       "afirmaciones": {
-        "respaldada": 18
+        "respaldada": 18,
+        "pendiente": 6
       },
-      "sin_marcar": 38
+      "sin_marcar": 32
     },
     "gutierrez2020teachingsampling": {
       "rol": "datos",
@@ -199,9 +200,9 @@
       "capitulos": [
         4
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "kim2019sampling": {
       "rol": "primaria",
@@ -223,9 +224,9 @@
         4,
         5
       ],
-      "citas": 1,
+      "citas": 3,
       "afirmaciones": {},
-      "sin_marcar": 2
+      "sin_marcar": 1
     },
     "kohavi1995study": {
       "rol": "primaria",
@@ -234,9 +235,11 @@
       "capitulos": [
         4
       ],
-      "citas": 0,
-      "afirmaciones": {},
-      "sin_marcar": 1
+      "citas": 1,
+      "afirmaciones": {
+        "pendiente": 1
+      },
+      "sin_marcar": 0
     },
     "levy2008sampling": {
       "rol": "complementaria",
@@ -284,14 +287,13 @@
       "edicion_comprobada": "1.ª ed. por la portada (Duxbury Press, sello de Brooks/Cole, ITP) y por la numeración (cap. 3 razón y regresión, cap. 4 estratificado). El escaneo no trae página de créditos, así que el año no se lee en el ejemplar: 1999 y el ISBN 978-0-534-35361-2 los da Open Library (ediciones OL7784218M, «December 15, 1999», «1 edition», y OL382186M, LCCN 98044566, consultadas el 2026-11-13), y concuerdan con la portada en editorial y lugar.",
       "capitulos": [
         1,
-        4,
         6
       ],
       "citas": 13,
       "afirmaciones": {
         "respaldada": 14
       },
-      "sin_marcar": 16
+      "sin_marcar": 1
     },
     "lohr2022sampling": {
       "rol": "basica",
@@ -307,12 +309,13 @@
         7,
         8
       ],
-      "citas": 75,
+      "citas": 107,
       "afirmaciones": {
         "respaldada": 61,
-        "con-matiz": 2
+        "con-matiz": 2,
+        "pendiente": 35
       },
-      "sin_marcar": 102
+      "sin_marcar": 75
     },
     "lumley2004analysis": {
       "rol": "datos",
@@ -336,9 +339,9 @@
         4,
         7
       ],
-      "citas": 1,
+      "citas": 2,
       "afirmaciones": {},
-      "sin_marcar": 4
+      "sin_marcar": 3
     },
     "meng2018statistical": {
       "rol": "primaria",
@@ -359,9 +362,9 @@
       "capitulos": [
         4
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "portela2007tecnicas": {
       "rol": "complementaria",
@@ -420,9 +423,9 @@
         6,
         7
       ],
-      "citas": 5,
+      "citas": 6,
       "afirmaciones": {},
-      "sin_marcar": 8
+      "sin_marcar": 7
     },
     "siniff1964aerial": {
       "rol": "primaria",

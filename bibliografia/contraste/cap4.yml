@@ -1,0 +1,557 @@
+# Registro de contraste del capítulo 4 (muestreo estratificado).
+# Qué es cada campo: precalculo/_contraste.py. Lo valida precalculo/verifica_citas.py.
+#
+# MIGRACIÓN (2026-12-07, T7.165, plan PLAN_Cap4_Citas.md). Las citas del capítulo eran texto escrito a mano.
+# Pasan a citas marcadas: las que llevan localizador tienen aquí su afirmación; las obras sin ejemplar en el curso
+# (Särndal et al., 1992; Lumley, 2010; Dalenius y Hodges, 1959; Holt y Smith, 1979) van como lecturas
+# recomendadas, sin localizador, y no llevan entrada. Neyman (1934), Cochran (1977) y Kish (1965) se citan de
+# segunda mano, por Lohr (2022). Todas quedan pendientes hasta que las lea el lector FU (Fase 2).
+afirmaciones:
+- id: c4-m1-01
+  tipo: atribucion
+  afirmacion: >-
+    La §3.1 de Lohr (2022), al comienzo de su capítulo 3, «Stratified Sampling», dice qué es el muestreo estratificado y por qué se usa.
+  hash_texto: fd177950dc70a669
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.1
+- id: c4-m1-02
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 5 de Gutiérrez (2016) trata el muestreo estratificado dentro del marco del π-estimador, y el libro es de acceso abierto.
+  hash_texto: 7b52aada1ed57d27
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 5
+- id: c4-m2-01
+  tipo: atribucion
+  afirmacion: >-
+    La §3.2 de Lohr (2022) expone la teoría del muestreo estratificado.
+  hash_texto: eff6603e3ca74061
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.2
+- id: c4-m2-02
+  tipo: atribucion
+  afirmacion: >-
+    Las §5.1 y §5.2 de Gutiérrez (2016) presentan el diseño estratificado con MAS en cada estrato (STSI) como caso del π-estimador, con las mismas probabilidades de inclusión que el módulo 2.
+  hash_texto: 5c9bc46cfde04dc7
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §5.1; §5.2
+- id: c4-m3-01
+  tipo: atribucion
+  afirmacion: >-
+    La §3.3 de Lohr (2022) trata los pesos de muestreo en el muestreo estratificado.
+  hash_texto: 4a8765514ec24896
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.3
+- id: c4-m4-01
+  tipo: atribucion
+  afirmacion: >-
+    La §3.4 de Lohr (2022) trata la asignación de las observaciones a los estratos.
+  hash_texto: 2f7358c70fb7eab6
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.4
+- id: c4-m4-02
+  tipo: atribucion
+  afirmacion: >-
+    La §3.4.4 de Lohr (2022) discute qué asignación usar, y su ejemplo 3.12 muestra que la asignación óptima para una variable puede ser mala para otra.
+  hash_texto: f6d742b5a12181a6
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.4.4; ejemplo 3.12
+- id: c4-m4-03
+  tipo: atribucion
+  afirmacion: >-
+    La §3.4.3 de Lohr (2022) y su ejemplo 3.11 tratan la asignación que fija la precisión deseada dentro de cada estrato.
+  hash_texto: 57c40ee46ce76c2e
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.4.3; ejemplo 3.11
+- id: c4-m4-04
+  tipo: atribucion
+  afirmacion: >-
+    El ejemplo 3.10 de Lohr (2022) aplica la asignación de Neyman a un conteo de caribú e impone un mínimo de unidades por estrato.
+  hash_texto: 55114000109acef5
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 3.10
+- id: c4-m4-05
+  tipo: historica
+  afirmacion: >-
+    Según Lohr (2022, p. 101), Neyman (1934) es uno de los artículos más importantes de la historia del muestreo: propone el marco del muestreo estratificado y muestra que supera a la selección intencional.
+  hash_texto: 8817c82277536502
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 101
+- id: c4-m4-06
+  tipo: atribucion
+  afirmacion: >-
+    En su ejemplo 3.12, Lohr (2022) sugiere, cuando hay varias variables, una asignación intermedia entre la proporcional y la de Neyman.
+  hash_texto: 20ece407bb40eec5
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 3.12
+- id: c4-m4-07
+  tipo: atribucion
+  afirmacion: >-
+    En la §3.4.4, Lohr (2022) sugiere como compromiso fijar un mínimo de unidades por estrato y repartir el resto de la muestra proporcionalmente.
+  hash_texto: 2495a5b42e3835cb
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.4.4
+- id: c4-m4-08
+  tipo: dato
+  afirmacion: >-
+    En el conteo de caribú del ejemplo 3.10 de Lohr (2022), los investigadores usaron el conteo estimado de cada estrato en lugar de la desviación, tomaron la asignación resultante como guía, pusieron diez unidades (un tercio) en un estrato de treinta donde Neyman pedía menos de cinco, y el total planeado de 225 acabó en 211.
+  hash_texto: 83d26f08fdd1f0d7
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 3.10
+- id: c4-m5-01
+  tipo: atribucion
+  afirmacion: >-
+    La §3.4.2 de Lohr (2022) trata la asignación óptima cuando los costos por unidad difieren entre estratos.
+  hash_texto: dff099e56fba5815
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.4.2
+- id: c4-m5-02
+  tipo: atribucion
+  afirmacion: >-
+    La §3.4.5 de Lohr (2022) determina el tamaño de muestra total a partir del margen de error y advierte que debe bastar para todas las variables clave.
+  hash_texto: 37ce43b314cad9dd
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.4.5
+- id: c4-m5-03
+  tipo: atribucion
+  afirmacion: >-
+    El ejemplo 3.8 de Lohr (2022) trata los estratos que se incluyen enteros en la muestra (certainty strata).
+  hash_texto: 6a76779597bf0a0e
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 3.8
+- id: c4-m5-04
+  tipo: atribucion
+  afirmacion: >-
+    Lohr (2022, p. 101) remite a Cochran (1977) para más resultados sobre la asignación y la construcción de estratos.
+  hash_texto: c7cc096ba973f1f0
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 101
+- id: c4-m5-05
+  tipo: dato
+  afirmacion: >-
+    Según el ejemplo 3.8 de Lohr (2022), en la Encuesta de Empleo, Nóminas y Horas de Canadá unas 800 empresas están en la muestra de forma permanente, por estar en estratos que se censan.
+  hash_texto: 42f6bfeca4f99b55
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 3.8
+- id: c4-m6-01
+  tipo: atribucion
+  afirmacion: >-
+    La §3.5 de Lohr (2022) trata la definición de los estratos, con la regla de usar más estratos cuanta más información haya, y explica por qué clasificar mal una unidad no invalida la estimación.
+  hash_texto: d212f39fc27b7379
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.5
+- id: c4-m6-02
+  tipo: atribucion
+  afirmacion: >-
+    El ejemplo 3.13 de Lohr (2022) describe el conteo de personas sin hogar de Nueva York, y su ejercicio 3.29 propone los datos de pitcount.csv, de una ciudad ficticia con el mismo tipo de diseño.
+  hash_texto: c3dc89fd02a6ffbe
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 3.13; ejercicio 3.29
+- id: c4-m6-03
+  tipo: regla
+  afirmacion: >-
+    Según Lohr (2022, §3.5), cuanta más información tenga el marco, más estratos conviene formar, y muchas encuestas estratifican hasta dejar solo dos unidades por estrato.
+  hash_texto: e674370a223d8a83
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.5
+- id: c4-m6-04
+  tipo: dato
+  afirmacion: >-
+    Según el ejemplo 3.13 de Lohr (2022), el conteo anual de personas sin hogar de Nueva York se hace una noche de enero con voluntarios, persigue a la vez estimar bien y llegar a cuanta más gente (porque esa noche también se reparte información sobre servicios sociales), clasifica las áreas en de alta y baja densidad con los conteos de años anteriores, censa las de alta y muestrea las de baja.
+  hash_texto: 1c29858eb4318ae4
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 3.13
+- id: c4-m6-05
+  tipo: dato
+  afirmacion: >-
+    El ejercicio 3.29 de Lohr (2022) propone datos de una ciudad ficticia (no de Nueva York) con el mismo tipo de diseño: los estratos de alta densidad censados y una de cada dieciséis áreas en los de baja.
+  hash_texto: a25f5656ba35c082
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejercicio 3.29
+- id: c4-m7-01
+  tipo: atribucion
+  afirmacion: >-
+    La §3.4.1 de Lohr (2022) muestra cuándo la asignación proporcional puede rendir menos que el MAS.
+  hash_texto: 66ce5eb08126afb4
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.4.1
+- id: c4-m7-02
+  tipo: atribucion
+  afirmacion: >-
+    La §3.6 de Lohr (2022) presenta un modelo para el muestreo estratificado y muestra que el error cuadrático medio bajo ese modelo coincide término a término con la varianza de diseño.
+  hash_texto: 7853ae917a34ef12
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.6
+- id: c4-m7-03
+  tipo: atribucion
+  afirmacion: >-
+    La §15.2.2 de Gutiérrez (2016) presenta un modelo para el muestreo aleatorio estratificado, dentro de su capítulo sobre la inferencia basada en modelos.
+  hash_texto: 2dbc753b4ba0d0c2
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §15.2.2
+- id: c4-m8-01
+  tipo: historica
+  afirmacion: >-
+    Según Lohr (2022, p. 286), el nombre de efecto de diseño (deff) viene de Kish (1965).
+  hash_texto: 3f8cf77524057eef
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 286
+- id: c4-m8-02
+  tipo: atribucion
+  afirmacion: >-
+    La §7.4 de Lohr (2022) trata el efecto de diseño en encuestas complejas.
+  hash_texto: a3c757197c3cb1c9
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §7.4
+- id: c4-m8-03
+  tipo: historica
+  afirmacion: >-
+    Según Lohr (2022, p. 286), el nombre de efecto de diseño se lo puso Kish (1965).
+  hash_texto: c8e9ac731a14cae0
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 286
+- id: c4-m9-01
+  tipo: atribucion
+  afirmacion: >-
+    La §5.3 de Gutiérrez (2016) presenta el diseño estratificado con probabilidad proporcional al tamaño y con reemplazo (STPPS), con las funciones S.STPPS y E.STPPS y la población BigLucy.
+  hash_texto: cb2504f69170450e
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §5.3
+- id: c4-m9-02
+  tipo: atribucion
+  afirmacion: >-
+    La §6.2 de Lohr (2022) trata el muestreo con probabilidades desiguales y con reemplazo.
+  hash_texto: 9b775c9dff3f184b
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.2
+- id: c4-m9-03
+  tipo: atribucion
+  afirmacion: >-
+    La §5.3 de Gutiérrez (2016) presenta la versión con reemplazo del muestreo estratificado con probabilidad proporcional al tamaño como la de arranque.
+  hash_texto: 00575034dd5df9f1
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §5.3
+- id: c4-m10-01
+  tipo: atribucion
+  afirmacion: >-
+    La §4.4 de Lohr (2022) trata la postestratificación, la deriva como estimador de razón y da los pesos ajustados.
+  hash_texto: d30aa0f839474fdc
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.4
+- id: c4-m10-02
+  tipo: atribucion
+  afirmacion: >-
+    La §4.3 de Lohr (2022) trata la estimación en dominios, de la que la postestratificación es el caso con el tamaño del dominio conocido.
+  hash_texto: 6a91a7dc31dbbcf0
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.3
+- id: c4-m10-03
+  tipo: atribucion
+  afirmacion: >-
+    La §10.5 de Gutiérrez (2016) presenta la postestratificación como caso de la calibración.
+  hash_texto: 05e093b4cb802506
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §10.5
+- id: c4-m10-04
+  tipo: resultado
+  afirmacion: >-
+    La ecuación 4.27 de Lohr (2022) aproxima la varianza del estimador postestratificado con la de la asignación proporcional, (1 − n/N) Σ W_h s_h² / n; vale para un MAS y pide postestratos con bastantes casos en la muestra, «30 o así»; su ejemplo 4.9 publica esa cifra con la misma muestra que usa el módulo.
+  hash_texto: 5123446d89f9f980
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ec. 4.27
+  - clave: lohr2022sampling
+    loc: ejemplo 4.9
+- id: c4-m10-05
+  tipo: resultado
+  afirmacion: >-
+    La §4.1.4 de Lohr (2022) da la receta de linealización con la que el módulo reproduce a mano la varianza del estimador postestratificado que calcula survey.
+  hash_texto: f946a91e9699cb5b
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.1.4
+- id: c4-m10-06
+  tipo: regla
+  afirmacion: >-
+    En la §4.4, Lohr (2022) pide del orden de 30 casos de la muestra por postestrato para dar por buena su aproximación de la varianza.
+  hash_texto: b3ff631576bcf70e
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.4
+- id: c4-m11-01
+  tipo: atribucion
+  afirmacion: >-
+    Kohavi (1995, pp. 1137 y 1143) hace un experimento a gran escala y, a su término, recomienda la validación cruzada estratificada de diez particiones, porque estratificar resultó en general mejor en sesgo y en varianza.
+  hash_texto: 15946d33a7453299
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: kohavi1995study
+    loc: p. 1137; p. 1143
+- id: c4-m11-02
+  tipo: atribucion
+  afirmacion: >-
+    Al abrir su capítulo 3, en la §3.1, Lohr (2022) da como cuarta razón para estratificar que el muestreo estratificado a menudo da estimaciones más precisas (de menor varianza).
+  hash_texto: b24da7ea185d74b9
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §3.1
+- id: c4-m12-01
+  tipo: atribucion
+  afirmacion: >-
+    La §4.5 de Lohr (2022) trata los estimadores de razón combinado y separado en el muestreo estratificado, y observa que la postestratificación es un caso particular del separado.
+  hash_texto: 0f9849d780cb3280
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.5
+- id: c4-m12-02
+  tipo: atribucion
+  afirmacion: >-
+    La §4.1.2 de Lohr (2022) trata el sesgo del estimador de razón.
+  hash_texto: 6dab7e653f555e01
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 4 (T7.165)
+  fecha: 2026-12-07
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §4.1.2

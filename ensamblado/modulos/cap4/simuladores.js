@@ -722,7 +722,7 @@
         pista: '¿Qué pasa con la variable exigente si te quedas en el tamaño que le basta a la otra?',
         opciones: [
           { texto: '506, el mayor: el tamaño lo fija la variable más exigente, y las demás salen mejor estimadas de lo que se pidió.', correcta: true,
-            retro: 'Eso es. Con 214 condados <code>farms92</code> cumpliría y <code>acres92</code> se quedaría muy por encima del 10 % prometido. Al revés no hay problema: con 506, <code>farms92</code> sale bastante mejor que su objetivo. Por eso Lohr cierra §3.4.5 diciendo que el tamaño debe cubrir todas las variables clave.' },
+            retro: 'Eso es. Con 214 condados <code>farms92</code> cumpliría y <code>acres92</code> se quedaría muy por encima del 10 % prometido. Al revés no hay problema: con 506, <code>farms92</code> sale bastante mejor que su objetivo. Por eso el tamaño debe cubrir todas las variables clave, como dice la fuente que cita el módulo.' },
           { texto: '214, el menor: es el que cumple el objetivo con menos costo.', correcta: false,
             retro: 'Cumple el objetivo <em>de una</em> variable. Con 214 condados el error de <code>acres92</code> se va muy por encima del 10 % que la encuesta prometió, y esa promesa también hay que cumplirla.' },
           { texto: 'El promedio de los dos, 360, que reparte el incumplimiento entre las dos variables.', correcta: false,
@@ -909,7 +909,7 @@
           { texto: 'Conocer los tamaños poblacionales $N_h$ de las celdas (del marco o de un censo).', correcta: true },
           { texto: 'Observar la variable de estratificación en cada unidad muestreada.', correcta: true },
           { texto: 'Haber fijado los $n_h$ antes de sortear.', correcta: false },
-          { texto: 'Celdas con suficientes observaciones (Lohr pide del orden de 30 casos esperados por celda, o fusionar).', correcta: true }
+          { texto: 'Celdas con suficientes observaciones (del orden de 30 casos de la muestra por celda, como dice el módulo 10, o fusionar).', correcta: true }
         ],
         retroAcierto: 'Las tres verdaderas son el contrato completo. Fijar los $n_h$ antes de sortear es justo lo que la postestratificación NO pide — su razón de existir es llegar tarde al diseño y aun así cobrar parte de la ganancia.',
         retroFallo: 'Son todas menos la de fijar los $n_h$ antes de sortear. Eso es el estratificado de diseño; la postestratificación existe para cuando eso ya no fue posible. Y por tener los $n_h$ al azar se paga poco: sobre la población, 21 272,24 de error estándar contra 21 109,07 del estratificado proporcional, un 0,77 %. Lo caro de llegar tarde es no poder elegir la asignación.'
@@ -925,7 +925,7 @@
           { texto: 'Que rsample no implementa estratificación; había que usar scikit-learn.', correcta: false,
             retro: 'La implementa y bien — solo que con un umbral de protección (pool) pensado para variables continuas, que con clases raras hace exactamente lo contrario de lo que el usuario cree.' },
           { texto: 'Estratificar la validación cruzada sesga las métricas y no debe hacerse.', correcta: false,
-            retro: 'Al contrario: Kohavi (1995) recomendó estratificar precisamente porque estabiliza las métricas sin sesgarlas. El problema del enunciado es que NO se estratificó de verdad.' },
+            retro: 'Al contrario: la fuente que cita el módulo encontró que estratificar suele dar mejores estimaciones, en sesgo y en varianza. El problema del enunciado es que NO se estratificó de verdad.' },
           { texto: 'Con el 5 % de prevalencia no tiene sentido evaluar el modelo.', correcta: false,
             retro: 'Tiene todo el sentido — fraude, enfermedad rara, churn — y por eso importa tanto que cada pliegue conserve sus positivos: son las clases raras las que más necesitan la estratificación.' }
         ]
