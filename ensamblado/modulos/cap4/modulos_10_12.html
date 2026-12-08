@@ -135,28 +135,6 @@
         <div class="simulador-lectura"></div>
       </div>
 
-      <!-- Corregido el 2026-09-13 (R16 del Taller 2): esta frase decía que survey «usa una
-           linealización que se acerca a la» incondicional. Es al revés: survey pondera los residuos
-           con los n_h observados, que es la forma condicional. Comprobado sobre una muestra de 150
-           con cuatro postestratos —survey queda a medio punto porcentual de la condicional y a
-           cinco de la incondicional— y es coherente con el propio ejemplo de aquí arriba, donde las
-           dos cifras se llevan 0,7 %. La regla de forma 6 del Taller 2 depende de esto.
-
-           2026-09-17 (T2.2 del plan del cap. 4 con Lohr 3.ª ed.): reproducido sobre agsrs, y el
-           argumento NUMÉRICO no se sostiene. Con esta muestra, la ec. 4.27 de Lohr (incondicional,
-           aproximada) da 17 442,6; survey, 17 513,4; la condicional, 17 635,0; y la 4.27 con su
-           término de segundo orden, 17 538,1. Es decir, survey cae MÁS CERCA de la incondicional.
-           El argumento ESTRUCTURAL sí se reprodujo: la receta de §4.1.4 de Lohr —u_i = g_i e_i con
-           g_h = N_h/N_h estimado— da 17 513,4, exactamente la cifra de survey; lo que no se sigue
-           es que eso la convierta en la condicional.
-
-           Javier aprobó el cambio ese mismo día: la frase dice ahora lo comprobable —survey
-           lineariza la calibración, el bloque reproduce su cifra con la receta de §4.1.4, y esa
-           varianza de diseño promedia también sobre los n_h, así que cae del lado de la
-           incondicional—. Lo que NO se ha tocado es la clave de E2 del Taller 2 ni su informe de
-           IA, que siguen diciendo que survey calcula la condicional y llamando incondicional a la
-           fórmula del texto (que es la condicional MÁS un término de segundo orden, y tampoco es
-           la incondicional de Lohr). El enunciado no depende de la etiqueta desde R16 (b). -->
       <div class="warning">
         <p><strong>Tres errores estándar para el mismo estimador.</strong> El final del bloque los pone en fila: la
           fórmula que publica Lohr da <strong>17 442,6</strong>, <code>survey</code> da <strong>17 513,4</strong> y
@@ -205,7 +183,7 @@
           <li data-afirma="c4-m10-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.4)</a></cite> — la postestratificación, con su derivación como razón y los pesos ajustados.</li>
           <li data-afirma="c4-m10-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§4.3; §4.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §4.3; §4.4)</a></cite> — la estimación en dominios, de la que el postestrato es el caso con $N_h$ conocido.</li>
           <li data-afirma="c4-m10-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§10.5" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §10.5)</a></cite> — la postestratificación como caso de la calibración, donde esta idea se vuelve sistema.</li>
-          <li><cite class="cita" data-ref="holt1979post" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-holt1979post" title="Holt, D., y Smith, T. M. F. (1979). Post Stratification. Journal of the Royal Statistical Society. Series A (General), 142(1), 33. https://doi.org/10.2307/2344652">Holt y Smith (1979)</a></cite> — la defensa clásica del análisis condicional.</li>
+          <li><cite class="cita" data-ref="holt1979post" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-holt1979post" title="Holt, D., y Smith, T. M. F. (1979). Post Stratification. Journal of the Royal Statistical Society. Series A (General), 142(1), 33-46. https://doi.org/10.2307/2344652">Holt y Smith (1979)</a></cite> — la defensa clásica del análisis condicional.</li>
         </ul>
       </div>
     </div>

@@ -910,6 +910,29 @@
       display: none;
     }
 
+    /* Los enlaces de «Para ampliar» se ven como enlaces. El preflight de
+       Tailwind les quita color y subrayado, y en el recuadro se confundían con
+       el texto. Mismo aspecto que los enlaces `text-primary underline` de la
+       prosa. Las citas del texto corrido siguen sin marcar. */
+    .references a {
+      color: #012820;
+      text-decoration: underline;
+    }
+
+    .references a:hover {
+      color: #FF6600;
+    }
+
+    /* El pie ocupa todo el ancho y el botón de la barra lateral va fijo a 16 px
+       del borde, con 40 px de ancho: sin más margen, cada fila del pie pasaba
+       por debajo de él. Por debajo de 768 px el botón baja a la esquina. */
+    @media (min-width: 768px) {
+      footer.usta-header > div {
+        padding-left: 4.5rem;
+        padding-right: 4.5rem;
+      }
+    }
+
     /* SVG Styles */
     svg {
       display: block;

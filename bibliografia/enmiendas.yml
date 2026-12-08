@@ -71,3 +71,10 @@ dane2019omision:
     evidencia: "APA Style, «Report by a government agency» (https://apastyle.apa.org/style-grammar-guidelines/references/examples/report-government-agency-references): la editora solo lleva las agencias matrices que no están en el nombre del autor; y «Elements of reference list entries» (https://apastyle.apa.org/style-grammar-guidelines/references/elements-list-entry): en la lista no va la sigla del autor corporativo («Incorrect: National Institute of Mental Health (NIMH)»)."
     consulta: 2026-11-30
     nota: "Decisión de Javier del 2026-11-30 («Estilo APA»): el DANE es autor y editor del comunicado; la editora, que repetía el nombre con «(DANE)», se omite. La sigla se presenta en la prosa del cap. 1 y las citas usan «DANE»."
+
+holt1979post:
+  page:
+    valor: "33-46"
+    evidencia: "https://www.jstor.org/stable/2344652: la ficha dice «Vol. 142, No. 1 (1979), pp. 33-46 (14 pages)» y la cabecera impresa de la primera página, en la vista previa, «142, Part 1, pp. 33–46»."
+    consulta: 2026-12-08
+    nota: "Crossref (page: 33) y OpenAlex (last_page vacío) solo registran la primera página; Semantic Scholar no tiene el DOI. Con eso el pie del cap. 4 escribía «33» sola."
