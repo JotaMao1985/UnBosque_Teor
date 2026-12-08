@@ -10589,3 +10589,22 @@ el árbol es `970d15f:sitio`, y el cap. 4 en vivo es idéntico byte a byte al de
 5. **Botón de la barra lateral.** Tapa el primer icono del pie a 1280 px.
 
 Falta, opcional, refrescar el vault.
+
+### T7.166 — Las cinco observaciones de T7.165 (hecha y publicada, 2026-12-08)
+
+Javier: «Empecemos por lo que sigue abierto» y «Procede con el orden que sugieres». Bitácora en `PLAN_Cap4_Citas.md`.
+
+1. **Comentario interno.** Fuera de `modulos_10_12.html` las 22 líneas del comentario del Taller 2. Era el único con
+   notas de trabajo en las 13 páginas publicadas; su historia consta en `PLAN_Cap4_Lohr3e.md` (T2.2).
+2. **Duplicados.** Los 402 «pNNNN 2.txt», idénticos a su original (`cmp`), a la papelera. Fuera de git.
+3. **Holt y Smith (1979).** Ficha de JSTOR leída en Chrome: «pp. 33-46 (14 pages)», y la cabecera impresa,
+   «142, Part 1, pp. 33–46». Enmienda `holt1979post.page` en `enmiendas.yml`; el pie dice «33-46».
+4. **Enlaces de «Para ampliar»** y 5. **pie bajo el botón lateral.** `ensamblado/retropropaga_enlaces_y_pie.py`:
+   `.references a` en el color principal y subrayado, y desde 768 px 4,5 rem de margen interior en el pie. Plantilla
+   y 10 páginas (el taller 1, en `.gitignore`, fuera); reensamblar da lo mismo byte a byte. En el navegador, a 1280 y
+   1024 px los iconos del pie quedan en x = 72 y el botón acaba en 56; las citas de la prosa no cambian.
+
+Protocolo en verde. Fuera de alcance: en el móvil el botón va fijo abajo a la izquierda y tapa lo que pase por ahí.
+
+**Publicado.** En `origin/main` el 8 dic (`4479253..de2cfaa`). En `gh-pages` el 8 dic (`5e851a1..ec42d0f`): el árbol
+es `de2cfaa:sitio`, y las 10 páginas en vivo son idénticas byte a byte a las del commit.
