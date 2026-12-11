@@ -10608,3 +10608,51 @@ Protocolo en verde. Fuera de alcance: en el móvil el botón va fijo abajo a la 
 
 **Publicado.** En `origin/main` el 8 dic (`4479253..de2cfaa`). En `gh-pages` el 8 dic (`5e851a1..ec42d0f`): el árbol
 es `de2cfaa:sitio`, y las 10 páginas en vivo son idénticas byte a byte a las del commit.
+
+### T7.167 — Las citas del capítulo 5, al sistema verificado (hecha y publicada, 2026-12-11)
+
+Javier: «Sigamos con las citas del capítulo 5» y, sobre el plan, «Sí, empieza». El plan está en `PLAN_Cap5_Citas.md`,
+fuera de git. Decisiones:
+- **D1.** De Lohr, solo la 3.ª edición. **D2.** Gutiérrez contra su versión en línea: el M9 remite a la §7.3, y lo que se
+  le atribuye dice «MAS-MAS».
+- **D3.** «La fórmula de Kish» pasa a «la aproximación del efecto de diseño», citada a Lohr (ec. 5.12, p. 176), que la
+  da sin atribuírsela. Kish queda, de segunda mano por Lohr (p. 286), como quien bautizó el deff. Los caps. 7 y 8 no se
+  tocan: su «deff de Kish» irá en sus migraciones.
+- **D4–D5.** Cochran (p. 194) y Arnold (p. 190), de segunda mano por Lohr. **D6.** Särndal y Gelman y Hill, lecturas
+  recomendadas sin localizador. **D7.** scikit-learn, nombrado con su enlace. **D8.** Las atribuciones sueltas a Lohr
+  se marcan. **D9.** Fuera los localizadores de `cadena.R`, `cadena.py` y `simulacro.js`. **D10.** La tabla de notación
+  del glosario queda fuera, como en los caps. 1–4.
+
+**Fase 1: redacción.** Commit `2fb325d`. 34 citas marcadas, 30 afirmaciones `pendiente` en
+`bibliografia/contraste/cap5.yml` (nuevo). Al redactar salieron el «cap. 7» de Gutiérrez (es la §7.3), el «SI-SI» (su
+web dice MAS-MAS) y la §3.1.2 de scikit-learn (hoy los grupos están en la §3.1.2.4). D3 aplicada en los M4, M10 y M12,
+el simulacro y los simuladores.
+
+**Fase 2: lector FU.** Commit `6231749`. Tres lectores en paralelo (Lohr §5.1–5.2; Lohr §5.3–7.1 y segunda mano;
+Gutiérrez) y un cuarto para releer: 22 respaldadas a la primera y 8 con matiz, todas corregidas y respaldadas.
+- **La nota de la nidada 88 (M5)** decía que Lohr usa «el otro tamaño» para M̄. Con `coots.csv`, su 1758 sale de contar
+  la nidada como de 10 (con 11 sería 1759). Ahora dice de dónde salen las cifras impresas y que el libro no lo comenta.
+- Gutiérrez usa N_I para los conglomerados y deja N para las unidades (no «hace lo mismo»).
+- El ejemplo 5.4 dice que la varianza de la muestra está sesgada, no que lo esté «con pocos conglomerados».
+- La R²_a es una «medida alternativa de homogeneidad», cercana a la ICC, no «la versión ANOVA».
+- «La mayoría de los programas», no «casi todos» (M6, M7, simulacro); «conglomerado último» es nombre del capítulo.
+- Resultado: 30 respaldadas, 58 pasajes. En el curso, 180 respaldadas y 2 con matiz, 371 pasajes.
+
+**Fases 3 y 4: pie y navegador.** Commit `bde3f8d`. `ensambla_cap5.py` aplica `pie_referencias`; pie de 4 obras (Gelman y
+Hill, Gutiérrez, Lohr, Särndal); fila del cap. 5 en la línea base vacía; `--cierre 1` a `--cierre 5` limpios; 7
+remisiones «módulo N» revisadas. En el navegador, a 1280 y 375 px: 35 citas con enlace al pie, 0 errores de KaTeX y de
+consola, sin desbordes.
+
+**Publicado.** En `origin/main` el 11 dic (`60487e3..bde3f8d`). En `gh-pages` el 11 dic (`ec42d0f..791d73f`): el árbol
+es `bde3f8d:sitio`, y el cap. 5 en vivo es idéntico byte a byte al del commit (`3550f7c…`).
+
+**Observaciones para Javier,** en `PLAN_Cap5_Citas.md`:
+1. **El libro mezcla convenciones.** Lohr imprime 4375,947/1757, pero su s²_r y la tabla 9.7 del ejemplo 9.8 salen con
+   1758. Podría valer una línea en la nota del M5.
+2. **Dos «datos» en el M3.** El 1,46 de gpa usa la varianza sesgada y el 2,02, el estimador de Lohr.
+3. **Gelman y Hill.** El pie dice 2006 y Lohr (p. 207) los cita como 2007; es de la ficha de Zotero.
+4. **Índice de Lohr.** A los ejemplos solo les da la página de inicio, y la Tabla 5.1 (p. 170) queda fuera de la §5.1.
+5. **Pendientes de otras migraciones.** El «deff de Kish» de los caps. 7 y 8 y la remisión del 7 a «la fórmula de Kish
+   del capítulo 5».
+
+Falta, opcional, refrescar el vault.
