@@ -22,8 +22,8 @@
 
       <p>El módulo 3 midió el castigo; este explica su tamaño. La cantidad que gobierna todo el capítulo es la
         <strong>correlación intraclase</strong> (ICC, $\rho$): cuánto más se parecen dos unidades del mismo
-        conglomerado que dos unidades cualesquiera. La versión ANOVA que usa el material — la $R_a^2$ ajustada de
-        Lohr — compara la variabilidad de dentro con la total. $R_a^2$ es nuestra estimación de $\rho$.</p>
+        conglomerado que dos unidades cualesquiera. <span data-afirma="c5-m4-01">La versión ANOVA que usa el material — la $R_a^2$ ajustada de
+        <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2)</span></cite> — compara la variabilidad de dentro con la total.</span> $R_a^2$ es nuestra estimación de $\rho$.</p>
 
       <div class="definition">
         <h4>ICC y su consecuencia: el efecto de diseño</h4>
@@ -35,16 +35,19 @@
           <li>$\text{MSW} = \dfrac{SSW}{K - N}$ es la varianza <em>dentro</em> de los conglomerados ($SSW$ es la
             suma de cuadrados dentro —la del capítulo 4, módulo 7—, $K$ el total de unidades y $N$ el número de
             conglomerados). Con una muestra, la cuenta se hace sobre los $n$ conglomerados observados, como en el
-            código de abajo. Con pocos conglomerados, la varianza de la muestra subestima $S^2$, y con ella la
-            ICC (Lohr, ej. 5.4); para planear basta, pero conviene saberlo (módulo 3).</li>
+            código de abajo. <span data-afirma="c5-m4-02">La varianza de la muestra está sesgada como estimador de $S^2$, y con ella la
+            ICC <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</span></cite>: con pocos conglomerados se queda corta.</span> Para planear basta, pero conviene saberlo (módulo 3).</li>
         </ul>
         <p>Si los miembros de un conglomerado son casi iguales entre sí, MSW es pequeña y $R_a^2 \to 1$. Si no se
           parecen más que dos unidades al azar, $\text{MSW} \approx S^2$ y $R_a^2 \to 0$.</p>
-        <p style="margin-top:1rem;"><strong>Paso 2 — Traducirlo a costo (Kish).</strong></p>
+        <p style="margin-top:1rem;"><strong>Paso 2 — Traducirlo a costo.</strong></p>
         $$\text{deff} \approx 1 + (\bar{M} - 1)\,\rho$$
         <p>donde $\bar{M}$ es el tamaño promedio del conglomerado. El «1» es la varianza que tendría un MAS. El
           término $(\bar{M} - 1)\rho$ es lo que se agrega: cada unidad tiene $\bar{M} - 1$ compañeros de grupo, y
-          cada uno repite una fracción $\rho$ de su información.</p>
+          cada uno repite una fracción $\rho$ de su información. <span data-afirma="c5-m4-03">Con conglomerados de igual tamaño y $N$
+          grande, es la aproximación a la que llega <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.12" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ec. 5.12)</span></cite>.</span> Aquí, con tamaños distintos,
+          $\bar{M}$ hace las veces de $M$. <span data-afirma="c5-m4-04">El nombre de <em>efecto de diseño</em> se lo
+          puso <cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</span></cite>.</span></p>
         <p style="margin-top:1rem;"><strong>Paso 3 — Leerlo en observaciones.</strong></p>
         $$n_{\text{ef}} = \frac{\text{unidades observadas}}{\text{deff}}$$
         <p style="margin-bottom:0;">Este es el tamaño de un MAS que daría la misma precisión. <em>Ejemplo:</em>
@@ -75,12 +78,12 @@
         </div>
       </div>
 
-      <p>Compara las dos cifras: el deff <strong>teórico</strong> de Kish (1,95, calculado con la ICC y el
+      <p>Compara las dos cifras: el deff <strong>teórico</strong> de la aproximación (1,95, calculado con la ICC y el
         $\bar{M}$ de la muestra) y el <strong>empírico</strong> (2,25, que compara errores estándar). Están cerca,
         y la distancia que queda tiene tres fuentes: la ICC se estimó con la varianza de los estudiantes de la
-        muestra, que con 12 aulas se queda corta (con el estimador de Lohr, $\hat{\rho} = 0{,}0427$ y Kish da
-        2,02); las aulas tienen tamaños distintos (17 a 34), mientras que la fórmula de Kish supone conglomerados
-        iguales; y con solo 12 aulas, las dos cifras son estimaciones con bastante ruido. Las dos dicen lo que importa: estas 299 observaciones rinden como entre 133 y 153 de un
+        muestra, que con 12 aulas se queda corta (con el estimador de Lohr del módulo 3, $\hat{\rho} = 0{,}0427$,
+        y la aproximación da 2,02); las aulas tienen tamaños distintos (17 a 34), mientras que la aproximación supone
+        conglomerados iguales; y con solo 12 aulas, las dos cifras son estimaciones con bastante ruido. Las dos dicen lo que importa: estas 299 observaciones rinden como entre 133 y 153 de un
         MAS.</p>
 
       <div class="simulador" data-simulador="icc-deff">
@@ -110,8 +113,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §5.2.2: ICC y ANOVA poblacional; la $R_a^2$ ajustada.</li>
-          <li>Kish, <em>Survey Sampling</em> — §5.4: la fórmula deff = 1 + (M̄ − 1)ρ.</li>
+          <li data-afirma="c5-m4-05"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2; ec. 5.12" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2; ec. 5.12)</span></cite> — la ICC y la tabla ANOVA de la población, la $R_a^2$ ajustada, y la aproximación $1 + (M - 1)\,\text{ICC}$.</li>
+          <li data-afirma="c5-m4-06"><cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</span></cite> — de él viene el nombre de <em>efecto de diseño</em> (deff).</li>
         </ul>
       </div>
     </div>
@@ -179,8 +182,8 @@
       <div class="note">
         <p><strong>Nota de auditoría del archivo oficial.</strong> La nidada 88 registra <code>csize</code>
           distinto en sus dos huevos (9 y 11): una inconsistencia del archivo publicado con el libro. El material
-          pondera cada huevo con su propio <code>csize</code>/2 —convención suya: Lohr, en el ejemplo 5.8, suma los
-          pesos como si los dos huevos fueran de una nidada de 9, y luego usa el otro tamaño para $\bar{M}$— y con
+          pondera cada huevo con su propio <code>csize</code>/2 —convención suya: <span data-afirma="c5-m5-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.8" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 5.8)</span></cite> suma los
+          pesos como si los dos huevos fueran de una nidada de 9, y luego usa el otro tamaño para $\bar{M}$</span>— y con
           ella la vía a
           mano y <code>survey</code> coinciden hasta la última cifra; la primera versión del precálculo, que tomaba
           «el» tamaño de la nidada, difería en la cuarta cifra decimal, y así se encontró la inconsistencia. Ninguna
@@ -205,7 +208,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §5.2.3: tamaños desiguales; §5.3, ej. 5.8: las fochas (Arnold, 1991), que en el libro son de dos etapas porque de cada nidada se miden dos huevos.</li>
+          <li data-afirma="c5-m5-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.3; ejemplo 5.8" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.3; ejemplo 5.8)</span></cite> — los conglomerados de tamaños desiguales, y el ejemplo de las fochas, que en el libro es de dos etapas porque de cada nidada se miden dos huevos.</li>
+          <li data-afirma="c5-m5-03"><cite class="cita" data-ref="arnold1991intraclutch" data-via="lohr2022sampling" data-loc="p. 190" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Arnold (1991, citado en Lohr, 2022, p. 190)</span></cite> — de su estudio del tamaño de los huevos de focha salen los datos de ese ejemplo.</li>
           <li>Capítulo 3 de este material — el estimador de razón, del que este módulo es un caso.</li>
         </ul>
       </div>
@@ -242,7 +246,8 @@
       <p>Censar cada conglomerado sorteado (módulos 3–5) desperdicia dinero justo donde menos rinde: el módulo 4
         mostró que, pasadas unas cuantas, las unidades del mismo conglomerado repiten información. La jugada
         natural es cortar la segunda mitad: sortear conglomerados <em>y luego sortear dentro</em>. Ese es el
-        muestreo en dos etapas, y con MAS en ambas (el SI-SI de Gutiérrez) el estimador queda:</p>
+        muestreo en dos etapas, y con MAS en ambas <span data-afirma="c5-m6-01">(el diseño MAS-MAS de <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.2" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.2)</span></cite>)</span>
+        el estimador queda:</p>
 
       <div class="formula">
         <p class="formula-titulo">El π-estimador de dos etapas y su varianza</p>
@@ -252,9 +257,9 @@
         + \underbrace{\frac{N}{n}\sum_{i \in s} M_i^2\left(1 - \frac{m_i}{M_i}\right)\frac{s_i^2}{m_i}}_{\text{sumando 2: dentro}}$$
         <p style="margin-bottom:0;">El primer sumando es la varianza del módulo 3 — como si los $\hat{t}_i$
           fueran totales exactos —; el segundo paga el precio de que no lo son: cada escuela sorteada aporta la
-          incertidumbre de estimar su total con $m_i$ de sus $M_i$ estudiantes. Ojo: los dos sumandos no son
+          incertidumbre de estimar su total con $m_i$ de sus $M_i$ estudiantes. <span data-afirma="c5-m6-02">Ojo: los dos sumandos no son
           exactamente el aporte de cada etapa, porque $s_t^2$ se calcula con totales estimados y arrastra parte de
-          la segunda (Lohr, ec. 5.28); el módulo 7 los separa.</p>
+          la segunda <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.28"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 5.28)</span></cite></span>; el módulo 7 los separa.</p>
       </div>
 
       <div class="derivacion">
@@ -335,9 +340,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §5.3: dos etapas; el ejemplo de las escuelas es el 5.7.</li>
-          <li>Gutiérrez — §7.2: el diseño SI-SI y <code>E.2SI</code>, que este módulo reproduce.</li>
-          <li>Särndal, Swensson y Wretman — cap. 4: la teoría general multietapa.</li>
+          <li data-afirma="c5-m6-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.3; ejemplo 5.7" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.3; ejemplo 5.7)</span></cite> — el muestreo en dos etapas; el ejemplo de las escuelas es el 5.7.</li>
+          <li data-afirma="c5-m6-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.2" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.2)</span></cite> — el diseño MAS-MAS y su función <code>E.2SI</code>, que este módulo reproduce.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><span title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</span></cite> — la teoría general del muestreo en varias etapas.</li>
         </ul>
       </div>
     </div>

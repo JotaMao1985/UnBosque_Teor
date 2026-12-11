@@ -211,7 +211,7 @@ round(res[, "y"], 2)
 # Identico al calculo a mano y a survey: 572116.13 con ee 51899.80.
 
 cat("\n###BLOQUE-R12###\n")
-# El costo optimo por etapas (Lohr 5.4): con costo c1 por conglomerado y c2
+# El costo optimo por etapas (lo cita el texto del modulo): con costo c1 por conglomerado y c2
 # por unidad, el m optimo solo depende de la ICC y del cociente de costos:
 #   m_opt = sqrt( c1 (1 - icc) / (c2 icc) )
 # Con la ICC de las zonas de BigLucy (0.2166) y c1 = 50, c2 = 2:

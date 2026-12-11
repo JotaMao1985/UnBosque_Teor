@@ -21,7 +21,7 @@
       </div>
 
       <p>La fórmula del módulo 6 es una suma de dos sumandos, pero ninguno es exactamente el aporte de una etapa:
-        el primero se calcula con totales estimados y arrastra parte de la varianza de la segunda (Lohr, ec. 5.28).
+        <span data-afirma="c5-m7-01">el primero se calcula con totales estimados y arrastra parte de la varianza de la segunda <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.28"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 5.28)</span></cite>.</span>
         Saber cuánto pone cada etapa no es curiosidad contable: decide dónde gastar. El cálculo explícito con
         <code>schools</code>:</p>
 
@@ -48,8 +48,8 @@
         <li><strong>El atajo del «conglomerado último» suele bastar.</strong> Estimar la varianza como si los
           $\hat{t}_i$ fueran una etapa única —lo que hace survey si solo se declara la etapa 1— usa solo el primer
           sumando, que ya trae dentro parte de la segunda etapa. Con fpc da un poco menos que las dos etapas
-          (51 690 frente a 51 900, en el módulo 6); sin fpc —la versión con reemplazo que usan casi todos los
-          programas—, un poco más (55 524). Con primeras etapas dominantes y una fracción $n/N$ chica, el error es
+          (51 690 frente a 51 900, en el módulo 6); <span data-afirma="c5-m7-03">sin fpc —la versión con reemplazo que usan casi todos los
+          programas <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.29"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 5.29)</span></cite>—</span>, un poco más (55 524). Con primeras etapas dominantes y una fracción $n/N$ chica, el error es
           pequeño, y las encuestas reales del capítulo 7 viven de este atajo.</li>
         <li><strong>Censar la segunda etapa casi nunca compensa.</strong> Pasar de $m = 20$ a censar las escuelas
           solo ataca la varianza de la etapa 2 —el 6,1 %— y multiplica las entrevistas por 11,5: las 10 escuelas
@@ -73,8 +73,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §5.3, «Simplified variance estimation» (ecs. 5.28 y 5.29), antes del ej. 5.7; §6.3, la varianza con reemplazo del conglomerado último.</li>
-          <li>Särndal, Swensson y Wretman — §4.3: la descomposición general por etapas.</li>
+          <li data-afirma="c5-m7-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.3; ec. 5.28; ec. 5.29; §6.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.3; ec. 5.28; ec. 5.29; §6.3)</span></cite> — la estimación simplificada de la varianza («Simplified variance estimation»), justo antes del ejemplo 5.7, y en la §6.3 la varianza con reemplazo, la del conglomerado último.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><span title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</span></cite> — la descomposición general de la varianza por etapas.</li>
         </ul>
       </div>
     </div>
@@ -152,8 +152,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §5.4: diseño de muestras por conglomerados con costos.</li>
-          <li>Cochran, <em>Sampling Techniques</em> — §10.6: la deducción clásica del m óptimo.</li>
+          <li data-afirma="c5-m8-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.4" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.4)</span></cite> — el diseño de muestras por conglomerados teniendo en cuenta los costos.</li>
+          <li data-afirma="c5-m8-02"><cite class="cita" data-ref="cochran1977sampling" data-via="lohr2022sampling" data-loc="p. 194" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Cochran (1977, citado en Lohr, 2022, p. 194)</span></cite> — la elección del tamaño de submuestra que minimiza la varianza para un costo fijo, con conglomerados de igual tamaño.</li>
         </ul>
       </div>
     </div>
@@ -233,8 +233,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §7.1 («Assembling Design Components»): los diseños complejos como estratos × conglomerados × etapas.</li>
-          <li>Gutiérrez — cap. 7: diseños en dos etapas con estratificación de UPM.</li>
+          <li data-afirma="c5-m9-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.1)</span></cite> — cómo se ensamblan en un solo diseño el muestreo aleatorio, la estimación de razón, los estratos y los conglomerados («Assembling Design Components»).</li>
+          <li data-afirma="c5-m9-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.3" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.3)</span></cite> — el muestreo en dos etapas estratificado.</li>
         </ul>
       </div>
     </div>

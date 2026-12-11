@@ -1,0 +1,402 @@
+# Registro de contraste del capítulo 5 (muestreo por conglomerados).
+# Qué es cada campo: precalculo/_contraste.py. Lo valida precalculo/verifica_citas.py.
+#
+# MIGRACIÓN (2026-12-11, T7.167, plan PLAN_Cap5_Citas.md). Las citas del capítulo eran texto escrito a mano.
+# Pasan a citas marcadas: las que llevan localizador tienen aquí su afirmación; las obras sin ejemplar en el curso
+# (Särndal et al., 1992; Gelman y Hill) van como lecturas recomendadas, sin localizador, y no llevan entrada.
+# Kish (1965), Cochran (1977) y Arnold (1991) se citan de segunda mano, por Lohr (2022). La fórmula
+# 1 + (M − 1)ρ deja de llamarse «de Kish» (D3): Lohr la da sin atribuírsela. Todas quedan pendientes hasta que
+# las lea el lector FU (Fase 2).
+afirmaciones:
+- id: c5-m1-01
+  tipo: atribucion
+  afirmacion: >-
+    La introducción del capítulo 5 de Lohr (2022), «Why use cluster samples?», trata por qué y cuándo conglomerar, y la §5.1 da la notación.
+  hash_texto: '28b4faa9d619b518'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 5; §5.1
+- id: c5-m1-02
+  tipo: atribucion
+  afirmacion: >-
+    El capítulo 6 de Gutiérrez (2016) trata el muestreo de conglomerados en el marco del π-estimador, y el libro tiene versión en línea.
+  hash_texto: 'a765686bf4feeee1'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 6
+- id: c5-m1-03
+  tipo: dato
+  afirmacion: >-
+    El ejemplo 5.7 de Lohr (2022) es una encuesta escolar en dos etapas: se sortean 10 de 75 escuelas y 20 estudiantes en cada escuela sorteada.
+  hash_texto: '8694de2f295c6c92'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 5.7
+- id: c5-m2-01
+  tipo: atribucion
+  afirmacion: >-
+    Lohr (2022, §5.1) y Gutiérrez (2016, §6.1) usan N para el número de conglomerados de la población; Gutiérrez lo escribe con subíndice, N_I.
+  hash_texto: '5eaa70f801a57d86'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.1
+  - clave: gutierrez2016estrategias
+    loc: §6.1
+- id: c5-m2-02
+  tipo: atribucion
+  afirmacion: >-
+    La §5.1 de Lohr (2022) trae la tabla de notación del muestreo por conglomerados.
+  hash_texto: '2130be362feeffd8'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.1
+- id: c5-m2-03
+  tipo: atribucion
+  afirmacion: >-
+    Las §6.1 y §7.1 de Gutiérrez (2016) dan su notación para conglomerados (N_I, n_I), en una y en dos etapas.
+  hash_texto: '16b187aadc11d32d'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §6.1; §7.1
+- id: c5-m3-01
+  tipo: dato
+  afirmacion: >-
+    El ejemplo 5.2 de Lohr (2022) estima el promedio académico en 100 suites de una residencia universitaria, sorteando 5 suites y preguntando a sus 4 ocupantes.
+  hash_texto: 'a7379d3418eac3cd'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 5.2
+- id: c5-m3-02
+  tipo: atribucion
+  afirmacion: >-
+    En el ejemplo 5.4, Lohr (2022) advierte que la varianza de la muestra está sesgada como estimador de S² en un muestreo de conglomerados, y propone ahí otro estimador de la ICC.
+  hash_texto: '424de58a3f8aa396'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 5.4
+- id: c5-m3-03
+  tipo: atribucion
+  afirmacion: >-
+    La §5.2.1 de Lohr (2022) trata los conglomerados de igual tamaño, y el ejemplo de las suites es su ejemplo 5.2.
+  hash_texto: '06a46354a10d110f'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.2.1; ejemplo 5.2
+- id: c5-m3-04
+  tipo: atribucion
+  afirmacion: >-
+    La §6.2 de Gutiérrez (2016) trata el muestreo aleatorio simple de conglomerados con el estimador de Horvitz-Thompson.
+  hash_texto: 'de72f74784738dd5'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §6.2
+- id: c5-m4-01
+  tipo: definicion
+  afirmacion: >-
+    La §5.2.2 de Lohr (2022) da la R²_a ajustada como medida de la ICC, comparando la variabilidad dentro de los conglomerados con la total.
+  hash_texto: '59c4fee253f0605f'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.2.2
+- id: c5-m4-02
+  tipo: resultado
+  afirmacion: >-
+    En el ejemplo 5.4, Lohr (2022) muestra que la varianza de la muestra está sesgada como estimador de S², y con ella la estimación de la ICC; con pocos conglomerados se queda corta.
+  hash_texto: 'e52e9df568f03773'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 5.4
+- id: c5-m4-03
+  tipo: resultado
+  afirmacion: >-
+    Con conglomerados de igual tamaño y N grande, Lohr (2022, ec. 5.12) llega a la aproximación deff ≈ 1 + (M − 1)·ICC.
+  hash_texto: 'd4a6cf3ffc263d96'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ec. 5.12
+- id: c5-m4-04
+  tipo: historica
+  afirmacion: >-
+    Según Lohr (2022, p. 286), el nombre de efecto de diseño (deff) viene de Kish (1965).
+  hash_texto: '9b212269c3a5c836'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 286
+- id: c5-m4-05
+  tipo: atribucion
+  afirmacion: >-
+    La §5.2.2 de Lohr (2022) trata la ICC, la tabla ANOVA de la población y la R²_a ajustada, y su ec. 5.12 lleva a la aproximación 1 + (M − 1)·ICC.
+  hash_texto: '03e3bb8f7c07b788'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.2.2; ec. 5.12
+- id: c5-m4-06
+  tipo: historica
+  afirmacion: >-
+    Según Lohr (2022, p. 286), el nombre de efecto de diseño (deff) viene de Kish (1965).
+  hash_texto: '3f8cf77524057eef'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 286
+- id: c5-m5-01
+  tipo: atribucion
+  afirmacion: >-
+    En el ejemplo 5.8, Lohr (2022) suma los pesos de la nidada con csize distinto en sus dos huevos como si ambos fueran de una nidada de 9, y usa el otro tamaño para M̄.
+  hash_texto: '139c7d3c8869f134'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 5.8
+- id: c5-m5-02
+  tipo: atribucion
+  afirmacion: >-
+    La §5.2.3 de Lohr (2022) trata los conglomerados de tamaños desiguales, y su ejemplo 5.8, el de las fochas, es de dos etapas porque de cada nidada se miden dos huevos.
+  hash_texto: 'b2c26b45c8ab9bc2'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.2.3; ejemplo 5.8
+- id: c5-m5-03
+  tipo: historica
+  afirmacion: >-
+    Según Lohr (2022, p. 190), los datos de las fochas del ejemplo 5.8 vienen del trabajo de Arnold (1991) sobre el tamaño de los huevos.
+  hash_texto: 'c05e466bce79b864'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 190
+- id: c5-m6-01
+  tipo: atribucion
+  afirmacion: >-
+    Gutiérrez (2016, §7.2) llama MAS-MAS al diseño en dos etapas con muestreo aleatorio simple en ambas.
+  hash_texto: '71e8171d6bf61073'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §7.2
+- id: c5-m6-02
+  tipo: resultado
+  afirmacion: >-
+    Según Lohr (2022, ec. 5.28), la varianza muestral de los totales estimados de los conglomerados incluye parte de la varianza de la segunda etapa.
+  hash_texto: '3d6ef6f43969f8a1'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ec. 5.28
+- id: c5-m6-03
+  tipo: atribucion
+  afirmacion: >-
+    La §5.3 de Lohr (2022) trata el muestreo en dos etapas, y el ejemplo de las escuelas es su ejemplo 5.7.
+  hash_texto: 'a3d8e6fd8616651a'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.3; ejemplo 5.7
+- id: c5-m6-04
+  tipo: atribucion
+  afirmacion: >-
+    La §7.2 de Gutiérrez (2016) trata el diseño MAS-MAS y la función E.2SI.
+  hash_texto: '124f1a5114dd2121'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §7.2
+- id: c5-m7-01
+  tipo: resultado
+  afirmacion: >-
+    Según Lohr (2022, ec. 5.28), la varianza muestral de los totales estimados de los conglomerados incluye parte de la varianza de la segunda etapa.
+  hash_texto: 'fe0be06de5158456'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ec. 5.28
+- id: c5-m7-02
+  tipo: atribucion
+  afirmacion: >-
+    La §5.3 de Lohr (2022) presenta, antes del ejemplo 5.7, la estimación simplificada de la varianza (ecs. 5.28 y 5.29), y la §6.3 la varianza con reemplazo.
+  hash_texto: 'a8b5dee2c39b5388'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.3; ec. 5.28; ec. 5.29; §6.3
+- id: c5-m7-03
+  tipo: dato
+  afirmacion: >-
+    Según Lohr (2022, ec. 5.29), la mayoría de los programas estiman la varianza con la versión con reemplazo, sin la corrección por población finita.
+  hash_texto: 'e3e4c4b69c1d7fbb'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ec. 5.29
+- id: c5-m8-01
+  tipo: atribucion
+  afirmacion: >-
+    La §5.4 de Lohr (2022) trata el diseño de muestras por conglomerados teniendo en cuenta los costos.
+  hash_texto: '79082253c9bd0ba9'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.4
+- id: c5-m8-02
+  tipo: historica
+  afirmacion: >-
+    Según Lohr (2022, p. 194), Cochran (1977) trata la elección del tamaño de submuestra que minimiza la varianza para un costo fijo, con conglomerados de igual tamaño.
+  hash_texto: '6e3dd182fc2d9405'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 194
+- id: c5-m9-01
+  tipo: atribucion
+  afirmacion: >-
+    La §7.1 de Lohr (2022), «Assembling Design Components», muestra cómo se ensamblan en un solo diseño el muestreo aleatorio, la estimación de razón, los estratos y los conglomerados.
+  hash_texto: 'b1f0d17e24dc0177'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §7.1
+- id: c5-m9-02
+  tipo: atribucion
+  afirmacion: >-
+    La §7.3 de Gutiérrez (2016) trata el muestreo en dos etapas estratificado.
+  hash_texto: '6b3e24f68c61b179'
+  veredicto: pendiente
+  motivo: >-
+    Migración de la cita escrita a mano; falta que el lector FU lea el pasaje en el ejemplar.
+  redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
+  fecha: 2026-12-11
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §7.3

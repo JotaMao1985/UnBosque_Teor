@@ -601,7 +601,7 @@
           {
            "valor": 2547.853666,
            "cifra": "2548",
-           "texto": "omitió la corrección por población finita, como hacen casi todos los programas (Lohr, ec. 5.29), y la pregunta la pedía"
+           "texto": "omitió la corrección por población finita, como hacen casi todos los programas (módulo 7), y la pregunta la pedía"
           },
           {
            "valor": 2123.211388,
@@ -651,7 +651,7 @@
          "etapa": "1",
          "etiqueta": "cap. 5 · mód. 4 · El efecto de diseño de veredas enteras",
          "tipo": "numero",
-         "enunciado": "<p>Para el año siguiente, la cooperativa evalúa encuestar <b>todos</b> los predios de cada vereda sorteada. Las veredas de la zona tienen en promedio M̄ = 18 predios, y un estudio anterior da ρ = 0,15 para la producción de leche. Con la aproximación de Kish, ¿qué efecto de diseño (deff) tendría frente a un MAS del mismo número de predios? Responda con dos decimales.</p>",
+         "enunciado": "<p>Para el año siguiente, la cooperativa evalúa encuestar <b>todos</b> los predios de cada vereda sorteada. Las veredas de la zona tienen en promedio M̄ = 18 predios, y un estudio anterior da ρ = 0,15 para la producción de leche. Con la aproximación del efecto de diseño del módulo 4, ¿qué deff tendría frente a un MAS del mismo número de predios? Responda con dos decimales.</p>",
          "clave": {
           "valor": 3.55,
           "tol": 0.0284,
@@ -782,7 +782,7 @@
          "opciones": [
           {
            "texto": "El total bien estimado, con el error estándar del conglomerado último sin fpc.",
-           "retro": "Con las veredas como conglomerados y el peso de cada predio, <code>survey</code> estima bien el total, y su varianza con los totales de vereda como si fueran una etapa con reemplazo: N²s<sub>t</sub>²/n, sin corrección por población finita. Aquí da 2548 litros, algo más que los 2431 de las dos etapas completas: es el atajo de Lohr (ec. 5.29), que suele bastar (módulos 6 y 7)."
+           "retro": "Con las veredas como conglomerados y el peso de cada predio, <code>survey</code> estima bien el total, y su varianza con los totales de vereda como si fueran una etapa con reemplazo: N²s<sub>t</sub>²/n, sin corrección por población finita. Aquí da 2548 litros, algo más que los 2431 de las dos etapas completas: es el atajo del conglomerado último, que suele bastar (módulos 6 y 7)."
           },
           {
            "texto": "El total y el error estándar de un MAS de predios, porque solo declara pesos.",
@@ -842,7 +842,7 @@
           },
           {
            "texto": "A unas 3 vacas.",
-           "retro": "La varianza del gradiente promedio es σ²/m·[1 + (m − 1)ρ] = σ²/32·10,3: el minibatch informa como uno de 32/10,3 ≈ 3,1 vacas independientes. Es la fórmula de Kish del módulo 4 con otro disfraz, y por eso los cargadores de datos barajan entre fincas (módulo 10)."
+           "retro": "La varianza del gradiente promedio es σ²/m·[1 + (m − 1)ρ] = σ²/32·10,3: el minibatch informa como uno de 32/10,3 ≈ 3,1 vacas independientes. Es la aproximación del efecto de diseño del módulo 4 con otro disfraz, y por eso los cargadores de datos barajan entre fincas (módulo 10)."
           },
           {
            "texto": "A unas 107 vacas.",

@@ -53,7 +53,7 @@ print(f"total = {total:.1f}   ee = {V**0.5:.1f}")
 print(f"sumandos: {100 * V_entre / V:.1f} % y {100 * V_dentro / V:.1f} %")
 
 # El sumando 1 usa totales ESTIMADOS: su esperanza trae parte de la varianza
-# de la etapa 2 (Lohr, ec. 5.28). Separadas sin sesgo, las dos etapas:
+# de la etapa 2 (lo cita el texto del modulo). Separadas sin sesgo, las dos etapas:
 V2 = N / n * V_dentro
 V1 = V - V2
 print(f"etapa 1: {100 * V1 / V:.1f} %   etapa 2: {100 * V2 / V:.1f} %")

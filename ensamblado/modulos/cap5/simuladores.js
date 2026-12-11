@@ -5,7 +5,7 @@
     // Aquí no se calcula nada pesado: los histogramas de 10 000
     // réplicas, las submuestras de coots y las constantes por zona de
     // BigLucy ya vienen resueltos. Lo que se computa en vivo son
-    // fórmulas cerradas: deff de Kish, varianza de dos etapas con los
+    // fórmulas cerradas: deff aproximado, varianza de dos etapas con los
     // arreglos por zona, y el m óptimo con costos.
     // ================================================================
     const D5 = DATOS_CAP5;
@@ -215,7 +215,7 @@
     //
     // Dos intervalos del 95 % alrededor de la misma media: el ingenuo, de
     // un MAS de nM unidades con su fpc, y el honesto, el ingenuo por
-    // √deff de Kish. El caso fija los datos (grupos sorteados n, grupos
+    // √deff aproximado. El caso fija los datos (grupos sorteados n, grupos
     // en la población N, media y desviación estándar); los deslizadores
     // mueven M y ρ. El eje es fijo por caso: el intervalo honesto nunca
     // pasa de 1,96·s·√((1 − n/N)/n), que es el de ρ = 1.
@@ -752,7 +752,7 @@
       {
         tipo: 'numerica',
         modulo: 4,
-        pregunta: 'Con aulas de $\\bar{M} = 25$ estudiantes y la ICC de algebra ($\\rho \\approx 0{,}04$), ¿cuánto vale el deff de Kish? Dos decimales.',
+        pregunta: 'Con aulas de $\\bar{M} = 25$ estudiantes y la ICC de algebra ($\\rho \\approx 0{,}04$), ¿cuánto vale el deff aproximado? Dos decimales.',
         pista: '$\\text{deff} = 1 + (\\bar{M}-1)\\rho$.',
         respuesta: 1.96,
         tolerancia: 0.02,
