@@ -189,7 +189,8 @@ n_nid <- length(unique(coots$clutch))
 # inconsistente entre sus dos huevos (9 y 11). El material pondera CADA huevo
 # con su propio csize/2, a mano y en survey, y el capitulo lo declara en una
 # nota. Es convencion del material, no de Lohr: sus cifras del ej. 5.8 (suma de
-# pesos 1757) salen de tomar 9 para los dos huevos, y despues usa 1758 para Mbar.
+# pesos 1757) salen de tomar 9 para los dos huevos, y su Mbar = 1758/184, de
+# contar la nidada como de 10 (la media de 9 y 11).
 coots$w <- coots$csize / 2
 res_nid <- do.call(rbind, lapply(split(coots, coots$clutch), function(d) {
   data.frame(clutch = d$clutch[1], Mi = sum(d$w), ybar_i = mean(d$volume),

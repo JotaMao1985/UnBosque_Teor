@@ -601,7 +601,7 @@
           {
            "valor": 2547.853666,
            "cifra": "2548",
-           "texto": "omitió la corrección por población finita, como hacen casi todos los programas (módulo 7), y la pregunta la pedía"
+           "texto": "omitió la corrección por población finita, como hace la mayoría de los programas (módulo 7), y la pregunta la pedía"
           },
           {
            "valor": 2123.211388,

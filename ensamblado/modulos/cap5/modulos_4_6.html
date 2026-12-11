@@ -22,12 +22,13 @@
 
       <p>El módulo 3 midió el castigo; este explica su tamaño. La cantidad que gobierna todo el capítulo es la
         <strong>correlación intraclase</strong> (ICC, $\rho$): cuánto más se parecen dos unidades del mismo
-        conglomerado que dos unidades cualesquiera. <span data-afirma="c5-m4-01">La versión ANOVA que usa el material — la $R_a^2$ ajustada de
-        <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2)</span></cite> — compara la variabilidad de dentro con la total.</span> $R_a^2$ es nuestra estimación de $\rho$.</p>
+        conglomerado que dos unidades cualesquiera. <span data-afirma="c5-m4-01">El material usa la $R_a^2$ ajustada de
+        <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2)</span></cite>, una medida de homogeneidad que en muchas poblaciones queda cerca de la ICC: compara la
+        variabilidad de dentro con la total.</span> Por eso aquí $R_a^2$ hace de estimación de $\rho$.</p>
 
       <div class="definition">
         <h4>ICC y su consecuencia: el efecto de diseño</h4>
-        <p><strong>Paso 1 — Medir el parecido.</strong> La correlación intraclase $\rho$ se estima con</p>
+        <p><strong>Paso 1 — Medir el parecido.</strong> El material estima la correlación intraclase $\rho$ con</p>
         $$R_a^2 = 1 - \frac{\text{MSW}}{S^2}$$
         <p>donde</p>
         <ul class="list-disc pl-6 space-y-1">
@@ -35,8 +36,9 @@
           <li>$\text{MSW} = \dfrac{SSW}{K - N}$ es la varianza <em>dentro</em> de los conglomerados ($SSW$ es la
             suma de cuadrados dentro —la del capítulo 4, módulo 7—, $K$ el total de unidades y $N$ el número de
             conglomerados). Con una muestra, la cuenta se hace sobre los $n$ conglomerados observados, como en el
-            código de abajo. <span data-afirma="c5-m4-02">La varianza de la muestra está sesgada como estimador de $S^2$, y con ella la
-            ICC <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</span></cite>: con pocos conglomerados se queda corta.</span> Para planear basta, pero conviene saberlo (módulo 3).</li>
+            código de abajo. <span data-afirma="c5-m4-02">La varianza de la muestra está sesgada como estimador de
+            $S^2$ <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</span></cite></span>, y la ICC calculada con ella lo hereda. Para planear
+            basta, pero conviene saberlo (módulo 3).</li>
         </ul>
         <p>Si los miembros de un conglomerado son casi iguales entre sí, MSW es pequeña y $R_a^2 \to 1$. Si no se
           parecen más que dos unidades al azar, $\text{MSW} \approx S^2$ y $R_a^2 \to 0$.</p>
@@ -182,13 +184,14 @@
       <div class="note">
         <p><strong>Nota de auditoría del archivo oficial.</strong> La nidada 88 registra <code>csize</code>
           distinto en sus dos huevos (9 y 11): una inconsistencia del archivo publicado con el libro. El material
-          pondera cada huevo con su propio <code>csize</code>/2 —convención suya: <span data-afirma="c5-m5-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.8" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 5.8)</span></cite> suma los
-          pesos como si los dos huevos fueran de una nidada de 9, y luego usa el otro tamaño para $\bar{M}$</span>— y con
-          ella la vía a
+          pondera cada huevo con su propio <code>csize</code>/2 —convención suya— y con ella la vía a
           mano y <code>survey</code> coinciden hasta la última cifra; la primera versión del precálculo, que tomaba
           «el» tamaño de la nidada, difería en la cuarta cifra decimal, y así se encontró la inconsistencia. Ninguna
           de las dos convenciones cambia nada visible (dif. relativa 8 × 10⁻⁵), pero el protocolo del material
-          exige explicar cada discrepancia, no taparla con tolerancia.</p>
+          exige explicar cada discrepancia, no taparla con tolerancia. <span data-afirma="c5-m5-01">Las cifras que
+          imprime el ejemplo 5.8 <cite class="cita" data-ref="lohr2022sampling" data-loc="pp. 190–191"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, pp. 190–191)</span></cite> salen de dar tamaño 9 a los dos huevos al sumar
+          los pesos y de contar la nidada como de 10, la media de los dos, al calcular $\bar{M}$; el libro no comenta
+          la inconsistencia.</span></p>
       </div>
 
       <div class="simulador" data-simulador="coots-submuestras">
@@ -325,7 +328,7 @@
           «primero escuelas, luego estudiantes»; <code>fpc = ~fpc1 + Mi</code> da el tamaño del sorteo en cada
           etapa. Con solo la primera etapa declarada (<code>id = ~schoolid</code>, con los pesos), survey usa la
           aproximación de «conglomerados últimos»; el final del bloque la calcula. Con fpc de 75 da 51 690, un poco
-          menos que las dos etapas; sin fpc —la versión con reemplazo que usan casi todos los programas— da
+          menos que las dos etapas; sin fpc —la versión con reemplazo que usa la mayoría de los programas— da
           55 524, un 7 % más. El módulo 7 explica por qué ese atajo suele bastar.</p>
       </div>
 

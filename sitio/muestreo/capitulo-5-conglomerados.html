@@ -4432,16 +4432,17 @@ max(abs((75 / 10) * schools$Mi / 20 - schools$finalwt))
       <div class="warning">
         <p><strong>$N$ cambió de significado y no va a avisar.</strong> En los capítulos 2–4, $N$ contaba unidades
           de observación; en este, $N$ cuenta <strong>conglomerados</strong> y el total de unidades es
-          $K = \sum M_i$. <span data-afirma="c5-m2-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.1)</span></cite> y <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.1" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.1)</span></cite> hacen lo mismo;
-          Gutiérrez lo marca con un subíndice, $N_I$.</span> Al leer cualquier fórmula de este capítulo, la
+          $K = \sum M_i$. <span data-afirma="c5-m2-01">En <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.1)</span></cite>, $N$ también cuenta conglomerados;
+          <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.1" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.1)</span></cite> separa las dos cuentas con otro símbolo: $N_I$ para los conglomerados y $N$ para el total
+          de unidades.</span> Al leer cualquier fórmula de este capítulo, la
           primera pregunta es siempre: ¿esta letra cuenta grupos o cuenta unidades?</p>
       </div>
 
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m2-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.1)</span></cite> — la tabla de notación del muestreo por conglomerados.</li>
-          <li data-afirma="c5-m2-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.1; §7.1" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.1; §7.1)</span></cite> — su notación para conglomerados ($N_I$, $n_I$), en una y en dos etapas.</li>
+          <li data-afirma="c5-m2-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.1)</span></cite> — la notación del muestreo por conglomerados, resumida en las tablas 5.1 y 5.2.</li>
+          <li data-afirma="c5-m2-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.1" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.1)</span></cite> — su notación para conglomerados ($N_I$, $n_I$), que retoma para dos etapas (<cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.1" data-modo="suelta"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez, 2016, §7.1</span></cite>).</li>
           <li>El diagrama de dos etapas de este módulo, frente al de una etapa del capítulo 4, módulo 1.</li>
         </ul>
       </div>
@@ -4576,7 +4577,8 @@ round(sqrt((1 - 20 / 400) * var(gpa$gpa) / 20), 4)
       <p>Los dos casos, en cifras. En las suites de gpa ($M = 4$, $\rho \approx 0{,}30$) la fórmula da un factor de
         1,38; en las aulas de algebra ($\bar{M} \approx 25$, $\rho \approx 0{,}04$), de 1,40. Los datos dicen 1,46
         y 1,50. <span data-afirma="c5-m3-02">La distancia no es toda de la fórmula: aquí $\rho$ se estimó con la varianza de los estudiantes de
-        la muestra, que con tan pocos conglomerados se queda corta <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</span></cite>. Con el estimador que propone
+        la muestra, que está sesgada como estimador de $S^2$ <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</span></cite>: en las suites se
+        queda corta. Con el estimador que propone
         Lohr en ese ejemplo,</span> en gpa $\hat{\rho} = 0{,}337$, y la fórmula da un deff de 2,01 frente a 2,02 de los datos: coinciden.
         Lo que importa no cambia: un parecido fuerte en grupos chicos y uno débil en grupos grandes cuestan casi
         lo mismo.</p>
@@ -4620,12 +4622,13 @@ round(sqrt((1 - 20 / 400) * var(gpa$gpa) / 20), 4)
 
       <p>El módulo 3 midió el castigo; este explica su tamaño. La cantidad que gobierna todo el capítulo es la
         <strong>correlación intraclase</strong> (ICC, $\rho$): cuánto más se parecen dos unidades del mismo
-        conglomerado que dos unidades cualesquiera. <span data-afirma="c5-m4-01">La versión ANOVA que usa el material — la $R_a^2$ ajustada de
-        <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2)</span></cite> — compara la variabilidad de dentro con la total.</span> $R_a^2$ es nuestra estimación de $\rho$.</p>
+        conglomerado que dos unidades cualesquiera. <span data-afirma="c5-m4-01">El material usa la $R_a^2$ ajustada de
+        <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2)</span></cite>, una medida de homogeneidad que en muchas poblaciones queda cerca de la ICC: compara la
+        variabilidad de dentro con la total.</span> Por eso aquí $R_a^2$ hace de estimación de $\rho$.</p>
 
       <div class="definition">
         <h4>ICC y su consecuencia: el efecto de diseño</h4>
-        <p><strong>Paso 1 — Medir el parecido.</strong> La correlación intraclase $\rho$ se estima con</p>
+        <p><strong>Paso 1 — Medir el parecido.</strong> El material estima la correlación intraclase $\rho$ con</p>
         $$R_a^2 = 1 - \frac{\text{MSW}}{S^2}$$
         <p>donde</p>
         <ul class="list-disc pl-6 space-y-1">
@@ -4633,8 +4636,9 @@ round(sqrt((1 - 20 / 400) * var(gpa$gpa) / 20), 4)
           <li>$\text{MSW} = \dfrac{SSW}{K - N}$ es la varianza <em>dentro</em> de los conglomerados ($SSW$ es la
             suma de cuadrados dentro —la del capítulo 4, módulo 7—, $K$ el total de unidades y $N$ el número de
             conglomerados). Con una muestra, la cuenta se hace sobre los $n$ conglomerados observados, como en el
-            código de abajo. <span data-afirma="c5-m4-02">La varianza de la muestra está sesgada como estimador de $S^2$, y con ella la
-            ICC <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</span></cite>: con pocos conglomerados se queda corta.</span> Para planear basta, pero conviene saberlo (módulo 3).</li>
+            código de abajo. <span data-afirma="c5-m4-02">La varianza de la muestra está sesgada como estimador de
+            $S^2$ <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</span></cite></span>, y la ICC calculada con ella lo hereda. Para planear
+            basta, pero conviene saberlo (módulo 3).</li>
         </ul>
         <p>Si los miembros de un conglomerado son casi iguales entre sí, MSW es pequeña y $R_a^2 \to 1$. Si no se
           parecen más que dos unidades al azar, $\text{MSW} \approx S^2$ y $R_a^2 \to 0$.</p>
@@ -4853,13 +4857,14 @@ coots[coots$clutch == 88, c("clutch", "csize", "volume")]
       <div class="note">
         <p><strong>Nota de auditoría del archivo oficial.</strong> La nidada 88 registra <code>csize</code>
           distinto en sus dos huevos (9 y 11): una inconsistencia del archivo publicado con el libro. El material
-          pondera cada huevo con su propio <code>csize</code>/2 —convención suya: <span data-afirma="c5-m5-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.8" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 5.8)</span></cite> suma los
-          pesos como si los dos huevos fueran de una nidada de 9, y luego usa el otro tamaño para $\bar{M}$</span>— y con
-          ella la vía a
+          pondera cada huevo con su propio <code>csize</code>/2 —convención suya— y con ella la vía a
           mano y <code>survey</code> coinciden hasta la última cifra; la primera versión del precálculo, que tomaba
           «el» tamaño de la nidada, difería en la cuarta cifra decimal, y así se encontró la inconsistencia. Ninguna
           de las dos convenciones cambia nada visible (dif. relativa 8 × 10⁻⁵), pero el protocolo del material
-          exige explicar cada discrepancia, no taparla con tolerancia.</p>
+          exige explicar cada discrepancia, no taparla con tolerancia. <span data-afirma="c5-m5-01">Las cifras que
+          imprime el ejemplo 5.8 <cite class="cita" data-ref="lohr2022sampling" data-loc="pp. 190–191"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, pp. 190–191)</span></cite> salen de dar tamaño 9 a los dos huevos al sumar
+          los pesos y de contar la nidada como de 10, la media de los dos, al calcular $\bar{M}$; el libro no comenta
+          la inconsistencia.</span></p>
       </div>
 
       <div class="simulador" data-simulador="coots-submuestras">
@@ -5040,7 +5045,7 @@ round(res[, "y"], 2)
           «primero escuelas, luego estudiantes»; <code>fpc = ~fpc1 + Mi</code> da el tamaño del sorteo en cada
           etapa. Con solo la primera etapa declarada (<code>id = ~schoolid</code>, con los pesos), survey usa la
           aproximación de «conglomerados últimos»; el final del bloque la calcula. Con fpc de 75 da 51 690, un poco
-          menos que las dos etapas; sin fpc —la versión con reemplazo que usan casi todos los programas— da
+          menos que las dos etapas; sin fpc —la versión con reemplazo que usa la mayoría de los programas— da
           55 524, un 7 % más. El módulo 7 explica por qué ese atajo suele bastar.</p>
       </div>
 
@@ -5140,8 +5145,8 @@ print(f"censar recorta el {100 * V2 / V:.1f} %; m = 40, el {100 * (V2 - V2_40) /
         <li><strong>El atajo del «conglomerado último» suele bastar.</strong> Estimar la varianza como si los
           $\hat{t}_i$ fueran una etapa única —lo que hace survey si solo se declara la etapa 1— usa solo el primer
           sumando, que ya trae dentro parte de la segunda etapa. Con fpc da un poco menos que las dos etapas
-          (51 690 frente a 51 900, en el módulo 6); <span data-afirma="c5-m7-03">sin fpc —la versión con reemplazo que usan casi todos los
-          programas <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.29"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 5.29)</span></cite>—</span>, un poco más (55 524). Con primeras etapas dominantes y una fracción $n/N$ chica, el error es
+          (51 690 frente a 51 900, en el módulo 6); <span data-afirma="c5-m7-03">sin fpc —la versión con reemplazo que usa la mayoría de los
+          programas <cite class="cita" data-ref="lohr2022sampling" data-loc="pp. 185–186"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, pp. 185–186)</span></cite>—</span>, un poco más (55 524). Con primeras etapas dominantes y una fracción $n/N$ chica, el error es
           pequeño, y las encuestas reales del capítulo 7 viven de este atajo.</li>
         <li><strong>Censar la segunda etapa casi nunca compensa.</strong> Pasar de $m = 20$ a censar las escuelas
           solo ataca la varianza de la etapa 2 —el 6,1 %— y multiplica las entrevistas por 11,5: las 10 escuelas
@@ -5165,7 +5170,7 @@ print(f"censar recorta el {100 * V2 / V:.1f} %; m = 40, el {100 * (V2 - V2_40) /
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m7-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.3; ec. 5.28; ec. 5.29; §6.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.3; ec. 5.28; ec. 5.29; §6.3)</span></cite> — la estimación simplificada de la varianza («Simplified variance estimation»), justo antes del ejemplo 5.7, y en la §6.3 la varianza con reemplazo, la del conglomerado último.</li>
+          <li data-afirma="c5-m7-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.3; ec. 5.28; ec. 5.29; §6.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.3; ec. 5.28; ec. 5.29; §6.3)</span></cite> — la estimación simplificada de la varianza («Simplified variance estimation»), antes del ejemplo 5.7, y en la §6.3 la varianza con reemplazo, que se calcula como si los totales de los conglomerados se hubieran medido: el atajo que este capítulo llama del conglomerado último.</li>
           <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><span title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</span></cite> — la descomposición general de la varianza por etapas.</li>
         </ul>
       </div>
@@ -9612,7 +9617,7 @@ round(c(doblar_pct = 100 * (V_rel(2 * m_star) / V_rel(m_star) - 1),
           {
            "valor": 2547.853666,
            "cifra": "2548",
-           "texto": "omitió la corrección por población finita, como hacen casi todos los programas (módulo 7), y la pregunta la pedía"
+           "texto": "omitió la corrección por población finita, como hace la mayoría de los programas (módulo 7), y la pregunta la pedía"
           },
           {
            "valor": 2123.211388,
