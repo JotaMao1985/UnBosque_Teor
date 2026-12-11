@@ -10656,3 +10656,14 @@ es `bde3f8d:sitio`, y el cap. 5 en vivo es idéntico byte a byte al del commit (
    del capítulo 5».
 
 Falta, opcional, refrescar el vault.
+
+**Observaciones de T7.167 atendidas (11 dic).** Javier: «Empecemos por lo que sigue abierto».
+1. **Nota de la nidada 88 (M5):** frase nueva (c5-m5-04): en el ejemplo 9.8 (p. 374), Lohr repite 4375,947/1757, pero su
+   tabla 9.7 suma 1758.
+2. **El 2,02 del M3:** c5-m3-02 cubre ahora el deff que mide Lohr; una frase aclara que no es el cuadrado del 1,46
+   (calculado con la varianza sesgada); «coinciden» pasa a «casi coinciden».
+3. **Gelman y Hill:** se quedan en 2006 (decisión de Javier). El editor da diciembre de 2006 aunque su descripción
+   dice «first published in 2007», y Lohr los cita como 2007; no se leyó la página de copyright.
+
+Las dos frases, respaldadas por un lector FU (6 pasajes). Fuera quedan el índice de ejemplos de Lohr y el «deff de
+Kish» de los caps. 7 y 8. **Publicado:** `main` `3c6fa74..8206cd3`; `gh-pages` `791d73f..efceaa1`, cap. 5 idéntico en vivo.
