@@ -1,14 +1,16 @@
 {
   "norma": 1,
   "curso": 20939,
-  "generado": "2026-12-07",
+  "generado": "2026-12-11",
   "obras": {
     "arnold1991intraclutch": {
       "rol": "primaria",
       "ejemplar": false,
       "edicion_comprobada": null,
-      "capitulos": [],
-      "citas": 0,
+      "capitulos": [
+        5
+      ],
+      "citas": 1,
       "afirmaciones": {},
       "sin_marcar": 0
     },
@@ -53,9 +55,9 @@
         4,
         5
       ],
-      "citas": 1,
+      "citas": 2,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "dalenius1959minimum": {
       "rol": "primaria",
@@ -111,9 +113,9 @@
       "capitulos": [
         5
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "groves2006nonresponse": {
       "rol": "primaria",
@@ -140,11 +142,11 @@
         7,
         8
       ],
-      "citas": 28,
+      "citas": 36,
       "afirmaciones": {
-        "respaldada": 24
+        "respaldada": 31
       },
-      "sin_marcar": 32
+      "sin_marcar": 27
     },
     "gutierrez2020teachingsampling": {
       "rol": "datos",
@@ -223,9 +225,9 @@
         4,
         5
       ],
-      "citas": 3,
+      "citas": 5,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "kohavi1995study": {
       "rol": "primaria",
@@ -308,12 +310,12 @@
         7,
         8
       ],
-      "citas": 107,
+      "citas": 127,
       "afirmaciones": {
-        "respaldada": 96,
+        "respaldada": 120,
         "con-matiz": 2
       },
-      "sin_marcar": 75
+      "sin_marcar": 58
     },
     "lumley2004analysis": {
       "rol": "datos",
@@ -421,9 +423,9 @@
         6,
         7
       ],
-      "citas": 6,
+      "citas": 8,
       "afirmaciones": {},
-      "sin_marcar": 7
+      "sin_marcar": 5
     },
     "siniff1964aerial": {
       "rol": "primaria",

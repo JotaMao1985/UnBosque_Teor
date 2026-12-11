@@ -4157,28 +4157,26 @@
       <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
         <i class="fas fa-book-open" aria-hidden="true"></i> Referencias Bibliográficas
       </h3>
+      <!--PIE-REFERENCIAS:inicio-->
       <ul class="space-y-3 text-white/90 text-sm">
-        <li class="flex items-start gap-2">
+        <li id="pie-gelman2006data" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Lohr, S.L. (2022). <em class="text-gold">Sampling: Design and Analysis</em> (3rd ed.). Chapman and Hall/CRC. <strong>Texto guía del curso.</strong></span>
+          <span class="min-w-0">Gelman, A., y Hill, J. (2006). <em class="text-gold">Data Analysis Using Regression and Multilevel/Hierarchical Models</em> (1.ª ed.). Cambridge University Press. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://doi.org/10.1017/CBO9780511790942">https://doi.org/10.1017/CBO9780511790942</a></span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-gutierrez2016estrategias" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Gutiérrez, H.A. <em class="text-gold">Estrategias de Muestreo: diseño de encuestas y estimación de parámetros</em>. Acceso abierto: <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" class="underline text-gold" target="_blank" rel="noopener">psirusteam.github.io/EstrategiasDeMuestreo</a>.</span>
+          <span class="min-w-0">Gutiérrez, H. A. (2016). <em class="text-gold">Estrategias de muestreo: diseño de encuestas y estimación de parámetros</em> (2.ª ed.). Ediciones de la U. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://psirusteam.github.io/EstrategiasDeMuestreo/">https://psirusteam.github.io/EstrategiasDeMuestreo/</a></span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-lohr2022sampling" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Särndal, C.E., Swensson, B., &amp; Wretman, J. (1992). <em class="text-gold">Model Assisted Survey Sampling</em>. Springer.</span>
+          <span class="min-w-0">Lohr, S. L. (2022). <em class="text-gold">Sampling: Design and Analysis</em> (3.ª ed.). Chapman and Hall/CRC. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://doi.org/10.1201/9780429298899">https://doi.org/10.1201/9780429298899</a></span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-sarndal1992model" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Cochran, W.G. (1977). <em class="text-gold">Sampling Techniques</em> (3rd ed.). John Wiley &amp; Sons.</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Lumley, T. <em class="text-gold">survey: Analysis of Complex Survey Samples</em> (paquete de R). <a href="https://cran.r-project.org/package=survey" class="underline text-gold" target="_blank" rel="noopener">cran.r-project.org/package=survey</a>.</span>
+          <span class="min-w-0">Särndal, C.-E., Swensson, B., y Wretman, J. (1992). <em class="text-gold">Model Assisted Survey Sampling</em>. Springer New York. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://doi.org/10.1007/978-1-4612-4378-6">https://doi.org/10.1007/978-1-4612-4378-6</a></span>
         </li>
       </ul>
+      <!--PIE-REFERENCIAS:fin-->
       <div class="mt-6 pt-6 border-t border-white/20 text-center">
         <p class="text-white font-medium" style="text-align:center;">Diseñado por <span class="text-gold">Javier
             Mauricio Sierra</span></p>
@@ -4324,8 +4322,8 @@ round(c(MSW = MSW, S2 = var(agpop$acres92), Ra2 = Ra2), 4)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m1-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 5; §5.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 5; §5.1)</span></cite> — por qué y cuándo conglomerar, en la introducción del capítulo 5 («Why use cluster samples?»), y la notación, en la §5.1.</li>
-          <li data-afirma="c5-m1-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 6" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 6)</span></cite> — el muestreo de conglomerados en el marco del π-estimador. Tiene <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">versión en línea</a>.</li>
+          <li data-afirma="c5-m1-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 5; §5.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 5; §5.1)</a></cite> — por qué y cuándo conglomerar, en la introducción del capítulo 5 («Why use cluster samples?»), y la notación, en la §5.1.</li>
+          <li data-afirma="c5-m1-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 6" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 6)</a></cite> — el muestreo de conglomerados en el marco del π-estimador. Tiene <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" target="_blank" rel="noopener">versión en línea</a>.</li>
         </ul>
       </div>
     </div>
@@ -4363,7 +4361,7 @@ round(c(MSW = MSW, S2 = var(agpop$acres92), Ra2 = Ra2), 4)
 
       <div class="glosario-notacion" data-glosario="conglomerados"></div>
 
-      <p><span data-afirma="c5-m1-03">El laboratorio de dos etapas del capítulo es la encuesta escolar de <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.7" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 5.7)</span></cite>:
+      <p><span data-afirma="c5-m1-03">El laboratorio de dos etapas del capítulo es la encuesta escolar de <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.7" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 5.7)</a></cite>:
         75 escuelas, de las que se sortean 10, y 20 estudiantes dentro de cada una.</span> Recorre el diseño completo:</p>
 
       <div class="diagrama-diseno" data-diagrama="dos-etapas"></div>
@@ -4432,8 +4430,8 @@ max(abs((75 / 10) * schools$Mi / 20 - schools$finalwt))
       <div class="warning">
         <p><strong>$N$ cambió de significado y no va a avisar.</strong> En los capítulos 2–4, $N$ contaba unidades
           de observación; en este, $N$ cuenta <strong>conglomerados</strong> y el total de unidades es
-          $K = \sum M_i$. <span data-afirma="c5-m2-01">En <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.1)</span></cite>, $N$ también cuenta conglomerados;
-          <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.1" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.1)</span></cite> separa las dos cuentas con otro símbolo: $N_I$ para los conglomerados y $N$ para el total
+          $K = \sum M_i$. <span data-afirma="c5-m2-01">En <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.1)</a></cite>, $N$ también cuenta conglomerados;
+          <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.1)</a></cite> separa las dos cuentas con otro símbolo: $N_I$ para los conglomerados y $N$ para el total
           de unidades.</span> Al leer cualquier fórmula de este capítulo, la
           primera pregunta es siempre: ¿esta letra cuenta grupos o cuenta unidades?</p>
       </div>
@@ -4441,8 +4439,8 @@ max(abs((75 / 10) * schools$Mi / 20 - schools$finalwt))
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m2-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.1)</span></cite> — la notación del muestreo por conglomerados, resumida en las tablas 5.1 y 5.2.</li>
-          <li data-afirma="c5-m2-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.1" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.1)</span></cite> — su notación para conglomerados ($N_I$, $n_I$), que retoma para dos etapas (<cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.1" data-modo="suelta"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez, 2016, §7.1</span></cite>).</li>
+          <li data-afirma="c5-m2-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.1)</a></cite> — la notación del muestreo por conglomerados, resumida en las tablas 5.1 y 5.2.</li>
+          <li data-afirma="c5-m2-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.1)</a></cite> — su notación para conglomerados ($N_I$, $n_I$), que retoma para dos etapas (<cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.1" data-modo="suelta"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez, 2016, §7.1</a></cite>).</li>
           <li>El diagrama de dos etapas de este módulo, frente al de una etapa del capítulo 4, módulo 1.</li>
         </ul>
       </div>
@@ -4472,7 +4470,7 @@ max(abs((75 / 10) * schools$Mi / 20 - schools$finalwt))
 
       <p>El truco que resuelve todo el capítulo aparece ya en el caso más simple: <strong>los conglomerados son las
         unidades de muestreo, así que se trabaja con sus totales</strong>. <span data-afirma="c5-m3-01">El ejemplo clásico es de
-        <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 5.2)</span></cite>: estimar el promedio académico en 100 suites de una residencia universitaria,
+        <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.2" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 5.2)</a></cite>: estimar el promedio académico en 100 suites de una residencia universitaria,
         sorteando 5 suites y preguntando a sus 4 ocupantes.</span></p>
 
       <div class="formula">
@@ -4577,7 +4575,7 @@ round(sqrt((1 - 20 / 400) * var(gpa$gpa) / 20), 4)
       <p>Los dos casos, en cifras. En las suites de gpa ($M = 4$, $\rho \approx 0{,}30$) la fórmula da un factor de
         1,38; en las aulas de algebra ($\bar{M} \approx 25$, $\rho \approx 0{,}04$), de 1,40. Los datos dicen 1,46
         y 1,50. <span data-afirma="c5-m3-02">La distancia no es toda de la fórmula: aquí $\rho$ se estimó con la varianza de los estudiantes de
-        la muestra, que está sesgada como estimador de $S^2$ <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</span></cite>: en las suites se
+        la muestra, que está sesgada como estimador de $S^2$ <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</a></cite>: en las suites se
         queda corta. Con el estimador que propone
         Lohr en ese ejemplo,</span> en gpa $\hat{\rho} = 0{,}337$, y la fórmula da un deff de 2,01 frente a 2,02 de los datos: coinciden.
         Lo que importa no cambia: un parecido fuerte en grupos chicos y uno débil en grupos grandes cuestan casi
@@ -4592,8 +4590,8 @@ round(sqrt((1 - 20 / 400) * var(gpa$gpa) / 20), 4)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m3-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.1; ejemplo 5.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.1; ejemplo 5.2)</span></cite> — los conglomerados de igual tamaño; el ejemplo de las suites es el 5.2.</li>
-          <li data-afirma="c5-m3-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.2" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.2)</span></cite> — el muestreo aleatorio simple de conglomerados, con el estimador de Horvitz-Thompson.</li>
+          <li data-afirma="c5-m3-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.1; ejemplo 5.2" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.1; ejemplo 5.2)</a></cite> — los conglomerados de igual tamaño; el ejemplo de las suites es el 5.2.</li>
+          <li data-afirma="c5-m3-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§6.2" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §6.2)</a></cite> — el muestreo aleatorio simple de conglomerados, con el estimador de Horvitz-Thompson.</li>
         </ul>
       </div>
     </div>
@@ -4623,7 +4621,7 @@ round(sqrt((1 - 20 / 400) * var(gpa$gpa) / 20), 4)
       <p>El módulo 3 midió el castigo; este explica su tamaño. La cantidad que gobierna todo el capítulo es la
         <strong>correlación intraclase</strong> (ICC, $\rho$): cuánto más se parecen dos unidades del mismo
         conglomerado que dos unidades cualesquiera. <span data-afirma="c5-m4-01">El material usa la $R_a^2$ ajustada de
-        <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2)</span></cite>, una medida de homogeneidad que en muchas poblaciones queda cerca de la ICC: compara la
+        <cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2)</a></cite>, una medida de homogeneidad que en muchas poblaciones queda cerca de la ICC: compara la
         variabilidad de dentro con la total.</span> Por eso aquí $R_a^2$ hace de estimación de $\rho$.</p>
 
       <div class="definition">
@@ -4637,7 +4635,7 @@ round(sqrt((1 - 20 / 400) * var(gpa$gpa) / 20), 4)
             suma de cuadrados dentro —la del capítulo 4, módulo 7—, $K$ el total de unidades y $N$ el número de
             conglomerados). Con una muestra, la cuenta se hace sobre los $n$ conglomerados observados, como en el
             código de abajo. <span data-afirma="c5-m4-02">La varianza de la muestra está sesgada como estimador de
-            $S^2$ <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</span></cite></span>, y la ICC calculada con ella lo hereda. Para planear
+            $S^2$ <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</a></cite></span>, y la ICC calculada con ella lo hereda. Para planear
             basta, pero conviene saberlo (módulo 3).</li>
         </ul>
         <p>Si los miembros de un conglomerado son casi iguales entre sí, MSW es pequeña y $R_a^2 \to 1$. Si no se
@@ -4647,9 +4645,9 @@ round(sqrt((1 - 20 / 400) * var(gpa$gpa) / 20), 4)
         <p>donde $\bar{M}$ es el tamaño promedio del conglomerado. El «1» es la varianza que tendría un MAS. El
           término $(\bar{M} - 1)\rho$ es lo que se agrega: cada unidad tiene $\bar{M} - 1$ compañeros de grupo, y
           cada uno repite una fracción $\rho$ de su información. <span data-afirma="c5-m4-03">Con conglomerados de igual tamaño y $N$
-          grande, es la aproximación a la que llega <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.12" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ec. 5.12)</span></cite>.</span> Aquí, con tamaños distintos,
+          grande, es la aproximación a la que llega <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.12" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ec. 5.12)</a></cite>.</span> Aquí, con tamaños distintos,
           $\bar{M}$ hace las veces de $M$. <span data-afirma="c5-m4-04">El nombre de <em>efecto de diseño</em> se lo
-          puso <cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</span></cite>.</span></p>
+          puso <cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</a></cite>.</span></p>
         <p style="margin-top:1rem;"><strong>Paso 3 — Leerlo en observaciones.</strong></p>
         $$n_{\text{ef}} = \frac{\text{unidades observadas}}{\text{deff}}$$
         <p style="margin-bottom:0;">Este es el tamaño de un MAS que daría la misma precisión. <em>Ejemplo:</em>
@@ -4754,8 +4752,8 @@ round(c(ee_mas = ee_mas, deff = deff_emp), 4)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m4-05"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2; ec. 5.12" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2; ec. 5.12)</span></cite> — la ICC y la tabla ANOVA de la población, la $R_a^2$ ajustada, y la aproximación $1 + (M - 1)\,\text{ICC}$.</li>
-          <li data-afirma="c5-m4-06"><cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</span></cite> — de él viene el nombre de <em>efecto de diseño</em> (deff).</li>
+          <li data-afirma="c5-m4-05"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.2; ec. 5.12" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.2; ec. 5.12)</a></cite> — la ICC y la tabla ANOVA de la población, la $R_a^2$ ajustada, y la aproximación $1 + (M - 1)\,\text{ICC}$.</li>
+          <li data-afirma="c5-m4-06"><cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</a></cite> — de él viene el nombre de <em>efecto de diseño</em> (deff).</li>
         </ul>
       </div>
     </div>
@@ -4862,7 +4860,7 @@ coots[coots$clutch == 88, c("clutch", "csize", "volume")]
           «el» tamaño de la nidada, difería en la cuarta cifra decimal, y así se encontró la inconsistencia. Ninguna
           de las dos convenciones cambia nada visible (dif. relativa 8 × 10⁻⁵), pero el protocolo del material
           exige explicar cada discrepancia, no taparla con tolerancia. <span data-afirma="c5-m5-01">Las cifras que
-          imprime el ejemplo 5.8 <cite class="cita" data-ref="lohr2022sampling" data-loc="pp. 190–191"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, pp. 190–191)</span></cite> salen de dar tamaño 9 a los dos huevos al sumar
+          imprime el ejemplo 5.8 <cite class="cita" data-ref="lohr2022sampling" data-loc="pp. 190–191"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, pp. 190–191)</a></cite> salen de dar tamaño 9 a los dos huevos al sumar
           los pesos y de contar la nidada como de 10, la media de los dos, al calcular $\bar{M}$; el libro no comenta
           la inconsistencia.</span></p>
       </div>
@@ -4884,8 +4882,8 @@ coots[coots$clutch == 88, c("clutch", "csize", "volume")]
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m5-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.3; ejemplo 5.8" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.3; ejemplo 5.8)</span></cite> — los conglomerados de tamaños desiguales, y el ejemplo de las fochas, que en el libro es de dos etapas porque de cada nidada se miden dos huevos.</li>
-          <li data-afirma="c5-m5-03"><cite class="cita" data-ref="arnold1991intraclutch" data-via="lohr2022sampling" data-loc="p. 190" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Arnold (1991, citado en Lohr, 2022, p. 190)</span></cite> — de su estudio del tamaño de los huevos de focha salen los datos de ese ejemplo.</li>
+          <li data-afirma="c5-m5-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.2.3; ejemplo 5.8" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.2.3; ejemplo 5.8)</a></cite> — los conglomerados de tamaños desiguales, y el ejemplo de las fochas, que en el libro es de dos etapas porque de cada nidada se miden dos huevos.</li>
+          <li data-afirma="c5-m5-03"><cite class="cita" data-ref="arnold1991intraclutch" data-via="lohr2022sampling" data-loc="p. 190" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Arnold (1991, citado en Lohr, 2022, p. 190)</a></cite> — de su estudio del tamaño de los huevos de focha salen los datos de ese ejemplo.</li>
           <li>Capítulo 3 de este material — el estimador de razón, del que este módulo es un caso.</li>
         </ul>
       </div>
@@ -4922,7 +4920,7 @@ coots[coots$clutch == 88, c("clutch", "csize", "volume")]
       <p>Censar cada conglomerado sorteado (módulos 3–5) desperdicia dinero justo donde menos rinde: el módulo 4
         mostró que, pasadas unas cuantas, las unidades del mismo conglomerado repiten información. La jugada
         natural es cortar la segunda mitad: sortear conglomerados <em>y luego sortear dentro</em>. Ese es el
-        muestreo en dos etapas, y con MAS en ambas <span data-afirma="c5-m6-01">(el diseño MAS-MAS de <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.2" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.2)</span></cite>)</span>
+        muestreo en dos etapas, y con MAS en ambas <span data-afirma="c5-m6-01">(el diseño MAS-MAS de <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.2" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.2)</a></cite>)</span>
         el estimador queda:</p>
 
       <div class="formula">
@@ -4935,7 +4933,7 @@ coots[coots$clutch == 88, c("clutch", "csize", "volume")]
           fueran totales exactos —; el segundo paga el precio de que no lo son: cada escuela sorteada aporta la
           incertidumbre de estimar su total con $m_i$ de sus $M_i$ estudiantes. <span data-afirma="c5-m6-02">Ojo: los dos sumandos no son
           exactamente el aporte de cada etapa, porque $s_t^2$ se calcula con totales estimados y arrastra parte de
-          la segunda <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.28"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 5.28)</span></cite></span>; el módulo 7 los separa.</p>
+          la segunda <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.28"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 5.28)</a></cite></span>; el módulo 7 los separa.</p>
       </div>
 
       <div class="derivacion">
@@ -5060,9 +5058,9 @@ round(res[, "y"], 2)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m6-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.3; ejemplo 5.7" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.3; ejemplo 5.7)</span></cite> — el muestreo en dos etapas; el ejemplo de las escuelas es el 5.7.</li>
-          <li data-afirma="c5-m6-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.2" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.2)</span></cite> — el diseño MAS-MAS y su función <code>E.2SI</code>, que este módulo reproduce.</li>
-          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><span title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</span></cite> — la teoría general del muestreo en varias etapas.</li>
+          <li data-afirma="c5-m6-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.3; ejemplo 5.7" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.3; ejemplo 5.7)</a></cite> — el muestreo en dos etapas; el ejemplo de las escuelas es el 5.7.</li>
+          <li data-afirma="c5-m6-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.2" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.2)</a></cite> — el diseño MAS-MAS y su función <code>E.2SI</code>, que este módulo reproduce.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-sarndal1992model" title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</a></cite> — la teoría general del muestreo en varias etapas.</li>
         </ul>
       </div>
     </div>
@@ -5090,7 +5088,7 @@ round(res[, "y"], 2)
       </div>
 
       <p>La fórmula del módulo 6 es una suma de dos sumandos, pero ninguno es exactamente el aporte de una etapa:
-        <span data-afirma="c5-m7-01">el primero se calcula con totales estimados y arrastra parte de la varianza de la segunda <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.28"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 5.28)</span></cite>.</span>
+        <span data-afirma="c5-m7-01">el primero se calcula con totales estimados y arrastra parte de la varianza de la segunda <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 5.28"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 5.28)</a></cite>.</span>
         Saber cuánto pone cada etapa no es curiosidad contable: decide dónde gastar. El cálculo explícito con
         <code>schools</code>:</p>
 
@@ -5146,7 +5144,7 @@ print(f"censar recorta el {100 * V2 / V:.1f} %; m = 40, el {100 * (V2 - V2_40) /
           $\hat{t}_i$ fueran una etapa única —lo que hace survey si solo se declara la etapa 1— usa solo el primer
           sumando, que ya trae dentro parte de la segunda etapa. Con fpc da un poco menos que las dos etapas
           (51 690 frente a 51 900, en el módulo 6); <span data-afirma="c5-m7-03">sin fpc —la versión con reemplazo que usa la mayoría de los
-          programas <cite class="cita" data-ref="lohr2022sampling" data-loc="pp. 185–186"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, pp. 185–186)</span></cite>—</span>, un poco más (55 524). Con primeras etapas dominantes y una fracción $n/N$ chica, el error es
+          programas <cite class="cita" data-ref="lohr2022sampling" data-loc="pp. 185–186"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, pp. 185–186)</a></cite>—</span>, un poco más (55 524). Con primeras etapas dominantes y una fracción $n/N$ chica, el error es
           pequeño, y las encuestas reales del capítulo 7 viven de este atajo.</li>
         <li><strong>Censar la segunda etapa casi nunca compensa.</strong> Pasar de $m = 20$ a censar las escuelas
           solo ataca la varianza de la etapa 2 —el 6,1 %— y multiplica las entrevistas por 11,5: las 10 escuelas
@@ -5170,8 +5168,8 @@ print(f"censar recorta el {100 * V2 / V:.1f} %; m = 40, el {100 * (V2 - V2_40) /
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m7-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.3; ec. 5.28; ec. 5.29; §6.3" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.3; ec. 5.28; ec. 5.29; §6.3)</span></cite> — la estimación simplificada de la varianza («Simplified variance estimation»), antes del ejemplo 5.7, y en la §6.3 la varianza con reemplazo, que se calcula como si los totales de los conglomerados se hubieran medido: el atajo que este capítulo llama del conglomerado último.</li>
-          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><span title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</span></cite> — la descomposición general de la varianza por etapas.</li>
+          <li data-afirma="c5-m7-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.3; ec. 5.28; ec. 5.29; §6.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.3; ec. 5.28; ec. 5.29; §6.3)</a></cite> — la estimación simplificada de la varianza («Simplified variance estimation»), antes del ejemplo 5.7, y en la §6.3 la varianza con reemplazo, que se calcula como si los totales de los conglomerados se hubieran medido: el atajo que este capítulo llama del conglomerado último.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-sarndal1992model" title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</a></cite> — la descomposición general de la varianza por etapas.</li>
         </ul>
       </div>
     </div>
@@ -5264,8 +5262,8 @@ round(sqrt(c1 * (1 - c(0.05, 0.2, 0.5, 0.8)) / (c2 * c(0.05, 0.2, 0.5, 0.8))), 1
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m8-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.4" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.4)</span></cite> — el diseño de muestras por conglomerados teniendo en cuenta los costos.</li>
-          <li data-afirma="c5-m8-02"><cite class="cita" data-ref="cochran1977sampling" data-via="lohr2022sampling" data-loc="p. 194" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Cochran (1977, citado en Lohr, 2022, p. 194)</span></cite> — la elección del tamaño de submuestra que minimiza la varianza para un costo fijo, con conglomerados de igual tamaño.</li>
+          <li data-afirma="c5-m8-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§5.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §5.4)</a></cite> — el diseño de muestras por conglomerados teniendo en cuenta los costos.</li>
+          <li data-afirma="c5-m8-02"><cite class="cita" data-ref="cochran1977sampling" data-via="lohr2022sampling" data-loc="p. 194" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Cochran (1977, citado en Lohr, 2022, p. 194)</a></cite> — la elección del tamaño de submuestra que minimiza la varianza para un costo fijo, con conglomerados de igual tamaño.</li>
         </ul>
       </div>
     </div>
@@ -5366,8 +5364,8 @@ round(c(estimacion = sum(Wh * medias_h), condados = n_total), 1)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li data-afirma="c5-m9-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.1" data-modo="narrativa"><span title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.1)</span></cite> — cómo se ensamblan en un solo diseño el muestreo aleatorio, la estimación de razón, los estratos y los conglomerados («Assembling Design Components»).</li>
-          <li data-afirma="c5-m9-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.3" data-modo="narrativa"><span title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.3)</span></cite> — el muestreo en dos etapas estratificado.</li>
+          <li data-afirma="c5-m9-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.1)</a></cite> — cómo se ensamblan en un solo diseño el muestreo aleatorio, la estimación de razón, los estratos y los conglomerados («Assembling Design Components»).</li>
+          <li data-afirma="c5-m9-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.3)</a></cite> — el muestreo en dos etapas estratificado.</li>
         </ul>
       </div>
     </div>
@@ -5499,7 +5497,7 @@ round(vc$vcov[1] / sum(vc$vcov), 4)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li><cite class="cita" data-ref="gelman2006data" data-loc="" data-modo="narrativa"><span title="Gelman, A., y Hill, J. (2006). Data Analysis Using Regression and Multilevel/Hierarchical Models (1.ª ed.). Cambridge University Press. https://doi.org/10.1017/CBO9780511790942">Gelman y Hill (2006)</span></cite> — la ICC en los modelos jerárquicos (multinivel).</li>
+          <li><cite class="cita" data-ref="gelman2006data" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-gelman2006data" title="Gelman, A., y Hill, J. (2006). Data Analysis Using Regression and Multilevel/Hierarchical Models (1.ª ed.). Cambridge University Press. https://doi.org/10.1017/CBO9780511790942">Gelman y Hill (2006)</a></cite> — la ICC en los modelos jerárquicos (multinivel).</li>
         </ul>
         <p style="margin-top:0.5rem;">Y la documentación que este módulo pone en práctica: la <a href="https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data" target="_blank" rel="noopener">guía de usuario de scikit-learn sobre la validación cruzada con datos agrupados</a>
           (<code>GroupKFold</code> y familia).</p>

@@ -1,8 +1,6 @@
 {
  "_leeme": "Línea base con trinquete de precalculo/verifica_citas.py: las citas escritas a mano que el material ya traía y sus defectos conocidos. Solo puede encoger. No se edita a mano: `--anota` retira lo arreglado y `--anota --admite` añade lo nuevo, después de revisarlo.",
  "defectos": {
-  "capitulo-5|pie|L7|falta|gelman2006data": "[L7] «gelman2006data» se cita en la página y no está en el pie",
-  "capitulo-5|pie|L7|sobra|lumley2004analysis": "[L7] «lumley2004analysis» está en el pie y la página no la cita",
   "capitulo-6|M10|5a0a1b3fd4|L4|owen|localizador": "[L4] «owen» no tiene ejemplar registrado y se cita con localizador (cap. 9)",
   "capitulo-6|M10|cee3cae009|L4|settles|localizador": "[L4] «settles» no tiene ejemplar registrado y se cita con localizador (§4.1, §6.6)",
   "capitulo-6|M10|cf829cf1e3|V1|gutierrez-estrategias|Resultado 4.2.4": "[V1] «Resultado 4.2.4» no se puede llevar al vocabulario de localizadores",
