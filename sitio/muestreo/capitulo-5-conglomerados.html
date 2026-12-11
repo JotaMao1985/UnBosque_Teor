@@ -4577,7 +4577,9 @@ round(sqrt((1 - 20 / 400) * var(gpa$gpa) / 20), 4)
         y 1,50. <span data-afirma="c5-m3-02">La distancia no es toda de la fórmula: aquí $\rho$ se estimó con la varianza de los estudiantes de
         la muestra, que está sesgada como estimador de $S^2$ <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 5.4"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 5.4)</a></cite>: en las suites se
         queda corta. Con el estimador que propone
-        Lohr en ese ejemplo,</span> en gpa $\hat{\rho} = 0{,}337$, y la fórmula da un deff de 2,01 frente a 2,02 de los datos: coinciden.
+        Lohr en ese ejemplo, en gpa $\hat{\rho} = 0{,}337$, y la fórmula da un deff de 2,01, frente al 2,02 que mide el
+        propio Lohr con esa corrección: casi coinciden.</span> Ese 2,02 es un deff, no un factor, y tampoco es el cuadrado
+        del 1,46 de arriba, que se calculó con la varianza sesgada.
         Lo que importa no cambia: un parecido fuerte en grupos chicos y uno débil en grupos grandes cuestan casi
         lo mismo.</p>
 
@@ -4862,7 +4864,9 @@ coots[coots$clutch == 88, c("clutch", "csize", "volume")]
           exige explicar cada discrepancia, no taparla con tolerancia. <span data-afirma="c5-m5-01">Las cifras que
           imprime el ejemplo 5.8 <cite class="cita" data-ref="lohr2022sampling" data-loc="pp. 190–191"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, pp. 190–191)</a></cite> salen de dar tamaño 9 a los dos huevos al sumar
           los pesos y de contar la nidada como de 10, la media de los dos, al calcular $\bar{M}$; el libro no comenta
-          la inconsistencia.</span></p>
+          la inconsistencia.</span> <span data-afirma="c5-m5-04">Y tampoco se decide: cuando vuelve sobre estos datos
+          en el ejemplo 9.8 <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 9.8"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 9.8)</a></cite>, el texto repite el cociente con
+          la suma de pesos del tamaño 9, pero su tabla de pesos suma como si la nidada fuera de 10.</span></p>
       </div>
 
       <div class="simulador" data-simulador="coots-submuestras">

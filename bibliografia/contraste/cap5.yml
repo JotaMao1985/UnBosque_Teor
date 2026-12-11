@@ -166,25 +166,28 @@ afirmaciones:
 - id: c5-m3-02
   tipo: atribucion
   afirmacion: En el ejemplo 5.4, Lohr (2022) advierte que la varianza de la muestra está sesgada como estimador
-    de S² (en las suites da 0,265, frente al 0,279 de su estimador) y propone ahí ese otro estimador.
-  hash_texto: 96a24ad460a74e47
+    de S² (en las suites da 0,265, frente al 0,279 de su estimador) y propone ahí ese otro estimador, con el que
+    R̂²_a = 0,337 y el deff que mide es 2,02.
+  hash_texto: b1adc0783c075d4c
   veredicto: respaldada
-  motivo: 'Ejemplo 5.4 (pp. 178–179): la «sample mean square total» está sesgada para S²; da 0,265 frente al 0,279
-    del estimador de Lohr, con el que R̂²_a = 0,337 y deff 2,02. Que se quede corta es lectura de esas dos cifras.
-    La página lo atribuía a «tan pocos conglomerados», que el ejemplo no dice; se corrigió.'
+  motivo: 'Ejemplo 5.4 (pp. 178–179): la «sample mean square total» está sesgada para S² (0,265 frente al 0,279
+    del estimador que propone Lohr); con él, R̂²_a = 0,337 (p. 178) y el aumento de varianza que mide, 2,02 (p.
+    179). «Se queda corta» es lectura de esas dos cifras. La página decía antes «2,02 de los datos», junto al 1,46
+    que sale de la varianza sesgada (1,46² = 2,13 = MSB/MST); ahora lo distingue, y «coinciden» pasó a «casi coinciden»
+    (2,01 frente a 2,02: la aproximación omite N/(N−1)).'
   redactado_por: sesión maestra, migración de citas del cap. 5 (T7.167)
-  verificado_por: lector FU de la migración del cap. 5, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
-    por guion; la frase corregida la releyó otro lector FU (Sonnet, contexto limpio)
+  verificado_por: lector FU de las observaciones de T7.167 (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
   fecha: 2026-12-11
   fuentes:
   - clave: lohr2022sampling
     loc: ejemplo 5.4
     pagina: 178
-    hash_pasaje: b29efae5886e0da9
+    hash_pasaje: 47de9b31c8ed0c4d
   - clave: lohr2022sampling
     loc: ejemplo 5.4
     pagina: 178
-    hash_pasaje: 58ae3bf4c1fad55e
+    hash_pasaje: a409c7f3bd1cbd3f
   - clave: lohr2022sampling
     loc: ejemplo 5.4
     pagina: 179
@@ -414,6 +417,33 @@ afirmaciones:
     loc: p. 190
     pagina: 190
     hash_pasaje: 2c501b4c80054a76
+- id: c5-m5-04
+  tipo: dato
+  afirmacion: En el ejemplo 9.8 de Lohr (2022), que vuelve sobre los datos de las fochas, el texto repite el cociente
+    4375,947/1757 (la nidada 88 con tamaño 9), pero la tabla 9.7 de pesos suma 1758 (la nidada contada como de 10).
+  hash_texto: 485625b159dd0890
+  veredicto: respaldada
+  motivo: En el ejemplo 9.8 (p. 374), que vuelve sobre los datos del 5.8, el texto repite 4375,947/1757 y la tabla
+    9.7 suma 1758 en la columna de pesos; sus columnas jackknife (1754,5355 = (1758 − 13)·184/183) y el θ̂(1,1)
+    de la p. 375 solo cuadran con 1758. Que 1757 sea «tamaño 9» y 1758 «nidada de 10» es deducción del material,
+    comprobada con coots.csv por el lector FU.
+  redactado_por: sesión maestra, observaciones de la migración de citas del cap. 5 (T7.167)
+  verificado_por: lector FU de las observaciones de T7.167 (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
+  fecha: 2026-12-11
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 9.8
+    pagina: 374
+    hash_pasaje: 449e39597a70c832
+  - clave: lohr2022sampling
+    loc: ejemplo 9.8
+    pagina: 374
+    hash_pasaje: 57f499fc87a99b22
+  - clave: lohr2022sampling
+    loc: ejemplo 9.8
+    pagina: 374
+    hash_pasaje: 69804283495e9553
 - id: c5-m6-01
   tipo: atribucion
   afirmacion: Gutiérrez (2016, §7.2) llama MAS-MAS al diseño en dos etapas con muestreo aleatorio simple en ambas.
