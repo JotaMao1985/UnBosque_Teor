@@ -12,7 +12,10 @@ como <span epub:type="pagebreak" id="pN">):
   cap. N          <h1 class="chapheader" id="chapterN">        hasta el final del documento
   §N.M, §N.M.K    <h2 class="head1">, <h3 class="head2">…      el número sale del TEXTO del
                                                                encabezado, no del id (no es fiable)
-  ejemplo N.M     <aside id="exampleN_M"> o "example_N_M"
+  ejemplo N.M     <aside id="exampleN_M"> o "example_N_M"         hasta su ■; si el aside cierra
+                                                               antes (el EPUB a veces lo hace), el
+                                                               ejemplo sigue hasta el ■, salvo que
+                                                               antes empiece otro ejemplo o sección
   ejercicio N.M   los <li> directos de cada <ol class="order"> que cuelga de la sección
                   «Exercises»; el número es `start` + posición
   ec. N.M         <p class="equation"> cuyo texto acaba en el rótulo «(N.M)»
@@ -42,7 +45,7 @@ from html.parser import HTMLParser
 from _fuentes import (CABECERA_EJEMPLARES, EJEMPLARES, escribe_yaml, guarda_indice, guarda_paginas,
                       lee_yaml, orden_de_pagina, ruta_del_ejemplar, sha256)
 
-EXTRACTOR = "indexa_epub@2"
+EXTRACTOR = "indexa_epub@3"
 NIVEL = {"h2": 1, "h3": 2, "h4": 3, "h5": 4}
 BLOQUES = {"p", "li", "tr", "h1", "h2", "h3", "h4", "h5", "aside", "figcaption", "caption", "div"}
 RE_NUMERO = re.compile(r"^\s*((?:\d+|[A-Z])(?:\.\d+)+)\b")
@@ -72,6 +75,9 @@ class Lector(HTMLParser):
         self.nivel_titulo = 0
         self.ecuacion: list[str] | None = None
         self.esperan_inicio: list[str] = []
+        self.ejemplo_en_curso: str | None = None      # dentro de su <aside>
+        self.vio_fin = False                          # su ■ ya apareció
+        self.ejemplo_sin_fin: str | None = None       # aside cerrado sin ■: espera el ■
 
     # --- localizadores -------------------------------------------------------------------
     def abre(self, clave: str, titulo: str | None = None) -> None:
@@ -97,7 +103,12 @@ class Lector(HTMLParser):
         while self.secciones and self.secciones[-1][0] >= desde_nivel:
             self.cierra(self.secciones.pop()[1])
 
+    def corta_ejemplo_sin_fin(self) -> None:
+        """Empieza otra cosa antes del ■: el ejemplo se queda donde cerró su aside."""
+        self.ejemplo_sin_fin = None
+
     def fin_de_documento(self) -> None:
+        self.corta_ejemplo_sin_fin()
         self.cierra_secciones(0)
         self.cierra(self.capitulo and f"cap. {self.capitulo}")
         self.capitulo, self.en_ejercicios = None, False
@@ -113,6 +124,9 @@ class Lector(HTMLParser):
             self.paginas.setdefault(self.pagina, [])    # una página en blanco también existe
             return
         cierra = None
+        if tag == "h1" or (tag in NIVEL and any(c.startswith("head") for c in clases)) or (
+                tag == "aside" and RE_EJEMPLO.match(ident)):
+            self.corta_ejemplo_sin_fin()
         if tag == "h1":
             self.cierra_secciones(0)
             self.en_ejercicios = False
@@ -124,6 +138,7 @@ class Lector(HTMLParser):
         elif tag == "aside" and (m := RE_EJEMPLO.match(ident)):
             cierra = f"ejemplo {m.group(1)}.{m.group(2)}"
             self.abre(cierra)
+            self.ejemplo_en_curso, self.vio_fin = cierra, False
         elif tag in ("ol", "ul"):
             de_ejercicios = (tag == "ol" and "order" in clases and self.en_ejercicios
                              and not self.listas and self.capitulo is not None)
@@ -173,9 +188,15 @@ class Lector(HTMLParser):
                     self.loc[clave] = {"p": [self.ultima_con_texto, self.ultima_con_texto]}
         if tag in ("ol", "ul") and self.listas:
             self.listas.pop()
-        while self.pila:                      # cierra hasta la etiqueta que corresponde
+        # Cierra hasta la etiqueta que corresponde. Una etiqueta que no se apiló (un </span>, p. ej.)
+        # no cierra nada: hasta el 13 dic vaciaba la pila y cortaba el ejemplo en el primer </span>.
+        while self.pila and any(abierta == tag for abierta, _ in self.pila):
             abierta, clave = self.pila.pop()
             self.cierra(clave)
+            if clave is not None and clave == self.ejemplo_en_curso:
+                if not self.vio_fin:
+                    self.ejemplo_sin_fin = clave
+                self.ejemplo_en_curso = None
             if abierta == tag:
                 break
         if tag in BLOQUES:
@@ -193,6 +214,13 @@ class Lector(HTMLParser):
             self.titulo.append(data)
         if self.ecuacion is not None:
             self.ecuacion.append(data)
+        if "■" in data:
+            if self.ejemplo_en_curso:
+                self.vio_fin = True
+            elif self.ejemplo_sin_fin:
+                p = self.loc[self.ejemplo_sin_fin]["p"]
+                p[1] = max(p[1], self.pagina, key=orden_de_pagina)
+                self.ejemplo_sin_fin = None
         if data.strip():
             self.ultima_con_texto = self.pagina
             for clave in self.esperan_inicio:
