@@ -38,8 +38,8 @@
         <p style="margin-bottom:0;"><strong>SYC</strong> (<em>Survey of Youth in Custody</em>, 1987): jóvenes
           en centros estatales de detención. Los 206 centros del marco se dividieron en 16 estratos según su
           número de residentes. En los estratos 1 a 5 se sortean centros, y esos centros son las UPM; cada uno
-          de los estratos 6 a 16 es un centro grande, incluido con certeza, y ahí las UPM son sus jóvenes. Lohr
-          la analiza en el capítulo 9 (Ej. 9.4). Su estructura es <em>opuesta</em> a la de NHANES en el número
+          de los estratos 6 a 16 es un centro grande, incluido con certeza, y ahí las UPM son sus jóvenes. <span data-afirma="c7-m1-01">Lohr
+          la presenta en el capítulo 9 <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 9.4"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 9.4)</a></cite>.</span> Su estructura es <em>opuesta</em> a la de NHANES en el número
           de UPM por estrato — una diferencia que en el módulo 5 decidirá qué métodos se pueden usar.</p>
       </div>
 
@@ -105,9 +105,11 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §7.1: las piezas de un diseño complejo; NHANES en §7.5 y SYC en §9.2.2 (Ej. 9.4).</li>
-          <li>Gutiérrez — cap. 10: estimadores de calibración, los pesos ajustados del módulo 6.</li>
-          <li>Lumley — <em>Complex Surveys: A Guide to Analysis Using R</em>, caps. 2–3.</li>
+          <li data-afirma="c7-m1-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.1; §7.5; ejemplo 9.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.1; §7.5; ejemplo 9.4)</a></cite> — las piezas de un diseño complejo,
+            NHANES y SYC.</li>
+          <li data-afirma="c7-m1-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 10" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 10)</a></cite> — los estimadores de calibración, de los que salen
+            los pesos ajustados del módulo 6.</li>
+          <li><cite class="cita" data-ref="lumley2010complex" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-lumley2010complex" title="Lumley, T. (2010). Complex Surveys: A Guide to Analysis Using R (1.ª ed.). Wiley. https://doi.org/10.1002/9780470580066">Lumley (2010)</a></cite> — el análisis de encuestas complejas con R.</li>
         </ul>
       </div>
     </div>
@@ -177,16 +179,17 @@
         <h4>Efecto de diseño de Kish (solo por pesos)</h4>
         <p style="margin-bottom:0;">$$\text{deff}_{\text{Kish}} = 1 + \frac{s_w^2}{\bar{w}^2} \approx
         \frac{n \sum w_k^2}{\left(\sum w_k\right)^2}$$
-        Mide cuánta varianza extra cuesta que los pesos no sean iguales, <em>ignorando</em> la estructura del
+        <span data-afirma="c7-m2-01">Lohr cuenta que a veces se le llama <em>efecto de diseño por ponderación</em>, y
+        entre quienes lo usan cita a Kish <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 7.12"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 7.12)</a></cite>.</span> Mide cuánta varianza extra cuesta que los pesos no sean iguales, <em>ignorando</em> la estructura del
         diseño. En NHANES vale 1,89: la desigualdad de pesos, por sí sola, cuesta un 89 % de varianza. Es
         <strong>una</strong> de las tres fuentes, y se calcula sin mirar la variable: el módulo 3 mide las tres
         juntas sobre el IMC, da 7,12 y explica por qué allí los pesos cuestan algo menos.</p>
       </div>
 
       <div class="warning">
-        <p><strong>La suma de los pesos dice a cuántas personas representa la muestra.</strong> Los pesos del
-          examen de NHANES están calibrados a totales de la ACS, la gran encuesta de población de EE.UU. (Lohr,
-          §7.5): sobre el archivo entero suman 316 481 044, exactamente lo mismo que los de la entrevista,
+        <p><strong>La suma de los pesos dice a cuántas personas representa la muestra.</strong> <span data-afirma="c7-m2-02">Los pesos del
+          examen de NHANES están calibrados a totales de la ACS, la gran encuesta de población de EE.UU.
+          <cite class="cita" data-ref="lohr2022sampling" data-loc="§7.5"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, §7.5)</a></cite></span>: sobre el archivo entero suman 316 481 044, exactamente lo mismo que los de la entrevista,
           porque los dos se cuadraron con los mismos totales. Los adultos examinados suman 234 507 386, y los
           que además tienen un IMC válido, 231 785 870: esa cifra <em>estima</em> cuántos adultos de EE.UU.
           representa el subconjunto que se analiza. Si la suma de pesos se aleja mucho de un total conocido, hay
@@ -197,8 +200,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §7.2 y §7.5: construcción de pesos y su interpretación.</li>
-          <li>Gutiérrez — cap. 10, introducción: pesos de diseño frente a pesos calibrados.</li>
+          <li data-afirma="c7-m2-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.2; §7.5" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.2; §7.5)</a></cite> — cómo se construyen los pesos y cómo se leen.</li>
+          <li data-afirma="c7-m2-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 10" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 10)</a></cite> — los pesos de diseño frente a los pesos
+            calibrados.</li>
           <li>Este material — cap. 6, módulo 9: los pesos de dos etapas y el diseño autoponderado.</li>
         </ul>
       </div>
@@ -308,7 +312,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §7.4: efecto de diseño y tamaño efectivo; Kish (1965) es la fuente original.</li>
+          <li data-afirma="c7-m3-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.4)</a></cite> — el efecto de diseño y el tamaño efectivo.</li>
+          <li data-afirma="c7-m3-02"><cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</a></cite> — de él viene el nombre de
+            <em>efecto de diseño</em> (deff).</li>
           <li>Este material — cap. 2, módulo 9 (Definición 2.10, el deff frente al MAS), cap. 4, módulo 8
             (el deff del estratificado) y cap. 5, módulo 4 (ICC y deff).</li>
         </ul>

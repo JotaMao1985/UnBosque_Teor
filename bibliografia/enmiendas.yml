@@ -78,3 +78,20 @@ holt1979post:
     evidencia: "https://www.jstor.org/stable/2344652: la ficha dice «Vol. 142, No. 1 (1979), pp. 33-46 (14 pages)» y la cabecera impresa de la primera página, en la vista previa, «142, Part 1, pp. 33–46»."
     consulta: 2026-12-08
     nota: "Crossref (page: 33) y OpenAlex (last_page vacío) solo registran la primera página; Semantic Scholar no tiene el DOI. Con eso el pie del cap. 4 escribía «33» sola."
+groves2009survey:
+  author:
+    valor:
+      - {family: Groves, given: Robert M.}
+      - {family: Fowler, given: Floyd J., suffix: Jr.}
+      - {family: Couper, given: Mick P.}
+      - {family: Lepkowski, given: James M.}
+      - {family: Singer, given: Eleanor}
+      - {family: Tourangeau, given: Roger}
+    evidencia: https://www.wiley.com/en-us/Survey+Methodology%2C+2nd+Edition-p-9780470465462
+    consulta: 2026-12-14
+    nota: "La ficha del catálogo de la Library of Congress (por ISBN) solo trae a Groves, y como editor; la página de Wiley da los seis autores. Lohr (2022, p. 608) también los cita como autores."
+  editor:
+    valor: null
+    evidencia: https://www.wiley.com/en-us/Survey+Methodology%2C+2nd+Edition-p-9780470465462
+    consulta: 2026-12-14
+    nota: "Es una obra de autores, no una compilación: Groves es el primer autor. Año: se deja 2009, la fecha de Wiley para el ISBN 978-0-470-46546-2; Lohr escribe 2011, que es la fecha del libro electrónico."

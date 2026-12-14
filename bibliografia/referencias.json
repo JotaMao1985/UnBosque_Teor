@@ -411,6 +411,53 @@
     "volume": "70"
   },
   {
+    "ISBN": "978-0-470-46546-2",
+    "author": [
+      {
+        "family": "Groves",
+        "given": "Robert M."
+      },
+      {
+        "family": "Fowler",
+        "given": "Floyd J.",
+        "suffix": "Jr."
+      },
+      {
+        "family": "Couper",
+        "given": "Mick P."
+      },
+      {
+        "family": "Lepkowski",
+        "given": "James M."
+      },
+      {
+        "family": "Singer",
+        "given": "Eleanor"
+      },
+      {
+        "family": "Tourangeau",
+        "given": "Roger"
+      }
+    ],
+    "call-number": "HA31.2 .S873 2009",
+    "collection-title": "Wiley series in survey methodology",
+    "edition": "2",
+    "id": "groves2009survey",
+    "issued": {
+      "date-parts": [
+        [
+          "2009"
+        ]
+      ]
+    },
+    "number-of-pages": "461",
+    "publisher": "Wiley",
+    "publisher-place": "Hoboken, N.J",
+    "source": "Library of Congress ISBN",
+    "title": "Survey methodology",
+    "type": "book"
+  },
+  {
     "ISBN": "978-958-762-586-8",
     "URL": "https://psirusteam.github.io/EstrategiasDeMuestreo/",
     "author": [

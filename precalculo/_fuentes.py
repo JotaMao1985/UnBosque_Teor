@@ -104,13 +104,22 @@ def nombre_de_pagina(etiqueta: str) -> str:
 
 
 def guarda_paginas(clave: str, paginas: dict[str, str]) -> pathlib.Path:
-    """Escribe el texto por página en _local/texto/<clave>/, borrando lo que hubiera."""
+    """Escribe el texto por página en _local/texto/<clave>/.
+
+    Solo reescribe las páginas que cambian y solo borra páginas que ya no existen. Hasta el
+    13 dic reescribía todas en cada corrida, y la sincronización de Documentos dejaba una copia
+    «pNNNN 2.txt» de cada una. Un archivo que no tiene nombre de página no se toca.
+    """
     destino = LOCAL / "texto" / clave
     destino.mkdir(parents=True, exist_ok=True)
+    nuevas = {nombre_de_pagina(etiqueta): texto for etiqueta, texto in paginas.items()}
     for viejo in destino.glob("*.txt"):
-        viejo.unlink()
-    for etiqueta, texto in paginas.items():
-        (destino / nombre_de_pagina(etiqueta)).write_text(texto, "utf-8")
+        if viejo.name not in nuevas and re.fullmatch(r"p\d{4}\.txt|r_[^ ]+\.txt", viejo.name):
+            viejo.unlink()
+    for nombre, texto in nuevas.items():
+        ruta = destino / nombre
+        if not ruta.exists() or ruta.read_text("utf-8") != texto:
+            ruta.write_text(texto, "utf-8")
     return destino
 
 

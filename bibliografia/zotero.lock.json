@@ -95,6 +95,19 @@
       "tipo": "journalArticle",
       "zotero": "PUH75CG6"
     },
+    "groves2009survey": {
+      "adjuntos": [],
+      "etiquetas": [
+        "Methodology",
+        "Research Statistical methods",
+        "Social sciences",
+        "Social surveys",
+        "Surveys"
+      ],
+      "rol": "complementaria",
+      "tipo": "book",
+      "zotero": "R9MVL4MK"
+    },
     "gutierrez2016estrategias": {
       "adjuntos": [],
       "etiquetas": [
@@ -327,5 +340,5 @@
       "zotero": "MLZ63TEE"
     }
   },
-  "zotero": "10.0.9"
+  "zotero": "10.0.10"
 }

@@ -1,0 +1,463 @@
+# Registro de contraste del capítulo 7 (encuestas complejas).
+# Qué es cada campo: precalculo/_contraste.py. Lo valida precalculo/verifica_citas.py.
+#
+# MIGRACIÓN (2026-12-14, T7.168, plan PLAN_Cap7_Citas.md). Las citas del capítulo eran texto escrito a mano.
+# Pasan a citas marcadas: las que llevan localizador tienen aquí su afirmación; las obras sin ejemplar en el curso
+# (Lumley, 2010; Särndal et al., 1992) van como lecturas recomendadas, sin localizador, y no llevan entrada.
+# Kish (1965), Rao y Wu (1988), Deville y Särndal (1992) y Groves et al. (2009) se citan de segunda mano, por
+# Lohr (2022). El «deff de Kish» de los pesos se queda: Lohr (ec. 7.12) se lo atribuye a Kish (1992).
+# Fase 2 (14 dic): dos lectores FU leyeron las 20; 4 salieron con matiz (más 2 retoques), se corrigieron y las
+# releyó otro lector. Quedan respaldadas.
+afirmaciones:
+- id: c7-m1-01
+  tipo: atribucion
+  afirmacion: Lohr (2022) presenta la encuesta SYC (Survey of Youth in Custody) en el ejemplo 9.4, en el capítulo
+    9.
+  hash_texto: 00b571cbd7526f3e
+  veredicto: respaldada
+  motivo: 'Ejemplo 9.4 (pp. 365–366, §9.2.2, cap. 9): la Survey of Youth in Custody de 1987; sus datos, en syc.csv.
+    «SYC» es la sigla del material.'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7 (tandas A y B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 9.4
+    pagina: 365
+    hash_pasaje: 4f3163642afdc725
+  - clave: lohr2022sampling
+    loc: ejemplo 9.4
+    pagina: 366
+    hash_pasaje: d4bb1885936ae0b9
+- id: c7-m1-02
+  tipo: atribucion
+  afirmacion: Lohr (2022) trata cómo se combinan las piezas de un diseño complejo (§7.1), describe NHANES (§7.5)
+    y usa SYC en el ejemplo 9.4.
+  hash_texto: 8c850c27f394f9c2
+  veredicto: respaldada
+  motivo: §7.1 (p. 273) ensambla los componentes en un diseño; §7.5 (p. 288) es NHANES; el ejemplo 9.4 (p. 365)
+    es la Survey of Youth in Custody («SYC» es la sigla del material).
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §7.1; §7.5; ejemplo 9.4
+    pagina: 273
+    hash_pasaje: e05aa6cf5a7c3e8c
+  - clave: lohr2022sampling
+    loc: §7.1; §7.5; ejemplo 9.4
+    pagina: 273
+    hash_pasaje: 8d318cf2e646b390
+  - clave: lohr2022sampling
+    loc: §7.1; §7.5; ejemplo 9.4
+    pagina: 288
+    hash_pasaje: 90af64e0c533c97f
+  - clave: lohr2022sampling
+    loc: §7.1; §7.5; ejemplo 9.4
+    pagina: 365
+    hash_pasaje: '9546209109190419'
+- id: c7-m1-03
+  tipo: atribucion
+  afirmacion: El capítulo 10 de Gutiérrez (2016) trata los estimadores de calibración, que producen pesos ajustados.
+  hash_texto: aca03a9bf64a52cb
+  veredicto: respaldada
+  motivo: 'El cap. 10 de la instantánea se titula «Estimadores de calibración»: la calibración induce un nuevo conjunto
+    de pesos, que son los ajustados del módulo 6.'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 10
+    instantanea: cap10
+    hash_pasaje: d87f641a31a977b4
+  - clave: gutierrez2016estrategias
+    loc: cap. 10
+    instantanea: cap10
+    hash_pasaje: e28a6e5a0ef4a7b1
+- id: c7-m2-01
+  tipo: atribucion
+  afirmacion: Lohr (2022, ec. 7.12, p. 305) cuenta que a n·Σw²/(Σw)² ≈ 1 + CV²_w se le llama a veces «weighting
+    design effect», y cita a Kish (1992), con Gabler et al. (1999), entre quienes lo usan.
+  hash_texto: e66ab6e3cf082172
+  veredicto: respaldada
+  motivo: 'p. 305 (ec. 7.12, en un ejercicio de teoría del cap. 7): la razón n·Σw²/(Σw)² ≈ 1 + CV² «is sometimes
+    called the weighting design effect (Kish, 1992; Gabler et al., 1999)». Primera lectura: con matiz («lo llama»
+    y «se lo atribuye» eran más de lo que dice); corregida y releída.'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7 (tandas A y B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ec. 7.12
+    pagina: 305
+    hash_pasaje: 2a0ef6f9c9a111a2
+  - clave: lohr2022sampling
+    loc: ec. 7.12
+    pagina: 305
+    hash_pasaje: 60848176e75b5658
+- id: c7-m2-02
+  tipo: dato
+  afirmacion: Según Lohr (2022, §7.5), en el último paso de la ponderación de NHANES los pesos se calibran a totales
+    demográficos estimados con la American Community Survey (ACS).
+  hash_texto: 48b6a654dd95c9c5
+  veredicto: respaldada
+  motivo: 'p. 290, §7.5: el paso 3 calibra los pesos a totales demográficos estimados con la ACS, y los pesos del
+    examen salen de aplicar los pasos 2 y 3 a los de la entrevista. Que las dos sumas coincidan es cifra del material,
+    fuera de la afirmación.'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §7.5
+    pagina: 290
+    hash_pasaje: 2603da0e914b5808
+  - clave: lohr2022sampling
+    loc: §7.5
+    pagina: 290
+    hash_pasaje: d07ea21caedf69a7
+- id: c7-m2-03
+  tipo: atribucion
+  afirmacion: Lohr (2022) explica cómo se construyen los pesos de muestreo (§7.2) y cómo se usan en NHANES (§7.5).
+  hash_texto: e1b158af35c46ed8
+  veredicto: respaldada
+  motivo: '§7.2 (pp. 276–277): el peso es el inverso de la probabilidad de inclusión y su suma estima N; §7.5 (p.
+    290): los tres pasos de los pesos de NHANES y que hay que estimar con pesos.'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §7.2; §7.5
+    pagina: 276
+    hash_pasaje: eacb0afa74296831
+  - clave: lohr2022sampling
+    loc: §7.2; §7.5
+    pagina: 277
+    hash_pasaje: 69e015e6e91ed0c6
+  - clave: lohr2022sampling
+    loc: §7.2; §7.5
+    pagina: 290
+    hash_pasaje: 682000f42a857ec4
+  - clave: lohr2022sampling
+    loc: §7.2; §7.5
+    pagina: 290
+    hash_pasaje: f9e6620970c2d604
+- id: c7-m2-04
+  tipo: atribucion
+  afirmacion: El capítulo 10 de Gutiérrez (2016) distingue los pesos de diseño de los pesos calibrados.
+  hash_texto: 81b11b7e1b8a0896
+  veredicto: respaldada
+  motivo: El cap. 10 distingue los pesos calibrados, tan cercanos como sea posible a los originales (inversos de
+    la probabilidad de inclusión), de esos pesos originales. Gutiérrez dice «pesos básicos» u «originales», no «de
+    diseño».
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 10
+    instantanea: cap10
+    hash_pasaje: ea782cd00522825b
+  - clave: gutierrez2016estrategias
+    loc: cap. 10
+    instantanea: cap10
+    hash_pasaje: d7bf0c16b7d3a798
+- id: c7-m3-01
+  tipo: atribucion
+  afirmacion: La §7.4 de Lohr (2022) trata el efecto de diseño y el tamaño efectivo de muestra.
+  hash_texto: ca2cab6cd2b04c5c
+  veredicto: respaldada
+  motivo: §7.4 (pp. 286–288) define el efecto de diseño y, en la p. 288, el tamaño efectivo de muestra.
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §7.4
+    pagina: 286
+    hash_pasaje: 257589d68b8524b1
+  - clave: lohr2022sampling
+    loc: §7.4
+    pagina: 288
+    hash_pasaje: 1388240b027d371f
+- id: c7-m3-02
+  tipo: historica
+  afirmacion: Según Lohr (2022, p. 286), el nombre de efecto de diseño (deff) viene de Kish (1965).
+  hash_texto: 3f8cf77524057eef
+  veredicto: respaldada
+  motivo: 'p. 286: «Kish (1965) named the reciprocal of Cornfield''s ratio the design effect (abbreviated deff)».'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 286
+    pagina: 286
+    hash_pasaje: 6486b900a1108cda
+- id: c7-m4-01
+  tipo: atribucion
+  afirmacion: La §9.1 de Lohr (2022) trata la linealización (series de Taylor) para estimar varianzas.
+  hash_texto: 4766a54ec99f3cf6
+  veredicto: respaldada
+  motivo: §9.1, «Linearization (Taylor Series) Methods», pp. 359–363.
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §9.1
+    pagina: 359
+    hash_pasaje: aa415464cb1f9f66
+  - clave: lohr2022sampling
+    loc: §9.1
+    pagina: 360
+    hash_pasaje: 76018b3158afb6a5
+- id: c7-m5-01
+  tipo: atribucion
+  afirmacion: La §9.3 de Lohr (2022) trata el jackknife, la BRR y el bootstrap para encuestas.
+  hash_texto: f1edc43651432967
+  veredicto: respaldada
+  motivo: §9.3 (pp. 367–379) trata BRR (9.3.1), jackknife (9.3.2) y bootstrap (9.3.3).
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §9.3
+    pagina: 366
+    hash_pasaje: cb75f05e8c5d1823
+  - clave: lohr2022sampling
+    loc: §9.3
+    pagina: 375
+    hash_pasaje: 3186e09d9681236d
+  - clave: lohr2022sampling
+    loc: §9.3
+    pagina: 376
+    hash_pasaje: ab8d92cb97ade904
+- id: c7-m5-02
+  tipo: historica
+  afirmacion: Según Lohr (2022, p. 376), Rao y Wu (1988) propusieron un bootstrap reescalado para muestras estratificadas
+    de varias etapas.
+  hash_texto: 6168310ba5c76a9c
+  veredicto: respaldada
+  motivo: 'p. 376 (§9.3.3): «the rescaling bootstrap of Rao and Wu (1988) for a stratified multistage sample».'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 376
+    pagina: 376
+    hash_pasaje: 22488c919ac6116e
+- id: c7-m6-01
+  tipo: atribucion
+  afirmacion: El capítulo 10 de Gutiérrez (2016) trata la calibración.
+  hash_texto: ec01d9fe62e4ace1
+  veredicto: respaldada
+  motivo: El cap. 10 de la instantánea es «Estimadores de calibración»; incluye posestratificación y raking (§10.5).
+    Que sea la fuente principal del módulo es juicio del material.
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: cap. 10
+    instantanea: cap10
+    hash_pasaje: 6e7e4c65f51e4e3a
+  - clave: gutierrez2016estrategias
+    loc: cap. 10
+    instantanea: cap10
+    hash_pasaje: faae71ccfcea0666
+- id: c7-m6-02
+  tipo: atribucion
+  afirmacion: La §8.6 de Lohr (2022), en el capítulo de no respuesta, trata la posestratificación y el raking como
+    ajustes de los pesos.
+  hash_texto: 9198d96ef6446fd1
+  veredicto: respaldada
+  motivo: '§8.6 (pp. 329–335), en el capítulo de no respuesta: posestratificar con no respuesta es modificar los
+    pesos de los respondientes; el raking es un método de posestratificación (p. 331); ambos son calibración (p.
+    333).'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §8.6
+    pagina: 329
+    hash_pasaje: 8a87070a329cf162
+  - clave: lohr2022sampling
+    loc: §8.6
+    pagina: 331
+    hash_pasaje: b955fa18d349fbf0
+  - clave: lohr2022sampling
+    loc: §8.6
+    pagina: 333
+    hash_pasaje: c39c65e612772f51
+- id: c7-m6-03
+  tipo: historica
+  afirmacion: Lohr (2022, p. 348) cita a Deville y Särndal (1992) entre quienes tratan los ajustes por no respuesta
+    bajo el marco común de la calibración.
+  hash_texto: 1d5f6052ba31c221
+  veredicto: respaldada
+  motivo: 'p. 348 (lecturas del cap. 8): Deville y Särndal (1992), entre otros, tratan los ajustes por no respuesta
+    «under the unifying umbrella of calibration».'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 348
+    pagina: 348
+    hash_pasaje: 383dce569beac94e
+- id: c7-m7-01
+  tipo: atribucion
+  afirmacion: Lohr (2022) describe el diseño, los pesos y los efectos de diseño de NHANES (§7.5) y presenta SYC
+    en el ejemplo 9.4.
+  hash_texto: a327c7311a4a7111
+  veredicto: respaldada
+  motivo: '§7.5: diseño de NHANES (p. 289), pesos en tres pasos (p. 290) y efecto de diseño, el 5,7 de la proporción
+    con IMC > 30 (p. 291); SYC es el ejemplo 9.4 (p. 365). Se añadió «los efectos de diseño» para que la remisión
+    del simulador del M2 tenga dónde apoyarse.'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7 (tandas A y B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §7.5; ejemplo 9.4
+    pagina: 289
+    hash_pasaje: 86f5dfb2b2ebc626
+  - clave: lohr2022sampling
+    loc: §7.5; ejemplo 9.4
+    pagina: 290
+    hash_pasaje: 37a5e4863cb26643
+  - clave: lohr2022sampling
+    loc: §7.5; ejemplo 9.4
+    pagina: 291
+    hash_pasaje: dee6dee6d993c739
+  - clave: lohr2022sampling
+    loc: §7.5; ejemplo 9.4
+    pagina: 365
+    hash_pasaje: 4f3163642afdc725
+- id: c7-m8-01
+  tipo: atribucion
+  afirmacion: Lohr (2022) presenta el deff como la precisión que el diseño gana o pierde frente al MAS (§7.4, ejemplo
+    7.7) y muestra en el ejemplo 7.6 qué pasa si se ignoran los pesos.
+  hash_texto: 7537a884165f0a6b
+  veredicto: respaldada
+  motivo: 'p. 286: el deff mide la precisión ganada o perdida frente al MAS; ejemplo 7.7 (p. 287): 5,89; ejemplo
+    7.6 (p. 285, §7.3): estimaciones con y sin pesos. Primera lectura: con matiz (la §7.5 solo advierte en una línea
+    que ignorar los pesos sesga); el localizador pasó al ejemplo 7.6 y se releyó.'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7 (tandas A y B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §7.4; ejemplo 7.7; ejemplo 7.6
+    pagina: 286
+    hash_pasaje: 7f7a64eff0b63035
+  - clave: lohr2022sampling
+    loc: §7.4; ejemplo 7.7; ejemplo 7.6
+    pagina: 287
+    hash_pasaje: e0208a701b867c41
+  - clave: lohr2022sampling
+    loc: §7.4; ejemplo 7.7; ejemplo 7.6
+    pagina: 285
+    hash_pasaje: 43ebb63c2e0daacf
+  - clave: lohr2022sampling
+    loc: §7.4; ejemplo 7.7; ejemplo 7.6
+    pagina: 285
+    hash_pasaje: 59a15c5f3240dd1f
+- id: c7-m8-02
+  tipo: atribucion
+  afirmacion: Del recorte de los pesos grandes, Lohr (2022) solo dice que se hace (truncar o suavizar) y que sesga
+    aunque puede reducir el error cuadrático medio (p. 277), y en las lecturas del cap. 7 remite a otros trabajos
+    (p. 302).
+  hash_texto: 8d7219aa7db792ec
+  veredicto: respaldada
+  motivo: 'p. 277: los pesos muy grandes se truncan o suavizan, lo que sesga pero puede reducir el ECM; p. 302:
+    remite a Beaumont (2008) y a Santacatterina y Bottai (2018). El texto anterior («solo remite a otros trabajos»,
+    y antes «§7.2.1, sobre el recorte») era falso; corregido y releído.'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7 (tandas A y B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 277; p. 302
+    pagina: 277
+    hash_pasaje: bac002bc0f5b13a6
+  - clave: lohr2022sampling
+    loc: p. 277; p. 302
+    pagina: 277
+    hash_pasaje: 3df85c1e9ffa9e30
+  - clave: lohr2022sampling
+    loc: p. 277; p. 302
+    pagina: 302
+    hash_pasaje: b4b86a2c81cb8bc8
+- id: c7-m9-01
+  tipo: atribucion
+  afirmacion: Lohr (2022) trata el sesgo de selección (§1.3), el error de medición (§1.4), el diseño del cuestionario
+    (§1.5) y la no respuesta (cap. 8).
+  hash_texto: 6f306d75114caeff
+  veredicto: respaldada
+  motivo: §1.3 sesgo de selección (p. 6), §1.4 error de medición (p. 10), §1.5 diseño del cuestionario (p. 13) y
+    cap. 8, no respuesta (p. 311).
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §1.3; §1.4; §1.5; cap. 8
+    pagina: 6
+    hash_pasaje: a46b8e8cb323ecc6
+  - clave: lohr2022sampling
+    loc: §1.3; §1.4; §1.5; cap. 8
+    pagina: 10
+    hash_pasaje: ee3ecdc7c40094e1
+  - clave: lohr2022sampling
+    loc: §1.3; §1.4; §1.5; cap. 8
+    pagina: 13
+    hash_pasaje: a730763c1c96f62d
+  - clave: lohr2022sampling
+    loc: §1.3; §1.4; §1.5; cap. 8
+    pagina: 311
+    hash_pasaje: 528752b2481c4210
+- id: c7-m9-02
+  tipo: historica
+  afirmacion: Según Lohr (2022, p. 22), Groves et al. tratan los aspectos estadísticos y no estadísticos de las
+    encuestas, con ejemplos de encuestas grandes; Lohr fecha la obra en 2011.
+  hash_texto: eba1ee39f7c80f1a
+  veredicto: respaldada
+  motivo: 'p. 22: «Groves et al. (2011) discuss statistical and non-statistical issues in survey sampling, with
+    examples from large-scale surveys»; Lohr la fecha en 2011 (p. 608), el catálogo del curso en 2009 (Wiley, julio
+    de 2009, para el ISBN de la ficha). La frase lo dice.'
+  redactado_por: sesión maestra, migración de citas del cap. 7 (T7.168)
+  verificado_por: lector FU de la migración del cap. 7 (tandas A y B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 22
+    pagina: 22
+    hash_pasaje: 8f0101a3399e7fae

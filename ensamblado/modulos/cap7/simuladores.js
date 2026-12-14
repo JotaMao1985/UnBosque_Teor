@@ -524,7 +524,7 @@
         pie: 'NHANES tiene el doble de observaciones y, para su variable, un deff menor, así que ' +
           'gana en tamaño efectivo (759 contra 221). Ojo: el deff es de cada estadístico, no de la ' +
           'encuesta; en la misma NHANES, el de la proporción de adultos con IMC mayor que 30 es 5,7 ' +
-          '(Lohr, §7.5). SYC tiene 845 grados de libertad nominales frente a 15, pero como casi toda ' +
+          '(es la cifra que da Lohr para NHANES; la cita está en el módulo 7). SYC tiene 845 grados de libertad nominales frente a 15, pero como casi toda ' +
           'su varianza la ponen 39 centros, sus gl efectivos son unos 19. No hay una "mejor": hay ' +
           'dos estructuras, y cada una condiciona qué análisis es defendible.'
       };

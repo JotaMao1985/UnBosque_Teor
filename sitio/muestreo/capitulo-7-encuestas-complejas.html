@@ -3770,28 +3770,26 @@
       <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
         <i class="fas fa-book-open" aria-hidden="true"></i> Referencias Bibliográficas
       </h3>
+      <!--PIE-REFERENCIAS:inicio-->
       <ul class="space-y-3 text-white/90 text-sm">
-        <li class="flex items-start gap-2">
+        <li id="pie-gutierrez2016estrategias" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Lohr, S.L. (2022). <em class="text-gold">Sampling: Design and Analysis</em> (3rd ed.). Chapman and Hall/CRC. <strong>Texto guía del curso.</strong></span>
+          <span class="min-w-0">Gutiérrez, H. A. (2016). <em class="text-gold">Estrategias de muestreo: diseño de encuestas y estimación de parámetros</em> (2.ª ed.). Ediciones de la U. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://psirusteam.github.io/EstrategiasDeMuestreo/">https://psirusteam.github.io/EstrategiasDeMuestreo/</a></span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-lohr2022sampling" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Gutiérrez, H.A. <em class="text-gold">Estrategias de Muestreo: diseño de encuestas y estimación de parámetros</em>. Acceso abierto: <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" class="underline text-gold" target="_blank" rel="noopener">psirusteam.github.io/EstrategiasDeMuestreo</a>.</span>
+          <span class="min-w-0">Lohr, S. L. (2022). <em class="text-gold">Sampling: Design and Analysis</em> (3.ª ed.). Chapman and Hall/CRC. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://doi.org/10.1201/9780429298899">https://doi.org/10.1201/9780429298899</a></span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-lumley2010complex" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Särndal, C.E., Swensson, B., &amp; Wretman, J. (1992). <em class="text-gold">Model Assisted Survey Sampling</em>. Springer.</span>
+          <span class="min-w-0">Lumley, T. (2010). <em class="text-gold">Complex Surveys: A Guide to Analysis Using R</em> (1.ª ed.). Wiley. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://doi.org/10.1002/9780470580066">https://doi.org/10.1002/9780470580066</a></span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-sarndal1992model" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Cochran, W.G. (1977). <em class="text-gold">Sampling Techniques</em> (3rd ed.). John Wiley &amp; Sons.</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Lumley, T. <em class="text-gold">survey: Analysis of Complex Survey Samples</em> (paquete de R). <a href="https://cran.r-project.org/package=survey" class="underline text-gold" target="_blank" rel="noopener">cran.r-project.org/package=survey</a>.</span>
+          <span class="min-w-0">Särndal, C.-E., Swensson, B., y Wretman, J. (1992). <em class="text-gold">Model Assisted Survey Sampling</em>. Springer New York. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://doi.org/10.1007/978-1-4612-4378-6">https://doi.org/10.1007/978-1-4612-4378-6</a></span>
         </li>
       </ul>
+      <!--PIE-REFERENCIAS:fin-->
       <div class="mt-6 pt-6 border-t border-white/20 text-center">
         <p class="text-white font-medium" style="text-align:center;">Diseñado por <span class="text-gold">Javier
             Mauricio Sierra</span></p>
@@ -3846,8 +3844,8 @@
         <p style="margin-bottom:0;"><strong>SYC</strong> (<em>Survey of Youth in Custody</em>, 1987): jóvenes
           en centros estatales de detención. Los 206 centros del marco se dividieron en 16 estratos según su
           número de residentes. En los estratos 1 a 5 se sortean centros, y esos centros son las UPM; cada uno
-          de los estratos 6 a 16 es un centro grande, incluido con certeza, y ahí las UPM son sus jóvenes. Lohr
-          la analiza en el capítulo 9 (Ej. 9.4). Su estructura es <em>opuesta</em> a la de NHANES en el número
+          de los estratos 6 a 16 es un centro grande, incluido con certeza, y ahí las UPM son sus jóvenes. <span data-afirma="c7-m1-01">Lohr
+          la presenta en el capítulo 9 <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 9.4"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 9.4)</a></cite>.</span> Su estructura es <em>opuesta</em> a la de NHANES en el número
           de UPM por estrato — una diferencia que en el módulo 5 decidirá qué métodos se pueden usar.</p>
       </div>
 
@@ -3885,7 +3883,7 @@ range(table(unique(sy[, c("stratum","psu")])$stratum))
 # para estimar varianza, y la condicion que exige el metodo BRR (modulo 5).
 # SYC tiene de 7 a 154 PSU por estrato, pero no todas son centros: en los
 # estratos 1-5 las PSU son centros (39), y cada estrato 6-16 es un centro grande
-# incluido con certeza cuyas PSU son sus jovenes (822; Lohr, Ej. 9.4).
+# incluido con certeza cuyas PSU son sus jovenes (822).
 #&gt;         encuesta    n estratos psu    w_min    w_max    suma_w
 #&gt; 1 NHANES adultos 5406       15  30 5157.019 242386.7 231785870
 #&gt; 2            SYC 2621       16 861    5.000     50.0     25012
@@ -3963,9 +3961,11 @@ c(t_nhanes = qt(0.975, degf(dis_nh)), t_syc = qt(0.975, degf(dis_sy)),
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §7.1: las piezas de un diseño complejo; NHANES en §7.5 y SYC en §9.2.2 (Ej. 9.4).</li>
-          <li>Gutiérrez — cap. 10: estimadores de calibración, los pesos ajustados del módulo 6.</li>
-          <li>Lumley — <em>Complex Surveys: A Guide to Analysis Using R</em>, caps. 2–3.</li>
+          <li data-afirma="c7-m1-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.1; §7.5; ejemplo 9.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.1; §7.5; ejemplo 9.4)</a></cite> — las piezas de un diseño complejo,
+            NHANES y SYC.</li>
+          <li data-afirma="c7-m1-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 10" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 10)</a></cite> — los estimadores de calibración, de los que salen
+            los pesos ajustados del módulo 6.</li>
+          <li><cite class="cita" data-ref="lumley2010complex" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-lumley2010complex" title="Lumley, T. (2010). Complex Surveys: A Guide to Analysis Using R (1.ª ed.). Wiley. https://doi.org/10.1002/9780470580066">Lumley (2010)</a></cite> — el análisis de encuestas complejas con R.</li>
         </ul>
       </div>
     </div>
@@ -4052,16 +4052,17 @@ c(kish_nhanes = kish(nh_ad$wtmec2yr), kish_syc = kish(sy$finalwt))
         <h4>Efecto de diseño de Kish (solo por pesos)</h4>
         <p style="margin-bottom:0;">$$\text{deff}_{\text{Kish}} = 1 + \frac{s_w^2}{\bar{w}^2} \approx
         \frac{n \sum w_k^2}{\left(\sum w_k\right)^2}$$
-        Mide cuánta varianza extra cuesta que los pesos no sean iguales, <em>ignorando</em> la estructura del
+        <span data-afirma="c7-m2-01">Lohr cuenta que a veces se le llama <em>efecto de diseño por ponderación</em>, y
+        entre quienes lo usan cita a Kish <cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 7.12"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ec. 7.12)</a></cite>.</span> Mide cuánta varianza extra cuesta que los pesos no sean iguales, <em>ignorando</em> la estructura del
         diseño. En NHANES vale 1,89: la desigualdad de pesos, por sí sola, cuesta un 89 % de varianza. Es
         <strong>una</strong> de las tres fuentes, y se calcula sin mirar la variable: el módulo 3 mide las tres
         juntas sobre el IMC, da 7,12 y explica por qué allí los pesos cuestan algo menos.</p>
       </div>
 
       <div class="warning">
-        <p><strong>La suma de los pesos dice a cuántas personas representa la muestra.</strong> Los pesos del
-          examen de NHANES están calibrados a totales de la ACS, la gran encuesta de población de EE.UU. (Lohr,
-          §7.5): sobre el archivo entero suman 316 481 044, exactamente lo mismo que los de la entrevista,
+        <p><strong>La suma de los pesos dice a cuántas personas representa la muestra.</strong> <span data-afirma="c7-m2-02">Los pesos del
+          examen de NHANES están calibrados a totales de la ACS, la gran encuesta de población de EE.UU.
+          <cite class="cita" data-ref="lohr2022sampling" data-loc="§7.5"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, §7.5)</a></cite></span>: sobre el archivo entero suman 316 481 044, exactamente lo mismo que los de la entrevista,
           porque los dos se cuadraron con los mismos totales. Los adultos examinados suman 234 507 386, y los
           que además tienen un IMC válido, 231 785 870: esa cifra <em>estima</em> cuántos adultos de EE.UU.
           representa el subconjunto que se analiza. Si la suma de pesos se aleja mucho de un total conocido, hay
@@ -4072,8 +4073,9 @@ c(kish_nhanes = kish(nh_ad$wtmec2yr), kish_syc = kish(sy$finalwt))
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §7.2 y §7.5: construcción de pesos y su interpretación.</li>
-          <li>Gutiérrez — cap. 10, introducción: pesos de diseño frente a pesos calibrados.</li>
+          <li data-afirma="c7-m2-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.2; §7.5" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.2; §7.5)</a></cite> — cómo se construyen los pesos y cómo se leen.</li>
+          <li data-afirma="c7-m2-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 10" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 10)</a></cite> — los pesos de diseño frente a los pesos
+            calibrados.</li>
           <li>Este material — cap. 6, módulo 9: los pesos de dos etapas y el diseño autoponderado.</li>
         </ul>
       </div>
@@ -4239,7 +4241,9 @@ round(rbind(varianza = v, deff_acumulado = v / v[1]), 4)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §7.4: efecto de diseño y tamaño efectivo; Kish (1965) es la fuente original.</li>
+          <li data-afirma="c7-m3-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.4)</a></cite> — el efecto de diseño y el tamaño efectivo.</li>
+          <li data-afirma="c7-m3-02"><cite class="cita" data-ref="kish1965survey" data-via="lohr2022sampling" data-loc="p. 286" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Kish (1965, citado en Lohr, 2022, p. 286)</a></cite> — de él viene el nombre de
+            <em>efecto de diseño</em> (deff).</li>
           <li>Este material — cap. 2, módulo 9 (Definición 2.10, el deff frente al MAS), cap. 4, módulo 8
             (el deff del estratificado) y cap. 5, módulo 4 (ICC y deff).</li>
         </ul>
@@ -4382,7 +4386,8 @@ c(ee_svyratio = as.numeric(SE(r)),
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §9.1 (3.ª ed.): linealización; Särndal et al. §5.5 para el caso general.</li>
+          <li data-afirma="c7-m4-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§9.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §9.1)</a></cite> — la linealización.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-sarndal1992model" title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</a></cite> — el caso general.</li>
           <li>Este material — cap. 3, módulos 2 y 4 (la razón linealizada y el término que se desprecia), 9
             (dominios) y 12 (la mediana por Woodruff).</li>
         </ul>
@@ -4606,9 +4611,11 @@ table(jk_rep$replicates)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §9.3: jackknife, BRR y bootstrap para encuestas.</li>
-          <li>Lumley — <em>Complex Surveys</em>, cap. 2: <code>as.svrepdesign</code> y sus tipos.</li>
-          <li>Rao y Wu (1988): el bootstrap para muestras complejas que implementa <code>subbootstrap</code>.</li>
+          <li data-afirma="c7-m5-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§9.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §9.3)</a></cite> — jackknife, BRR y bootstrap para encuestas.</li>
+          <li><cite class="cita" data-ref="lumley2010complex" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-lumley2010complex" title="Lumley, T. (2010). Complex Surveys: A Guide to Analysis Using R (1.ª ed.). Wiley. https://doi.org/10.1002/9780470580066">Lumley (2010)</a></cite> — el análisis de encuestas complejas con R.</li>
+          <li><span data-afirma="c7-m5-02"><cite class="cita" data-ref="rao1988resampling" data-via="lohr2022sampling" data-loc="p. 376" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Rao y Wu (1988, citado en Lohr, 2022, p. 376)</a></cite> — el bootstrap reescalado
+            para muestras estratificadas de varias etapas.</span> La ayuda de <code>as.svrepdesign</code> dice que
+            <code>subbootstrap</code> es «Rao and Wu's (n-1) bootstrap».</li>
         </ul>
       </div>
     </div>
@@ -4796,9 +4803,12 @@ signif(max(abs(as.matrix(svytable(~sexo + edadg, dis_rak)) - A)) / total, 3)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Gutiérrez — §10.1–10.5: calibración, la fuente principal de este módulo.</li>
-          <li>Lohr — §8.6: post-estratificación y raking como ajuste por no respuesta.</li>
-          <li>Deville y Särndal (1992): el artículo que fundó la calibración moderna.</li>
+          <li data-afirma="c7-m6-01"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="cap. 10" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, cap. 10)</a></cite> — la calibración: la fuente principal de este
+            módulo.</li>
+          <li data-afirma="c7-m6-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§8.6" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §8.6)</a></cite> — la posestratificación y el raking, como ajustes por
+            no respuesta.</li>
+          <li data-afirma="c7-m6-03"><cite class="cita" data-ref="deville1992calibration" data-via="lohr2022sampling" data-loc="p. 348" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Deville y Särndal (1992, citado en Lohr, 2022, p. 348)</a></cite> — los ajustes por no
+            respuesta, bajo el marco común de la calibración.</li>
           <li>Este material — cap. 4, módulo 10 (la postestratificación como calibración) y cap. 3, módulos 6 y
             11 (la regresión con <code>calibrate()</code> y el GREG).</li>
         </ul>
@@ -4871,8 +4881,8 @@ signif(max(abs(as.matrix(svytable(~sexo + edadg, dis_rak)) - A)) / total, 3)
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §7.5: el diseño y los pesos de NHANES; SYC, en §9.2.2 (Ej. 9.4).</li>
-          <li>Lumley — <em>Complex Surveys</em>, cap. 3: NHANES como ejemplo recurrente.</li>
+          <li data-afirma="c7-m7-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.5; ejemplo 9.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.5; ejemplo 9.4)</a></cite> — el diseño, los pesos y los efectos de diseño de
+            NHANES, y SYC.</li>
         </ul>
       </div>
     </div>
@@ -4991,7 +5001,7 @@ print(f"deff teorico = 1 + (m-1)*rho = {1 + (Mi-1)*rho:.2f}")
         <p class="simulador-intro">La simulación del bloque usa ICC = 0,15 y conglomerados de 40. El deslizador
           mueve la ICC y el tamaño del conglomerado: la curva es la cobertura <em>teórica</em> del intervalo
           ingenuo, calculada con la aproximación normal y el deff de los conglomerados, $1 + (m-1)\rho$ —la
-          fórmula de Kish del capítulo 5, módulo 4, con $m$ en el papel de $\bar M$; no el deff por pesos del
+          aproximación del capítulo 5, módulo 4, con $m$ en el papel de $\bar M$; no el deff por pesos del
           módulo 2—. El punto naranja marca la configuración que eliges. Con ρ = 0,15 y m = 40, la de la
           simulación, la lectura añade lo que midió el bloque: la cobertura empírica (0,563 con 2 000 réplicas)
           y los anchos medios.</p>
@@ -5073,8 +5083,10 @@ data.frame(t(sapply(c(1, 0.999, 0.99, 0.975, 0.95, 0.90, 0.80), recorta)))
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §7.4 (Ej. 7.7): el deff como precio del diseño; §7.5, lo que pasa si se ignoran los
-            pesos; §7.2.1, sobre el recorte de los pesos grandes.</li>
+          <li data-afirma="c7-m8-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§7.4; ejemplo 7.7; ejemplo 7.6" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §7.4; ejemplo 7.7; ejemplo 7.6)</a></cite> — el deff, lo que gana o
+            pierde el diseño frente al MAS; y qué pasa si se ignoran los pesos.</li>
+          <li data-afirma="c7-m8-02">Del recorte de los pesos grandes, <cite class="cita" data-ref="lohr2022sampling" data-loc="p. 277; p. 302" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, p. 277; p. 302)</a></cite> solo dice
+            que se hace y que sesga, aunque puede reducir el error cuadrático medio, y remite a otros trabajos.</li>
           <li>Este material — cap. 5, módulo 3: el mismo error, medido sobre conglomerados de igual tamaño.</li>
         </ul>
       </div>
@@ -5294,9 +5306,10 @@ data.frame(t(sapply(c(1, 0.999, 0.99, 0.975, 0.95, 0.90, 0.80), recorta)))
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — cap. 1 (§1.3 a §1.5: sesgo de selección, error de medición y cuestionario) y cap. 8 (no
-            respuesta) cierran el ciclo.</li>
-          <li>Groves et al. — <em>Survey Methodology</em>: el ciclo completo, con el error total como hilo.</li>
+          <li data-afirma="c7-m9-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§1.3; §1.4; §1.5; cap. 8" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §1.3; §1.4; §1.5; cap. 8)</a></cite> — el sesgo de selección, el
+            error de medición, el cuestionario y la no respuesta cierran el ciclo.</li>
+          <li data-afirma="c7-m9-02"><cite class="cita" data-ref="groves2009survey" data-via="lohr2022sampling" data-loc="p. 22" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Groves et al. (2009, citado en Lohr, 2022, p. 22)</a></cite> — los aspectos estadísticos y
+            no estadísticos de las encuestas, con ejemplos de encuestas grandes. Allí aparece fechada en 2011.</li>
         </ul>
       </div>
     </div>
@@ -8407,7 +8420,7 @@ round(c(replicas = nrow(psus_sy), ee_a_mano = sqrt(v_sy),
         pie: 'NHANES tiene el doble de observaciones y, para su variable, un deff menor, así que ' +
           'gana en tamaño efectivo (759 contra 221). Ojo: el deff es de cada estadístico, no de la ' +
           'encuesta; en la misma NHANES, el de la proporción de adultos con IMC mayor que 30 es 5,7 ' +
-          '(Lohr, §7.5). SYC tiene 845 grados de libertad nominales frente a 15, pero como casi toda ' +
+          '(es la cifra que da Lohr para NHANES; la cita está en el módulo 7). SYC tiene 845 grados de libertad nominales frente a 15, pero como casi toda ' +
           'su varianza la ponen 39 centros, sus gl efectivos son unos 19. No hay una "mejor": hay ' +
           'dos estructuras, y cada una condiciona qué análisis es defendible.'
       };

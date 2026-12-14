@@ -32,7 +32,7 @@ range(table(unique(sy[, c("stratum","psu")])$stratum))
 # para estimar varianza, y la condicion que exige el metodo BRR (modulo 5).
 # SYC tiene de 7 a 154 PSU por estrato, pero no todas son centros: en los
 # estratos 1-5 las PSU son centros (39), y cada estrato 6-16 es un centro grande
-# incluido con certeza cuyas PSU son sus jovenes (822; Lohr, Ej. 9.4).
+# incluido con certeza cuyas PSU son sus jovenes (822).
 #>         encuesta    n estratos psu    w_min    w_max    suma_w
 #> 1 NHANES adultos 5406       15  30 5157.019 242386.7 231785870
 #> 2            SYC 2621       16 861    5.000     50.0     25012
