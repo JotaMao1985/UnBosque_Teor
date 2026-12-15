@@ -10667,3 +10667,26 @@ Falta, opcional, refrescar el vault.
 
 Las dos frases, respaldadas por un lector FU (6 pasajes). Fuera quedan el índice de ejemplos de Lohr y el «deff de
 Kish» de los caps. 7 y 8. **Publicado:** `main` `3c6fa74..8206cd3`; `gh-pages` `791d73f..efceaa1`, cap. 5 idéntico en vivo.
+
+### T7.168 — Las citas del capítulo 7, al sistema verificado (hecha y publicada, 2026-12-14)
+
+Javier, el 13 dic: «Sí, en ese orden». Primero el índice de Lohr, luego los caps. 7, 8 y 6, y al final el laboratorio y la portada. Plan y bitácora en `PLAN_Cap7_Citas.md`, fuera de git.
+
+**Antes, el índice de Lohr 2022** (commit `a6b738c`, en main, sin cambios en el sitio). Con `indexa_epub@3`, cada ejemplo termina en su ■ (178 de 180) y un `</span>` ya no vacía la pila. Prueba nueva: `pruebas/prueba_indexa_epub.py`.
+
+**Migración.** 23 citas sobre 20 afirmaciones (`contraste/cap7.yml`), con el pie generado (Gutiérrez, Lohr, Lumley y Särndal). La fila del cap. 7 de la línea base queda vacía. Kish, Rao y Wu, Deville y Särndal y Groves et al. van de segunda mano, vía Lohr. Dos lectores FU leyeron las 20 y un tercero releyó las 6 corregidas: 20 respaldadas y 57 pasajes grabados.
+
+Errores que cazó la lectura:
+- M8: «del recorte, Lohr solo remite a otros trabajos» era falso, porque la p. 277 sí lo menciona (truncar o suavizar sesga, pero puede bajar el ECM). Antes decía «§7.2.1, sobre el recorte», que tampoco era cierto.
+- M8: lo que pasa si se ignoran los pesos está en el ejemplo 7.6 (p. 285), no en la §7.5.
+- M2: el «weighting design effect» es «sometimes called» y Lohr cita a Kish (1992) y a Gabler et al. (1999); ya no se dice que «se lo atribuye».
+- M9: Lohr fecha a Groves et al. en 2011 y el catálogo en 2009 (Wiley, julio de 2009). La página lo dice.
+
+**Además:**
+- Groves et al., *Survey Methodology*, 2.ª ed., dada de alta en Zotero (R9MVL4MK), con sus seis autores en `enmiendas.yml`.
+- `_fuentes.guarda_paginas` solo reescribe las páginas que cambian. Las 1056 copias de conflicto de iCloud se cotejaron con cmp y fueron a la papelera.
+- «La fórmula de Kish del capítulo 5» pasó a «la aproximación del capítulo 5, módulo 4».
+
+**Publicado.** `main` `a6b738c..4e6f2ea` y `gh-pages` `efceaa1..5a9e689`, ambos el 14 dic. La página en vivo ya trae las citas nuevas.
+
+**Pendiente:** el cap. 8, con el «deff de Kish» y la ecuación de la identidad de Meng; después el cap. 6, el laboratorio πPT y la portada. Falta, opcional, refrescar el vault.
