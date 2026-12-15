@@ -691,25 +691,24 @@
       titulo: 'Glosario de notación · no respuesta, ponderación e imputación',
       nota: 'Lohr escribe la no respuesta en términos de <em>respondientes</em> y <em>no respondientes</em>: ' +
         'el conjunto de respondientes es una segunda muestra, con su propio diseño desconocido, dentro de ' +
-        'la muestra que sí se eligió. Los guiones de la columna de Gutiérrez no son un olvido: su libro ' +
-        'no desarrolla la no respuesta ni la imputación con notación propia —las menciona al pasar en el ' +
-        'capítulo de muestreo en dos fases—, y sus símbolos $\\delta_k$ y $q_k$ significan aquí otra cosa ' +
+        'la muestra que sí se eligió. Gutiérrez la trata como una segunda fase de muestreo, con $\\theta_k$ para la ' +
+        'probabilidad de responder; la imputación solo la menciona, y de ahí los guiones de su columna. Sus símbolos $\\delta_k$ y $q_k$ significan aquí otra cosa ' +
         '(las variables dummy de post-estrato y las ponderaciones de la distancia de calibración). ' +
         'Las reglas de Rubin tampoco aparecen con fórmula en ninguno de los dos libros: la notación de ' +
         'esas tres filas es la de este material.',
       filas: [
         { concepto: 'Indicador de respuesta', aqui: 'R_k', lohr: 'R_i', gutierrez: '—', r: 'is.na(y)' },
-        { concepto: 'Propensión a responder', aqui: '\\phi_k', lohr: '\\phi_i', gutierrez: '—',
+        { concepto: 'Propensión a responder', aqui: '\\phi_k', lohr: '\\phi_i', gutierrez: '\\theta_k',
           r: 'glm(R ~ x, family = binomial)' },
         { concepto: 'Tasa de respuesta', aqui: 'R', lohr: 'N_R/N', gutierrez: '—', r: 'mean(R)' },
-        { concepto: 'Media de los respondientes', aqui: '\\bar y_R', lohr: '\\bar y_R', gutierrez: '\\bar y_r',
+        { concepto: 'Media de los respondientes', aqui: '\\bar y_R', lohr: '\\bar y_R', gutierrez: '—',
           r: 'mean(y, na.rm = TRUE)' },
         { concepto: 'Clase de ajuste', aqui: 'c', lohr: '\\text{weighting class}', gutierrez: 'U_g',
           r: 'cut(x, cortes)' },
         { concepto: 'Peso de diseño', aqui: 'd_k = 1/\\pi_k', lohr: '1/\\pi_i', gutierrez: 'd_k',
           r: 'weights(design)' },
-        { concepto: 'Peso ajustado por no respuesta', aqui: 'w_k = d_k/\\hat\\phi_c', lohr: 'w_i',
-          gutierrez: '—', r: 'd / phi[clase]' },
+        { concepto: 'Peso ajustado por no respuesta', aqui: 'w_k = d_k/\\hat\\phi_c', lohr: '\\tilde w_i',
+          gutierrez: '1/(\\pi_k\\hat\\theta_k)', r: 'd / phi[clase]' },
         { concepto: 'Peso calibrado', aqui: 'w_k^{\\text{cal}}', lohr: 'w_i^{*}', gutierrez: 'w_k',
           r: 'postStratify(), rake(), calibrate()' },
         { concepto: 'Sesgo de no respuesta', aqui: '(1-R)(\\bar y_R - \\bar y_{NR})',
@@ -889,7 +888,7 @@
           { texto: 'La segunda tiene mejor calidad porque un R-indicator más bajo indica más variabilidad y por tanto más información.', correcta: false,
             retro: 'Va al revés: el R-indicator vale 1 en el mejor caso (todos responden con la misma probabilidad) y baja hacia 0 en el peor. Más variabilidad de la propensión es más riesgo, no más información.' },
           { texto: 'No se puede decir nada sin conocer la variable de interés.', correcta: false,
-            retro: 'Es cierto que el sesgo depende también de $y$ — por eso el R-indicator es un indicador de riesgo y no una medida de sesgo. Pero sí se puede decir algo: con $R(\\hat\\phi) = 0{,}95$ el sesgo está acotado por un número pequeño sea cual sea $y$.' }
+            retro: 'Es cierto que el sesgo depende también de $y$ — por eso el R-indicator es un indicador de riesgo y no una medida de sesgo. Pero sí se puede decir algo: si las propensiones están bien estimadas, con $R(\\hat\\phi) = 0{,}95$ el sesgo está acotado por un número pequeño sea cual sea $y$.' }
         ]
       }
     ];

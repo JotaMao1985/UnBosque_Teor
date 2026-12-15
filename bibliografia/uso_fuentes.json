@@ -1,8 +1,19 @@
 {
   "norma": 1,
   "curso": 20939,
-  "generado": "2026-12-14",
+  "generado": "2026-12-15",
   "obras": {
+    "aapor2016standard": {
+      "rol": "primaria",
+      "ejemplar": false,
+      "edicion_comprobada": null,
+      "capitulos": [
+        8
+      ],
+      "citas": 2,
+      "afirmaciones": {},
+      "sin_marcar": 0
+    },
     "arnold1991intraclutch": {
       "rol": "primaria",
       "ejemplar": false,
@@ -43,9 +54,9 @@
       "capitulos": [
         8
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "cochran1977sampling": {
       "rol": "basica",
@@ -124,18 +135,19 @@
       "capitulos": [
         8
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "groves2009survey": {
       "rol": "complementaria",
       "ejemplar": false,
       "edicion_comprobada": null,
       "capitulos": [
-        7
+        7,
+        8
       ],
-      "citas": 1,
+      "citas": 2,
       "afirmaciones": {},
       "sin_marcar": 0
     },
@@ -153,11 +165,11 @@
         7,
         8
       ],
-      "citas": 39,
+      "citas": 41,
       "afirmaciones": {
-        "respaldada": 34
+        "respaldada": 35
       },
-      "sin_marcar": 24
+      "sin_marcar": 23
     },
     "gutierrez2020teachingsampling": {
       "rol": "datos",
@@ -177,9 +189,9 @@
       "capitulos": [
         8
       ],
-      "citas": 0,
+      "citas": 2,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "heck201865": {
       "rol": "primaria",
@@ -223,9 +235,9 @@
       "capitulos": [
         8
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "kish1965survey": {
       "rol": "complementaria",
@@ -290,9 +302,9 @@
       "capitulos": [
         8
       ],
-      "citas": 0,
+      "citas": 3,
       "afirmaciones": {},
-      "sin_marcar": 2
+      "sin_marcar": 0
     },
     "lohr1999sampling": {
       "rol": "complementaria",
@@ -322,12 +334,12 @@
         7,
         8
       ],
-      "citas": 141,
+      "citas": 152,
       "afirmaciones": {
-        "respaldada": 138,
+        "respaldada": 158,
         "con-matiz": 2
       },
-      "sin_marcar": 46
+      "sin_marcar": 37
     },
     "lumley2004analysis": {
       "rol": "datos",
@@ -363,9 +375,9 @@
         1,
         8
       ],
-      "citas": 1,
+      "citas": 4,
       "afirmaciones": {},
-      "sin_marcar": 2
+      "sin_marcar": 0
     },
     "neyman1934two": {
       "rol": "primaria",
@@ -418,9 +430,9 @@
       "capitulos": [
         8
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "sarndal1992model": {
       "rol": "basica",
@@ -438,6 +450,17 @@
       "citas": 9,
       "afirmaciones": {},
       "sin_marcar": 4
+    },
+    "schouten2009indicators": {
+      "rol": "primaria",
+      "ejemplar": false,
+      "edicion_comprobada": null,
+      "capitulos": [
+        8
+      ],
+      "citas": 2,
+      "afirmaciones": {},
+      "sin_marcar": 0
     },
     "siniff1964aerial": {
       "rol": "primaria",
@@ -484,9 +507,9 @@
       "capitulos": [
         8
       ],
-      "citas": 0,
+      "citas": 2,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     }
   }
 }

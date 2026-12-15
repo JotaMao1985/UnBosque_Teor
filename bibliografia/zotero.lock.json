@@ -2,6 +2,13 @@
   "coleccion": "Docencia/20939 Muestreo Estadístico",
   "coleccion_clave": "8593NSUW",
   "obras": {
+    "aapor2016standard": {
+      "adjuntos": [],
+      "etiquetas": [],
+      "rol": "primaria",
+      "tipo": "book",
+      "zotero": "4I22NJKX"
+    },
     "arnold1991intraclutch": {
       "adjuntos": [],
       "etiquetas": [],
@@ -303,6 +310,13 @@
       "rol": "basica",
       "tipo": "book",
       "zotero": "CC6ERYNH"
+    },
+    "schouten2009indicators": {
+      "adjuntos": [],
+      "etiquetas": [],
+      "rol": "primaria",
+      "tipo": "journalArticle",
+      "zotero": "PBANZGHL"
     },
     "siniff1964aerial": {
       "adjuntos": [],

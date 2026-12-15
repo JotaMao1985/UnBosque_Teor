@@ -1,0 +1,414 @@
+# Registro de contraste del capítulo 8 (no respuesta y ponderación).
+# Qué es cada campo: precalculo/_contraste.py. Lo valida precalculo/verifica_citas.py.
+#
+# MIGRACIÓN (2026-12-14, T7.169, plan PLAN_Cap8_Citas.md). Las citas del capítulo eran texto escrito a mano.
+# Las que llevan localizador tienen aquí su afirmación. Little y Rubin, Meng, Hansen y Hurwitz, Zhang et al.,
+# Rubin (1987), Groves (2006), Groves et al., Schouten et al. y AAPOR se citan de segunda mano por Lohr (2022);
+# donde solo se recomiendan, van como lectura, sin localizador ni entrada.
+# Fase 2 (14 dic): dos lectores FU leyeron las 21; 2 salieron con matiz (más 2 retoques), se corrigieron y las
+# releyó otro lector. Quedan respaldadas.
+afirmaciones:
+- id: c8-m1-01
+  tipo: atribucion
+  afirmacion: Lohr (2022, pp. 321 y 323) distingue tres tipos de datos faltantes, MCAR, MAR y NMAR («not missing
+    at random»), con la clasificación de Little y Rubin (2019).
+  hash_texto: 54caba25c824d943
+  veredicto: respaldada
+  motivo: La p. 321 anuncia tres tipos de datos faltantes con la clasificación de Little y Rubin (2019); MCAR está
+    en la p. 321, MAR en la 322 y NMAR en la 323. «MNAR» es la sigla del material.
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 321; p. 323
+    pagina: 321
+    hash_pasaje: 6d709929beca73ad
+  - clave: lohr2022sampling
+    loc: p. 321; p. 323
+    pagina: 323
+    hash_pasaje: 4b561435550f67c0
+- id: c8-m1-02
+  tipo: atribucion
+  afirmacion: Lohr (2022) trata los efectos de la no respuesta en la §8.1 y sus mecanismos en la §8.4.
+  hash_texto: aba4208e486f30e2
+  veredicto: respaldada
+  motivo: §8.1 (p. 312) trata los efectos de la no respuesta; §8.4 (p. 320), las propensiones y los mecanismos.
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §8.1; §8.4
+    pagina: 312
+    hash_pasaje: a9e2bb65370cf81a
+  - clave: lohr2022sampling
+    loc: §8.1; §8.4
+    pagina: 320
+    hash_pasaje: b75e9c4056d1e8bf
+- id: c8-m2-01
+  tipo: atribucion
+  afirmacion: Lohr (2022, §8.1) llama N_R y N_M («M for missing») al número de respondientes y de no respondientes
+    de la población.
+  hash_texto: 34224c0716d637cb
+  veredicto: respaldada
+  motivo: 'P. 313 (§8.1): N_R respondientes y N_M no respondientes, con la M de «missing». La fórmula del sesgo
+    es la misma; en Lohr, aproximada, porque la escribe para el estimador.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A y relector de las corregidas (Sonnet, contexto limpio);
+    los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §8.1
+    pagina: 313
+    hash_pasaje: 7f40646f3eb2ec0e
+  - clave: lohr2022sampling
+    loc: §8.1
+    pagina: 313
+    hash_pasaje: b2ae3ec4cf198970
+- id: c8-m2-02
+  tipo: historica
+  afirmacion: 'Hansen y Hurwitz (1946), según Lohr (2022, p. 319), propusieron el muestreo en dos fases para la
+    no respuesta: se toma una submuestra de los no respondientes y se combinan las medias de las dos partes, cada
+    una con su peso.'
+  hash_texto: 9eb79b93209fb5e7
+  veredicto: respaldada
+  motivo: 'P. 319: lo atribuye a Hansen y Hurwitz (1946). Los estimadores son insesgados si responde toda la submuestra,
+    condición que la página dice.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A y relector de las corregidas (Sonnet, contexto limpio);
+    los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 319
+    pagina: 319
+    hash_pasaje: e459a92c803ffad8
+  - clave: lohr2022sampling
+    loc: p. 319
+    pagina: 319
+    hash_pasaje: 08865fe2177bc4c0
+- id: c8-m2-03
+  tipo: dato
+  afirmacion: El ejercicio 15.8 de Lohr (2022) da 1 286 511 papeletas para Landon y 966 352 para Roosevelt en el
+    sondeo del Literary Digest.
+  hash_texto: 9f7871f2d74c7d6d
+  veredicto: respaldada
+  motivo: 'Ejercicio 15.8, p. 547: 966 352 papeletas para Roosevelt y 1 286 511 para Landon. El otro recuento sale
+    en el título de la referencia Literary Digest (1936a), p. 618.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejercicio 15.8
+    pagina: 547
+    hash_pasaje: bc3b613b39e0e3de
+- id: c8-m2-04
+  tipo: atribucion
+  afirmacion: Lohr (2022, p. 528) usa el marco de Meng (2018) y escribe el error de la media como producto de tres
+    factores en la ecuación (15.3).
+  hash_texto: 5d89b93a1726e2d3
+  veredicto: respaldada
+  motivo: 'P. 528: con el marco de Meng (2018), el error de la media es un producto de tres factores, ec. (15.3).
+    Con S_y y N−1 o con σ_y y N el producto es el mismo (comprobado por álgebra y con números).'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 528
+    pagina: 528
+    hash_pasaje: 6bbbecf069bedb48
+  - clave: lohr2022sampling
+    loc: p. 528
+    pagina: 528
+    hash_pasaje: dc6ca2a4f39ae50a
+- id: c8-m2-05
+  tipo: atribucion
+  afirmacion: Lohr (2022) trata el sesgo de no respuesta en la §8.1, el muestreo en dos fases en la §8.3 y el Literary
+    Digest en el ejercicio 15.8.
+  hash_texto: c4c7744ea5abed64
+  veredicto: respaldada
+  motivo: §8.1 (p. 313), el sesgo; §8.3 (p. 319), el muestreo en dos fases; ejercicio 15.8 (p. 547), el Literary
+    Digest.
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §8.1; §8.3; ejercicio 15.8
+    pagina: 313
+    hash_pasaje: 8968a84e4bf538aa
+  - clave: lohr2022sampling
+    loc: §8.1; §8.3; ejercicio 15.8
+    pagina: 319
+    hash_pasaje: 5b6f25109f53e625
+  - clave: lohr2022sampling
+    loc: §8.1; §8.3; ejercicio 15.8
+    pagina: 547
+    hash_pasaje: 0067e53d379b4d4b
+- id: c8-m3-01
+  tipo: atribucion
+  afirmacion: Lohr (2022, §8.5) presenta el ajuste de pesos por clases y el supuesto en que se apoya.
+  hash_texto: c63990aee92b6189
+  veredicto: respaldada
+  motivo: '§8.5: los ajustes por clases pasan los pesos de los no respondientes a los respondientes (p. 324) y suponen
+    que la probabilidad de responder depende solo de la clase.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §8.5
+    pagina: 324
+    hash_pasaje: a24c2a2e06c1b2f6
+  - clave: lohr2022sampling
+    loc: §8.5
+    pagina: 324
+    hash_pasaje: 36960a08793716f6
+- id: c8-m4-01
+  tipo: atribucion
+  afirmacion: 'Zhang et al. (2020), según Lohr (2022, p. 548), estudiaron a los respondientes profesionales: gente
+    que contesta muchas encuestas en línea, a menudo por dinero.'
+  hash_texto: 7f7cf29459c0fa0c
+  veredicto: respaldada
+  motivo: 'Ejercicio 15.9, p. 548: Zhang et al. (2020) estudiaron a quienes contestan muchas encuestas en línea,
+    a menudo por una remuneración.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 548
+    pagina: 548
+    hash_pasaje: 1d7e7f2762aca144
+- id: c8-m4-02
+  tipo: atribucion
+  afirmacion: Lohr (2022) trata la posestratificación en la §8.6, y sus ejercicios 15.9 y 15.10 usan los datos del
+    panel del módulo (profresp.csv y profrespacs.csv).
+  hash_texto: 51c4a17a272c4091
+  veredicto: respaldada
+  motivo: §8.6 (p. 329) es la post-estratificación; los ejercicios 15.9 y 15.10 (p. 548) usan profresp.csv y profrespacs.csv,
+    los archivos del módulo.
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §8.6; ejercicio 15.9; ejercicio 15.10
+    pagina: 329
+    hash_pasaje: 6bdcf31700348a3e
+  - clave: lohr2022sampling
+    loc: §8.6; ejercicio 15.9; ejercicio 15.10
+    pagina: 548
+    hash_pasaje: b34ae9bb722db805
+  - clave: lohr2022sampling
+    loc: §8.6; ejercicio 15.9; ejercicio 15.10
+    pagina: 548
+    hash_pasaje: 5a3cabb22bcac4f3
+- id: c8-m5-01
+  tipo: atribucion
+  afirmacion: Lohr (2022, §8.7) presenta los métodos de imputación e ilustra algunos con el conjunto de 20 personas
+    que usa el módulo (tabla 8.4).
+  hash_texto: a05b479d78784745
+  veredicto: respaldada
+  motivo: '§8.7, p. 335: la tabla 8.4 (20 personas) ilustra algunos de los métodos; la imputación múltiple (p. 339)
+    lleva otros datos. La primera lectura halló que «los métodos… con estas mismas 20 personas» decía de más, y
+    se corrigió.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B y relector de las corregidas (Sonnet, contexto limpio);
+    los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §8.7
+    pagina: 335
+    hash_pasaje: 705b3ba82b358b88
+- id: c8-m6-01
+  tipo: atribucion
+  afirmacion: Lohr (2022, §8.7.7) explica que la varianza estimada sale demasiado pequeña si los valores imputados
+    se tratan como observados.
+  hash_texto: 7f9b9ae3c2f7e0d4
+  veredicto: respaldada
+  motivo: '§8.7.7, p. 340: si los valores imputados se tratan como observados, las varianzas estimadas salen pequeñas.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §8.7.7
+    pagina: 340
+    hash_pasaje: c54004d1c8e2ae93
+- id: c8-m6-02
+  tipo: historica
+  afirmacion: Rubin (1987), según Lohr (2022, p. 339), introdujo la imputación múltiple.
+  hash_texto: 209b1a16d07ac34f
+  veredicto: respaldada
+  motivo: 'P. 339: la imputación múltiple la introdujo Rubin (1987). La p. 629 da el título del libro.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 339
+    pagina: 339
+    hash_pasaje: 572ccc824ece9fb5
+- id: c8-m7-01
+  tipo: definicion
+  afirmacion: Según la AAPOR (2016), citada en Lohr (2022, p. 341), la tasa RR1 divide las entrevistas completas
+    por las unidades de la muestra elegibles o de elegibilidad desconocida.
+  hash_texto: 2e15ca4774dc3ed8
+  veredicto: respaldada
+  motivo: 'P. 341: RR1 divide las entrevistas completas por las unidades elegibles o de elegibilidad desconocida.
+    Lohr la cita como AAPOR (2016b). Lo demás del párrafo se contrastó con las fórmulas RR1 a RR6 de la propia AAPOR
+    (9.ª ed.), que llama a RR1 la tasa mínima.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B y relector de las corregidas (Sonnet, contexto limpio);
+    los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 341
+    pagina: 341
+    hash_pasaje: 89a7e969874cd683
+- id: c8-m7-02
+  tipo: historica
+  afirmacion: Schouten et al. (2009), según Lohr (2022, p. 356), propusieron el R-indicator, que mide la variación
+    interna de las propensiones a responder, como complemento de la tasa de respuesta.
+  hash_texto: 8da196b4a9cbba73
+  veredicto: respaldada
+  motivo: 'Ejercicio 8.25, p. 356: Schouten et al. (2009) propusieron la variación interna de las propensiones como
+    medida de calidad; a continuación se define el R-indicator.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 356
+    pagina: 356
+    hash_pasaje: d31cee050c80ff1d
+- id: c8-m7-03
+  tipo: resultado
+  afirmacion: Con las propensiones verdaderas, R(φ)=1 implica que no hay sesgo de no respuesta; con las estimadas
+    puede valer 1 y haber sesgo (Lohr, 2022, p. 357).
+  hash_texto: 95f7b2dc92ff70bd
+  veredicto: respaldada
+  motivo: 'Ejercicio 8.25, p. 357: con R(φ)=1 no hay sesgo, pero puede haberlo si las propensiones se estiman con
+    un modelo.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B y relector de las corregidas (Sonnet, contexto limpio);
+    los pasajes se grabaron por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 357
+    pagina: 357
+    hash_pasaje: f1e8aa18b2d06374
+  - clave: lohr2022sampling
+    loc: p. 357
+    pagina: 357
+    hash_pasaje: 6b58ee3389c37459
+- id: c8-m7-04
+  tipo: atribucion
+  afirmacion: 'Groves (2006), según Lohr (2022, p. 563), revisó 30 estudios empíricos: el sesgo de no respuesta
+    existe, pero no está necesariamente correlacionado con la tasa de respuesta.'
+  hash_texto: d1174de14a945e26
+  veredicto: respaldada
+  motivo: 'P. 563: lo concluye Groves (2006) de una revisión de 30 estudios empíricos.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 563
+    pagina: 563
+    hash_pasaje: fe58e4f4d90cfeb5
+- id: c8-m8-01
+  tipo: atribucion
+  afirmacion: El capítulo 8 de Lohr (2022) trata la no respuesta desde el diseño de la encuesta (§8.2) hasta el
+    ajuste de los pesos y la imputación.
+  hash_texto: a61aded8664e113a
+  veredicto: respaldada
+  motivo: 'Cap. 8, p. 311: cuatro enfoques frente a la no respuesta, desde prevenirla con el diseño hasta ajustar
+    pesos e imputar.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 8
+    pagina: 311
+    hash_pasaje: e53fe3cc36c14d33
+  - clave: lohr2022sampling
+    loc: cap. 8
+    pagina: 311
+    hash_pasaje: a26793c512f86f3b
+- id: c8-m10-01
+  tipo: definicion
+  afirmacion: 'Lohr (2022, p. 558) define el error total de encuesta como la suma de cinco componentes: muestreo,
+    cobertura, no respuesta, medición y procesamiento.'
+  hash_texto: 004a31aef706a94d
+  veredicto: respaldada
+  motivo: 'P. 558: el error total es la suma de cinco fuentes, en el mismo orden que la página.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 558
+    pagina: 558
+    hash_pasaje: c9ea709a22f236ff
+  - clave: lohr2022sampling
+    loc: p. 558
+    pagina: 558
+    hash_pasaje: ce431d26cfabd778
+- id: c8-m10-02
+  tipo: atribucion
+  afirmacion: Groves et al., según Lohr (2022, p. 574), presentan métodos para mejorar la calidad de una encuesta
+    desde el diseño; Lohr fecha la obra en 2011.
+  hash_texto: ec1b0efa647b175f
+  veredicto: respaldada
+  motivo: 'P. 574: Groves et al. (2011), con otras dos obras, presenta métodos para mejorar la calidad desde el
+    diseño. El catálogo del curso fecha la 2.ª ed. en 2009, y la página avisa de la diferencia.'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: lohr2022sampling
+    loc: p. 574
+    pagina: 574
+    hash_pasaje: feb9f97e31b42dd9
+- id: c8-m11-01
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016, §12.5.2) trata la ausencia de respuesta como una segunda fase de muestreo y llama
+    θ_k a la probabilidad de responder.
+  hash_texto: c2873313c18433cb
+  veredicto: respaldada
+  motivo: '§12.5.2: la muestra es la primera fase y los respondientes la segunda, con probabilidad θ_k. Gutiérrez
+    lo expone a partir de Brewer (2002) y de Särndal y Lundström (2004).'
+  redactado_por: sesión maestra, migración de citas del cap. 8 (T7.169)
+  verificado_por: lector FU de la migración del cap. 8, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-14
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §12.5.2
+    instantanea: cap12
+    hash_pasaje: 31482ef1b02f4b2f

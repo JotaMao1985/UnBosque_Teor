@@ -64,8 +64,9 @@
       <h3>Tres mecanismos, no tres nombres</h3>
 
       <p>Que falten datos no basta para que haya sesgo. Lo que importa es <strong>de qué depende</strong> la
-        probabilidad de responder. Rubin (1976) le puso nombre a los tres casos, y la diferencia entre ellos
-        no es filosófica: decide si el problema tiene arreglo.</p>
+        probabilidad de responder. <span data-afirma="c8-m1-01">Con la clasificación de
+        <cite class="cita" data-ref="little2019statistical" data-loc="p. 321; p. 323" data-via="lohr2022sampling" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Little y Rubin (2019, citado en Lohr, 2022, p. 321; p. 323)</a></cite> hay tres casos; el libro llama NMAR (<em>not missing at random</em>) a
+        lo que aquí es MNAR.</span> La diferencia entre ellos no es filosófica: decide si el problema tiene arreglo.</p>
 
       <div class="definition">
         <h4><i class="fas fa-book mr-2" aria-hidden="true"></i>MCAR, MAR y MNAR</h4>
@@ -136,9 +137,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §8.1 y §8.4: efectos de la no respuesta y los mecanismos.</li>
-          <li>Little y Rubin — <em>Statistical Analysis with Missing Data</em>, cap. 1: la formalización
-            original de MCAR / MAR / MNAR.</li>
+          <li data-afirma="c8-m1-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§8.1; §8.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §8.1; §8.4)</a></cite> — los efectos de la no respuesta y los mecanismos.</li>
+          <li><cite class="cita" data-ref="little2019statistical" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-little2019statistical" title="Little, R., y Rubin, D. (2019). Statistical Analysis with Missing Data (3.ª ed.). Wiley. https://doi.org/10.1002/9781119482260">Little y Rubin (2019)</a></cite> — los datos faltantes, a fondo.</li>
           <li>Este material — cap. 1, módulo 4: el sesgo de selección, del que la no respuesta es un caso.</li>
         </ul>
       </div>
@@ -191,8 +191,9 @@
 
       <div class="definition">
         <h4><i class="fas fa-book mr-2" aria-hidden="true"></i>El sesgo de no respuesta</h4>
-        <p>Es la fórmula del capítulo 1, módulo 4, que allí se escribía con $r$ y $\bar y_M$; aquí se usa la
-          notación de Lohr. Partiendo la población en respondientes ($M_R$ unidades, media $\bar y_R$) y no
+        <p>Es la fórmula del capítulo 1, módulo 4, que allí se escribía con $r$ y $\bar y_M$. <span data-afirma="c8-m2-01">Lohr
+          llama $N_R$ y $N_M$ a los tamaños de los dos grupos (la M es de <em>missing</em>) <cite class="cita" data-ref="lohr2022sampling" data-loc="§8.1"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, §8.1)</a></cite>;</span> aquí son
+          $M_R$ y $M_{NR}$, porque $M$ cuenta profesores. Partiendo la población en respondientes ($M_R$ unidades, media $\bar y_R$) y no
           respondientes ($M_{NR}$, media $\bar y_{NR}$), con tasa de respuesta $R = M_R / M$:</p>
         <p>$$\text{sesgo}(\bar y_R) \;=\; \bar y_R - \bar y_U \;=\; (1 - R)\,(\bar y_R - \bar y_{NR})$$</p>
         <p style="margin-bottom:0;">Un <strong>producto de dos factores</strong>: cuánta gente falta y cuánto
@@ -253,9 +254,10 @@
 
       <h3>Cuando se puede perseguir a los ausentes</h3>
 
-      <p>Con la submuestra de no respondientes se puede hacer algo mejor que medir el sesgo: <strong>quitarlo
-        </strong>. El estimador de dos fases de Hansen y Hurwitz (1946) usa las dos partes con el peso que le
-        corresponde a cada una. Son los mismos autores del estimador con reemplazo del capítulo 6 (módulo 2),
+      <p>Con la submuestra de no respondientes se puede hacer algo mejor que medir el sesgo: <strong>quitarlo</strong>,
+        si toda la submuestra responde. <span data-afirma="c8-m2-02">El muestreo en dos fases para la no respuesta lo propusieron
+        <cite class="cita" data-ref="hansen1946problem" data-loc="p. 319" data-via="lohr2022sampling" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Hansen y Hurwitz (1946, citado en Lohr, 2022, p. 319)</a></cite>: se vuelve por una submuestra de los ausentes y se promedian las dos partes,
+        cada una con el peso que le corresponde.</span> Son los mismos autores del estimador con reemplazo del capítulo 6 (módulo 2),
         pero no es el mismo estimador: aquel corregía probabilidades de selección desiguales, y este combina
         la encuesta con una segunda fase de campo.</p>
 
@@ -290,9 +292,9 @@
         <p><strong>Este bloque y el capítulo 1 usan recuentos distintos del mismo sondeo, y conviene saber
           por qué.</strong> El capítulo 1 trabaja con el recuento que la propia revista publicó como titular de su
           último artículo —1 293 669 papeletas para Landon y 972 897 para Roosevelt— y con los votos de la
-          elección, 27,753 y 16,675 millones; con ellos el sesgo sale de <strong>−19,54 puntos</strong>. Este
-          módulo usa el recuento del ejercicio 15.8 de la 3.ª edición —1 286 511 y 966 352 papeletas— con los
-          mismos votos, y el sesgo sale de <strong>−19,57 puntos</strong>.</p>
+          elección, 27,753 y 16,675 millones; con ellos el sesgo sale de <strong>−19,54 puntos</strong>. <span data-afirma="c8-m2-03">Este
+          módulo usa el recuento del libro de Lohr, 1 286 511 y 966 352 papeletas <cite class="cita" data-ref="lohr2022sampling" data-loc="ejercicio 15.8"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejercicio 15.8)</a></cite>,</span>
+          con los mismos votos, y el sesgo sale de <strong>−19,57 puntos</strong>.</p>
         <p style="margin-bottom:0;">La diferencia, unas centésimas de punto sobre casi veinte, no cambia
           ninguna conclusión, y las dos versiones son de la misma autora. Se declara por la regla del curso: cuando dos
           fuentes de un mismo dato no coinciden, se dice cuál se usa y por qué, en vez de elegir la que salga
@@ -302,13 +304,16 @@
           fue el «más de 2,3 millones» que cita el capítulo 1.</p>
       </div>
 
-      <p>La identidad de Meng (2018), que Lohr da como su ecuación (15.12), reescribe el sesgo de otra forma
-        igualmente exacta:</p>
+      <p><span data-afirma="c8-m2-04">La identidad viene del marco de <cite class="cita" data-ref="meng2018statistical" data-loc="p. 528" data-via="lohr2022sampling" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Meng (2018, citado en Lohr, 2022, p. 528)</a></cite> y es la ecuación
+        (15.3) del libro.</span> Reescribe el error de la media de la encuesta de otra forma, igualmente exacta:</p>
 
       <div class="formula">
         <p>$$\bar y_R - \bar y_U \;=\; \underbrace{\rho_{R,y}}_{\text{calidad}} \times
           \underbrace{\sqrt{\tfrac{1-f}{f}}}_{\text{cantidad}} \times \underbrace{\sigma_y}_{\text{dificultad}}$$</p>
       </div>
+
+      <p>El libro la escribe con $S_y$, la desviación con divisor $N-1$, y con $N-1$ también en el segundo factor.
+        El producto es el mismo.</p>
 
       <div class="warning">
         <p><strong>Dos millones de papeletas que valían por seis personas.</strong> La correlación entre
@@ -343,10 +348,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §8.1 (el sesgo), §8.3 (dos fases) y ej. 15.8 (el <em>Digest</em> con la identidad).</li>
-          <li>Meng (2018) — <em>Statistical paradises and paradoxes in big data</em>: la identidad y la
-            «paradoja del big data».</li>
-          <li>Hansen y Hurwitz (1946) — el diseño de dos fases para no respuesta, todavía vigente.</li>
+          <li data-afirma="c8-m2-05"><cite class="cita" data-ref="lohr2022sampling" data-loc="§8.1; §8.3; ejercicio 15.8" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §8.1; §8.3; ejercicio 15.8)</a></cite> — el sesgo, las dos fases y el <em>Digest</em> como ejercicio.</li>
+          <li><cite class="cita" data-ref="meng2018statistical" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-meng2018statistical" title="Meng, X.-L. (2018). Statistical paradises and paradoxes in big data (I): Law of large populations, big data paradox, and the 2016 US presidential election. The Annals of Applied Statistics, 12(2), 685-726. https://doi.org/10.1214/18-AOAS1161SF">Meng (2018)</a></cite> — el artículo de la identidad.</li>
+          <li><cite class="cita" data-ref="hansen1946problem" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-hansen1946problem" title="Hansen, M. H., y Hurwitz, W. N. (1946). The Problem of Non-Response in Sample Surveys. Journal of the American Statistical Association, 41(236), 517-529. https://doi.org/10.1080/01621459.1946.10501894">Hansen y Hurwitz (1946)</a></cite> — el artículo del muestreo en dos fases para la no respuesta.</li>
         </ul>
       </div>
     </div>
@@ -477,7 +481,7 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §8.4: ajuste de pesos por clases y sus supuestos.</li>
+          <li data-afirma="c8-m3-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§8.5" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §8.5)</a></cite> — el ajuste de pesos por clases y su supuesto.</li>
           <li>Este material — cap. 7, módulo 2: los tres factores del peso final, del que este es el segundo.</li>
           <li>Este material — cap. 5: la fórmula de varianza para conglomerados que se reutiliza aquí.</li>
         </ul>
@@ -506,8 +510,8 @@
         </div>
       </div>
 
-      <p>Zhang y sus coautores (2020) estudiaron a los <em>respondientes profesionales</em>: gente que se
-        apunta a paneles en línea y contesta encuestas por dinero. El panel tiene 2 404 personas. Comparado
+      <p><span data-afirma="c8-m4-01"><cite class="cita" data-ref="zhang2020professional" data-loc="p. 548" data-via="lohr2022sampling" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Zhang et al. (2020, citado en Lohr, 2022, p. 548)</a></cite> estudiaron a los <em>respondientes
+        profesionales</em>: gente que contesta muchas encuestas en línea, a menudo por dinero.</span> El panel tiene 2 404 personas. Comparado
         con la población adulta de Estados Unidos según la <em>American Community Survey</em> de 2011:</p>
 
       <div class="formula">
@@ -610,10 +614,10 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §8.5 y cap. 15 (ej. 9 y 10): post-estratificación con los datos de este módulo.</li>
+          <li data-afirma="c8-m4-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§8.6; ejercicio 15.9; ejercicio 15.10" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §8.6; ejercicio 15.9; ejercicio 15.10)</a></cite> — la post-estratificación, y dos ejercicios con los datos de este módulo.</li>
           <li>Este material — cap. 7, módulo 6: el IPFP paso a paso, y cap. 4, módulo 10:
             post-estratificación como caso de calibración.</li>
-          <li>Zhang et al. (2020) — el estudio original sobre respondientes profesionales.</li>
+          <li><cite class="cita" data-ref="zhang2020professional" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-zhang2020professional" title="Zhang, C., Antoun, C., Yan, H. Y., y Conrad, F. G. (2020). Professional Respondents in Opt-in Online Panels: What Do We Really Know? Social Science Computer Review, 38(6), 703-719. https://doi.org/10.1177/0894439319845102">Zhang et al. (2020)</a></cite> — el estudio del que sale el panel.</li>
         </ul>
       </div>
     </div>

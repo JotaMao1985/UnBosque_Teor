@@ -21,13 +21,13 @@
       </div>
 
       <p>Veinte personas, seis variables, y este archivo: la persona 2 no dijo cuántos años de educación
-        tenía; la 10 no dijo ni eso ni si había cometido un delito; cuatro dejaron en blanco si el delito fue
-        violento. En total faltan <strong>3 valores de <code>education</code>, 2 de <code>crime</code> y 4 de
+        tenía; la 10 no dijo si había sido víctima de un delito ni si el delito había sido violento. Otras tres tampoco
+        contestaron esto último. En total faltan <strong>3 valores de <code>education</code>, 2 de <code>crime</code> y 4 de
         <code>violcrime</code></strong> sobre 20 filas.</p>
 
-      <p>La reacción por defecto de casi todo el software es <strong>tirar la fila entera</strong>
-        (<em>listwise deletion</em>). Con estos datos eso significa quedarse con 13 de 20 personas — y con las
-        13 que sí contestaron todo, que probablemente no son como las otras 7. Imputar es la alternativa:
+      <p>La reacción por defecto de muchos programas es <strong>tirar la fila entera</strong>
+        (<em>listwise deletion</em>). Con estos datos eso significa quedarse con 12 de 20 personas: las
+        12 que sí contestaron todo, que probablemente no son como las otras 8. Imputar es la alternativa:
         rellenar la casilla con un valor plausible y conservar la fila.</p>
 
       <div class="code-tabs">
@@ -93,21 +93,22 @@
 
       <div class="warning">
         <p><strong>Imputar una variable no es rellenar un hueco: es afirmar algo sobre una persona.</strong>
-          En <code>impute.csv</code> las variables que faltan son si la persona cometió un delito y si fue
-          violento. Un valor imputado ahí no es un dato de esa persona: es lo que el modelo cree que
+          En <code>impute.csv</code> dos de las variables con huecos son si la persona fue víctima de un delito y si
+          fue violento. Un valor imputado ahí no es un dato de esa persona: es lo que el modelo cree que
           diría alguien parecido. Sirve para estimar <strong>agregados</strong> —la proporción en la
-          población— y no sirve para nada a nivel individual. Un archivo imputado que se publica sin una
+          población— y no para decir algo de esa persona. Un archivo imputado que se publica sin una
           columna que marque qué valores son reales y cuáles no, es un archivo que va a ser mal usado.</p>
       </div>
+
+      <p>Aquí se imputa a mano porque la mecánica <em>es</em> la lección. Para producción, en R, se usa el paquete
+        <code>mice</code> y después <code>mitools::MIcombine</code>.</p>
 
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §8.6: los métodos de imputación, con este mismo archivo.</li>
-          <li>Little y Rubin — caps. 4 y 5: imputación por regresión y sus variantes.</li>
-          <li>En R, el paquete estándar es <code>mice</code>; aquí se implementa a mano porque la mecánica
-            <em>es</em> la lección. Para producción, <code>mice</code> y luego
-            <code>mitools::MIcombine</code>.</li>
+          <li data-afirma="c8-m5-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§8.7" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §8.7)</a></cite> — los métodos de imputación; algunos, ilustrados con estas mismas 20 personas.</li>
+          <li><cite class="cita" data-ref="little2019statistical" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-little2019statistical" title="Little, R., y Rubin, D. (2019). Statistical Analysis with Missing Data (3.ª ed.). Wiley. https://doi.org/10.1002/9781119482260">Little y Rubin (2019)</a></cite> — la imputación, a fondo.</li>
+          <li><cite class="cita" data-ref="buuren2011mice" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-buuren2011mice" title="van Buuren, S., y Groothuis-Oudshoorn, K. (2011). mice: Multivariate Imputation by Chained Equations in R. Journal of Statistical Software, 45(3), 1-67. https://doi.org/10.18637/jss.v045.i03">van Buuren y Groothuis-Oudshoorn (2011)</a></cite> — el artículo del paquete de R que imputa así.</li>
         </ul>
       </div>
     </div>
@@ -241,8 +242,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §8.7: varianza con datos imputados.</li>
-          <li>Rubin (1987) — <em>Multiple Imputation for Nonresponse in Surveys</em>: la fuente de las reglas.</li>
+          <li data-afirma="c8-m6-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="§8.7.7" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §8.7.7)</a></cite> — por qué la varianza sale pequeña si los datos imputados se tratan como observados.</li>
+          <li data-afirma="c8-m6-02"><cite class="cita" data-ref="rubin1987multiple" data-loc="p. 339" data-via="lohr2022sampling" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Rubin (1987, citado en Lohr, 2022, p. 339)</a></cite> — el libro que introdujo la imputación múltiple.</li>
           <li>Este material — cap. 7, módulo 8: el mismo tipo de medición sobre el error de ignorar los
             conglomerados, que costaba mucho más.</li>
         </ul>
@@ -280,20 +281,25 @@
       <div class="definition">
         <h4><i class="fas fa-book mr-2" aria-hidden="true"></i>Tasas AAPOR y R-indicator</h4>
         <p>La <strong>AAPOR</strong> (<em>American Association for Public Opinion Research</em>) estandarizó
-          el reporte: cada caso de la muestra recibe un código de disposición —entrevista completa, parcial,
-          rechazo, no contactado, no elegible— y de ahí salen las tasas. La más exigente, RR1, es
-          entrevistas completas sobre todos los casos elegibles; las demás relajan el numerador o el
-          denominador. <strong>Publicar «la tasa de respuesta» sin decir cuál es no informa de nada.</strong></p>
-        <p>El <strong>R-indicator</strong> (Schouten et al., 2009) mide la otra mitad del problema: no cuánta
-          gente falta, sino cuán <em>desigual</em> es la falta. Con $\hat\phi_k$ la propensión estimada de
+          el reporte: cada caso de la muestra se clasifica —entrevista completa, parcial, no respuesta, no
+          elegible o de elegibilidad desconocida— y de ahí salen seis tasas, de RR1 a RR6.
+          <span data-afirma="c8-m7-01">RR1 es entrevistas completas sobre todos los casos elegibles <strong>o de
+          elegibilidad desconocida</strong> <cite class="cita" data-ref="aapor2016standard" data-loc="p. 341" data-via="lohr2022sampling"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(AAPOR, 2016, citado en Lohr, 2022, p. 341)</a></cite>.</span> Es la más exigente: las demás cuentan también las
+          entrevistas parciales, o quitan del denominador una parte o todos los casos de elegibilidad desconocida,
+          o las dos cosas. <strong>Publicar «la tasa de respuesta» sin decir cuál es no informa de nada.</strong></p>
+        <p><span data-afirma="c8-m7-02">El <strong>R-indicator</strong>, que propusieron
+          <cite class="cita" data-ref="schouten2009indicators" data-loc="p. 356" data-via="lohr2022sampling" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Schouten et al. (2009, citado en Lohr, 2022, p. 356)</a></cite>, mide la otra mitad del problema: no cuánta gente falta, sino
+          cuán <em>desigual</em> es la falta.</span> Con $\hat\phi_k$ la propensión estimada de
           cada unidad y $S(\hat\phi)$ su desviación típica poblacional:</p>
         <p>$$R(\hat\phi) \;=\; 1 - 2\,S(\hat\phi)$$</p>
         <p>Se escribe $R(\hat\phi)$, y no $R$ a secas, para no confundirlo con la tasa de respuesta $R$ de la
           fórmula del módulo 2.</p>
-        <p style="margin-bottom:0;">Vale 1 cuando todos responden con la misma probabilidad —la no respuesta
-          es entonces MCAR y no sesga— y baja hacia 0 cuando unos grupos responden y otros no. Es
-          independiente de la tasa global: se puede tener 80 % de respuesta con $R(\hat\phi)$ bajo, y eso es
-          peor que 40 % con $R(\hat\phi)$ alto.</p>
+        <p style="margin-bottom:0;">Con las propensiones verdaderas, vale 1 cuando todos responden con la misma probabilidad —la no respuesta
+          es entonces MCAR y no sesga— y baja hacia 0 cuando unos grupos responden y otros no. Mide
+          otra cosa que la tasa global: una encuesta con 80 % de respuesta y $R(\hat\phi)$ bajo puede tener más
+          riesgo de sesgo que otra con 40 % y $R(\hat\phi)$ alto. <span data-afirma="c8-m7-03">Con las propensiones estimadas no hay esa
+          garantía: $R(\hat\phi)$ puede valer 1 y haber sesgo
+          <cite class="cita" data-ref="lohr2022sampling" data-loc="p. 357"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, p. 357)</a></cite>.</span></p>
       </div>
 
       <div class="code-tabs">
@@ -339,9 +345,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>AAPOR — <em>Standard Definitions</em>: los códigos de disposición y las fórmulas RR1 a RR6.</li>
-          <li>Schouten, Cobben y Bethlehem (2009) — el R-indicator y su uso en encuestas oficiales.</li>
-          <li>Groves (2006) — por qué la tasa de respuesta predice mal el sesgo de no respuesta.</li>
+          <li><cite class="cita" data-ref="aapor2016standard" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-aapor2016standard" title="American Association for Public Opinion Research. (2016). Standard Definitions: Final Dispositions of Case Codes and Outcome Rates for Surveys (9.ª ed.).">AAPOR (2016)</a></cite> — los códigos de disposición y las fórmulas RR1 a RR6.</li>
+          <li><cite class="cita" data-ref="schouten2009indicators" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-schouten2009indicators" title="Schouten, B., Cobben, F., y Bethlehem, J. (2009). Indicators for the Representativeness of Survey Response. Survey Methodology, 35(1), 101-113. https://www150.statcan.gc.ca/n1/en/catalogue/12-001-X200900110887">Schouten et al. (2009)</a></cite> — el artículo del R-indicator.</li>
+          <li data-afirma="c8-m7-04"><cite class="cita" data-ref="groves2006nonresponse" data-loc="p. 563" data-via="lohr2022sampling" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Groves (2006, citado en Lohr, 2022, p. 563)</a></cite> — una revisión de 30 estudios: el sesgo de no respuesta existe, pero no va necesariamente con la tasa.</li>
         </ul>
       </div>
     </div>
@@ -551,7 +557,7 @@
         <ul style="margin-bottom:0;">
           <li>Este material — cap. 7, módulo 9: el ciclo completo de diseño de una encuesta, del que este
             taller es la versión ejecutable.</li>
-          <li>Lohr — cap. 8 y §1.2: el proceso de una encuesta de principio a fin.</li>
+          <li data-afirma="c8-m8-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 8" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 8)</a></cite> — la no respuesta, desde el diseño de la encuesta hasta el ajuste.</li>
         </ul>
       </div>
     </div>

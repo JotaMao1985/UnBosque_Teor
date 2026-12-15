@@ -442,6 +442,7 @@ cat("5 · post-estratificación: CV de los pesos", fmt(D$calibracion$pesos$cv, 4
 # ===========================================================================
 im <- lee_lohr("impute")
 im[im == -99] <- NA
+stopifnot(sum(complete.cases(im)) == 12)   # el M5 dice «12 de 20»
 D$imputacion <- list(
   n = nrow(im),
   faltantes = list(variable = c("education", "crime", "violcrime"),
@@ -645,7 +646,7 @@ p_pob <- votos_L / Nvot          # proporción real de Landon
 p_muestra <- pap_L / n_pap       # proporción de Landon entre los que devolvieron
 f_dig <- n_pap / Nvot
 sigma_y <- sqrt(p_pob * (1 - p_pob))
-# Identidad de Meng (2018) / Lohr (15.12):
+# Identidad de Meng (2018) / Lohr (15.3), p. 528:
 #   ybar_R - ybar_U = corr(R, y) * sqrt((1-f)/f) * sigma_y
 rho_Ry <- (p_muestra - p_pob) / (sqrt((1 - f_dig) / f_dig) * sigma_y)
 # Tamaño de un MAS con el mismo ECM: sigma^2/n = rho^2 (1-f)/f sigma^2

@@ -156,7 +156,7 @@ c(sd_y = sd(teL$hrwork, na.rm = TRUE),
 #>        3.476573       10.000000
 
 cat("\n###BLOQUE-R6###\n")
-# El Literary Digest, ahora con la formula. Cifras de Lohr 3a ed., ej. 15.8:
+# El Literary Digest, ahora con la formula (la cita esta en el texto del modulo):
 # votos reales y papeletas devueltas a los dos candidatos principales.
 votos <- c(Roosevelt = 27753000, Landon = 16675000)
 papel <- c(Roosevelt = 966352,   Landon = 1286511)
@@ -167,7 +167,7 @@ f <- nv / Nv
 c(N = Nv, n = nv, fraccion = f, p_real = p_pob, p_encuesta = p_mue,
   error = p_mue - p_pob)
 
-# Identidad de Meng (2018), que Lohr da como (15.12):
+# La identidad de Meng (la cita esta en el texto del modulo):
 #   ybar_R - ybar_U = corr(R, y) * sqrt((1-f)/f) * sigma_y
 sigma <- sqrt(p_pob * (1 - p_pob))
 rho <- (p_mue - p_pob) / (sqrt((1 - f) / f) * sigma)
@@ -333,6 +333,7 @@ cat("\n###BLOQUE-R13###\n")
 im <- read.csv("CSV data sets for SDA 3e/impute.csv")
 im[im == -99] <- NA
 colSums(is.na(im))
+sum(complete.cases(im))       # personas que contestaron todo
 falta <- is.na(im$education); im[falta, c("person", "age", "gender", "education")]
 
 # (a) media de los observados y (b) regresion determinista sobre age y gender.
@@ -343,6 +344,7 @@ imp_reg <- im$education; imp_reg[falta] <- predict(mod, im[falta, ])
 round(rbind(media = imp_media[falta], regresion = imp_reg[falta]), 4)
 #>    person       age    gender education     crime violcrime
 #>         0         0         0         3         2         4
+#> [1] 12
 #>   person age gender education
 #> 2      2  45      F        NA
 #> 4      4  21      F        NA

@@ -95,3 +95,36 @@ groves2009survey:
     evidencia: https://www.wiley.com/en-us/Survey+Methodology%2C+2nd+Edition-p-9780470465462
     consulta: 2026-12-14
     nota: "Es una obra de autores, no una compilación: Groves es el primer autor. Año: se deja 2009, la fecha de Wiley para el ISBN 978-0-470-46546-2; Lohr escribe 2011, que es la fecha del libro electrónico."
+
+aapor2016standard:
+  publisher:
+    valor: null
+    evidencia: "APA Style, «Report by a government agency» y «Elements of reference list entries» (las mismas páginas de dane2019omision): cuando el autor corporativo es también el editor, el editor se omite."
+    consulta: 2026-12-14
+    nota: "La portada de la 9.ª edición (2016) firma «The American Association for Public Opinion Research» y el propio documento pide citarse con ese nombre; Lohr (2022, p. 593) escribe «of Public Opinion Research». Hay una 10.ª edición, de 2023; la RR1 se define igual en las dos."
+
+buuren2011mice:
+  author:
+    valor:
+      - {family: van Buuren, given: Stef}
+      - {family: Groothuis-Oudshoorn, given: Karin}
+    evidencia: "https://www.jstatsoft.org/article/view/v045i03: la revista da «Stef van Buuren» y «Karin Groothuis-Oudshoorn»; Lohr (2022, p. 637) ordena a este autor como «van Buuren, S.»."
+    consulta: 2026-12-14
+    nota: "Crossref parte el apellido («Stef van» / «Buuren») y la cita del cap. 8 salía como «Buuren»."
+  page:
+    valor: "1-67"
+    evidencia: https://www.jstatsoft.org/article/view/v045i03
+    consulta: 2026-12-14
+    nota: "Crossref no registra las páginas; la ficha de la revista da 1 y 67."
+  title:
+    valor: "mice: Multivariate Imputation by Chained Equations in R"
+    evidencia: https://www.jstatsoft.org/article/view/v045i03
+    consulta: 2026-12-14
+    nota: "La ficha trae el título con etiquetas de formato y un espacio antes de los dos puntos."
+
+kim2019sampling:
+  page:
+    valor: "S177-S191"
+    evidencia: "https://api.openalex.org/works/doi:10.1111/insr.12290 (first_page S177, last_page S191)"
+    consulta: 2026-12-14
+    nota: "Crossref no registra las páginas de este suplemento (87, S1)."

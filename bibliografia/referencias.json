@@ -1,5 +1,23 @@
 [
   {
+    "author": [
+      {
+        "literal": "American Association for Public Opinion Research"
+      }
+    ],
+    "edition": "9",
+    "id": "aapor2016standard",
+    "issued": {
+      "date-parts": [
+        [
+          "2016"
+        ]
+      ]
+    },
+    "title": "Standard Definitions: Final Dispositions of Case Codes and Outcome Rates for Surveys",
+    "type": "book"
+  },
+  {
     "DOI": "10.2307/1368601",
     "ISSN": "00105422, 1938-5129",
     "URL": "https://academic.oup.com/condor/article/93/1/19-27/5185336",
@@ -126,8 +144,8 @@
     },
     "author": [
       {
-        "family": "Buuren",
-        "given": "Stef Van"
+        "family": "van Buuren",
+        "given": "Stef"
       },
       {
         "family": "Groothuis-Oudshoorn",
@@ -146,6 +164,7 @@
     },
     "journalAbbreviation": "J. Stat. Soft.",
     "language": "en",
+    "page": "1-67",
     "source": "DOI.org (Crossref)",
     "title": "mice: Multivariate Imputation by Chained Equations in R",
     "title-short": "<b>mice</b>",
@@ -703,6 +722,7 @@
     },
     "journalAbbreviation": "Int Statistical Rev",
     "language": "en",
+    "page": "S177-S191",
     "source": "DOI.org (Crossref)",
     "title": "Sampling Techniques for Big Data Analysis",
     "type": "article-journal",
@@ -1277,6 +1297,37 @@
     "source": "DOI.org (Crossref)",
     "title": "Model Assisted Survey Sampling",
     "type": "book"
+  },
+  {
+    "URL": "https://www150.statcan.gc.ca/n1/en/catalogue/12-001-X200900110887",
+    "author": [
+      {
+        "family": "Schouten",
+        "given": "Barry"
+      },
+      {
+        "family": "Cobben",
+        "given": "Fannie"
+      },
+      {
+        "family": "Bethlehem",
+        "given": "Jelke"
+      }
+    ],
+    "container-title": "Survey Methodology",
+    "id": "schouten2009indicators",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          "2009"
+        ]
+      ]
+    },
+    "page": "101–113",
+    "title": "Indicators for the Representativeness of Survey Response",
+    "type": "article-journal",
+    "volume": "35"
   },
   {
     "DOI": "10.2307/3798104",

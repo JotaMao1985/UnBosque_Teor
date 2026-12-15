@@ -179,6 +179,7 @@ def leidas_de(texto: str) -> list[str]:
 # las citas la usan siempre. Decisión de Javier del 2026-11-30 para el DANE.
 SIGLAS = {
     "Departamento Administrativo Nacional de Estadística": "DANE",
+    "American Association for Public Opinion Research": "AAPOR",
 }
 
 
