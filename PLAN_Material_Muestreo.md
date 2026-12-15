@@ -10690,3 +10690,27 @@ Errores que cazó la lectura:
 **Publicado.** `main` `a6b738c..4e6f2ea` y `gh-pages` `efceaa1..5a9e689`, ambos el 14 dic. La página en vivo ya trae las citas nuevas.
 
 **Pendiente:** el cap. 8, con el «deff de Kish» y la ecuación de la identidad de Meng; después el cap. 6, el laboratorio πPT y la portada. Falta, opcional, refrescar el vault.
+
+### T7.169 — Las citas del capítulo 8, al sistema verificado (hecha y publicada, 2026-12-15)
+
+Javier, el 14 dic: «Sí, con fichas». Plan y bitácora en `PLAN_Cap8_Citas.md`, fuera de git.
+
+**Migración.** 32 citas, 21 afirmaciones (`contraste/cap8.yml`) y pie generado con 10 obras. La fila del cap. 8 de la línea base queda vacía; en total quedan 65 citas sin marcar y 31 defectos. Little y Rubin, Meng, Hansen y Hurwitz, Zhang et al., Rubin (1987), Groves (2006), Groves et al., Schouten et al. y AAPOR van de segunda mano, vía Lohr; donde solo se recomiendan, son lectura sin localizador. Dos lectores FU leyeron las 21 y un tercero releyó las 5 corregidas: 21 respaldadas.
+
+Errores que estaban publicados:
+- M2: la identidad de Meng es la ec. (15.3) de Lohr (p. 528), no la (15.12); y «notación de Lohr» era falso (escribe N_R y N_M).
+- M1: los tres mecanismos se citan por Little y Rubin (2019), como Lohr, no por Rubin (1976).
+- M3–M6: secciones corridas en uno. Son §8.5, §8.6, §8.7 y §8.7.7.
+- M7: el denominador de RR1 incluye los casos de elegibilidad desconocida.
+- M8: la §1.2 de Lohr no trata el proceso de una encuesta.
+- Glosario: Gutiérrez sí trata la no respuesta, como segunda fase con θ_k (§12.5.2); la imputación solo la menciona.
+- M5, hallados por un lector fuera de las citas: en `impute.csv` quedan 12 filas completas de 20, no 13, y la persona 10 sí dio su educación (lo imprime `cadena.R` y lo comprueba `genera_cap8.R`); y `crime` pregunta si la persona fue **víctima** de un delito, no si lo cometió.
+
+**Además:**
+- Altas en Zotero: Schouten et al. (2009), PBANZGHL, y AAPOR (2016), 4I22NJKX. Enmiendas de `buuren2011mice` y `kim2019sampling`.
+- El aviso del R-indicator: con propensiones estimadas puede valer 1 y haber sesgo (p. 357).
+- README del sitio: 3 499 cifras contrastadas.
+
+**Publicado.** `main` `ea5f22e..4c9d651` y `gh-pages` `5a9e689..36f8a57`, ambos el 15 dic; la página en vivo es idéntica a la del commit.
+
+**Pendiente:** el cap. 6 (Deville y Tillé, 1998; Särndal §2.8; los «Resultado» de Gutiérrez, que no caben en el vocabulario de localizadores), el laboratorio πPT y la portada. Falta, opcional, refrescar el vault.
