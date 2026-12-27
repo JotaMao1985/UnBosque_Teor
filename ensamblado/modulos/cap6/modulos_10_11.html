@@ -22,8 +22,8 @@
 
       <h3>El mismo estimador, con otro nombre</h3>
 
-      <p>El estimador de Hansen–Hurwitz del módulo 2, $\frac{1}{n}\sum y_i/\psi_i$, se usa desde los años
-        cincuenta fuera de las encuestas con otro nombre: <strong>muestreo por importancia</strong>
+      <p>El estimador de Hansen–Hurwitz del módulo 2, $\frac{1}{n}\sum y_i/\psi_i$, se usa también fuera de las
+        encuestas, con otro nombre: <strong>muestreo por importancia</strong>
         (<em>importance sampling</em>), para estimar por Monte Carlo sumas o integrales difíciles. Aquí las unidades
         son sueltas, no UPM, y su valor se escribe $y_i$: la $t_i$ del módulo 2, con el índice $i$ de las extracciones
         con reemplazo. La traducción es directa:</p>
@@ -160,12 +160,11 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Owen — <em>Monte Carlo theory</em>, cap. 9: importance sampling, con la mezcla defensiva (libre en línea).</li>
-          <li>Settles — <em>Active Learning Literature Survey</em>: §4.1 y §6.6 advierten que los datos etiquetados
-            activamente son una muestra sesgada. La corrección con pesos $1/\psi$ es la de Beygelzimer, Dasgupta y
-            Langford (2009), <em>Importance weighted active learning</em>. El <em>replay</em> priorizado es de Schaul,
-            Quan, Antonoglou y Silver (2016), <em>Prioritized experience replay</em>.</li>
-          <li>Gutiérrez — §4.2, Resultado 4.2.4: la varianza del PPT con reemplazo, la que aquí se reinterpreta; §4.2.4 presenta BigLucy.</li>
+          <li><cite class="cita" data-ref="owen2013monte" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-owen2013monte" title="Owen, A. B. (2013). Monte Carlo theory, methods and examples. https://artowen.su.domains/mc/">Owen (2013)</a></cite> — el capítulo del muestreo por importancia, que incluye las mezclas (libre en línea).</li>
+          <li><cite class="cita" data-ref="settles2009active" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-settles2009active" title="Settles, B. (2009). Active Learning Literature Survey (Computer Sciences Technical Report No. 1648). University of Wisconsin-Madison, Department of Computer Sciences. http://digital.library.wisc.edu/1793/60660">Settles (2009)</a></cite> — una revisión del aprendizaje activo.</li>
+          <li><cite class="cita" data-ref="beygelzimer2009importance" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-beygelzimer2009importance" title="Beygelzimer, A., Dasgupta, S., y Langford, J. (2009). Importance weighted active learning. Proceedings of the 26th Annual International Conference on Machine Learning, 49-56. https://doi.org/10.1145/1553374.1553381">Beygelzimer et al. (2009)</a></cite> — el aprendizaje activo con pesos de importancia.</li>
+          <li><cite class="cita" data-ref="schaul2016prioritized" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-schaul2016prioritized" title="Schaul, T., Quan, J., Antonoglou, I., y Silver, D. (2016). Prioritized Experience Replay. International Conference on Learning Representations (ICLR). https://arxiv.org/abs/1511.05952">Schaul et al. (2016)</a></cite> — el <em>replay</em> priorizado.</li>
+          <li data-afirma="c6-m10-01"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.2.2; §4.2.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.2.2; §4.2.4)</a></cite> — la varianza del PPT con reemplazo, la que aquí se reinterpreta, y el PPT aplicado a BigLucy.</li>
         </ul>
       </div>
     </div>
@@ -218,7 +217,7 @@
       <div class="exercise">
         <h4><i class="fas fa-pen-to-square mr-2" aria-hidden="true"></i>Ejercicios guiados</h4>
         <p class="text-sm" style="margin-bottom:0.5rem;">Los cuatro primeros trabajan con los datos del capítulo, y
-          sus soluciones son bloques de código. Los dos últimos vienen del §4.5 de Gutiérrez y se pueden hacer a mano;
+          sus soluciones son bloques de código. <span data-afirma="c6-m11-01">Los dos últimos vienen de los ejercicios de <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.5" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.5)</a></cite></span> y se pueden hacer a mano;
           la solución da las cuentas y el código que las comprueba.</p>
 
         <div class="ejercicio-guiado">
@@ -308,9 +307,9 @@
         </div>
 
         <div class="ejercicio-guiado">
-          <p class="ejercicio-enunciado"><span class="ejercicio-numero">5.</span>(Gutiérrez, §4.5.) Una población
+          <p class="ejercicio-enunciado"><span class="ejercicio-numero">5.</span><span data-afirma="c6-m11-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.5"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">(Gutiérrez, 2016, §4.5)</a></cite>. Una población
             de 10 unidades tiene, en orden, los tamaños 62, 151, 76, 77, 80, 60, 194, 78, 74 y 61, que suman 913. Se quiere
-            una muestra de tamaño esperado 6.</p>
+            una muestra de tamaño esperado 6.</span></p>
           <ol class="text-sm">
             <li>Calcula las π proporcionales a $x$, con la inclusión forzosa del módulo 5.</li>
             <li>Sortea una muestra de Poisson con estos uniformes $\varepsilon_k$, uno por unidad y en su orden:
@@ -351,10 +350,10 @@
         </div>
 
         <div class="ejercicio-guiado">
-          <p class="ejercicio-enunciado"><span class="ejercicio-numero">6.</span>(Särndal, Swensson y Wretman, 1992,
-            p. 117, vía Gutiérrez, §4.5.) Para estimar el total de $y$ en una población de $N = 284$ elementos se usó
+          <p class="ejercicio-enunciado"><span class="ejercicio-numero">6.</span><span data-afirma="c6-m11-03"><cite class="cita" data-ref="sarndal1992model" data-loc="§4.5" data-via="gutierrez2016estrategias"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">(Särndal et al., 1992, citado en Gutiérrez, 2016, §4.5)</a></cite>.
+            Para estimar el total de $y$ en una población de $N = 284$ elementos se usó
             un diseño de Poisson con tamaño esperado 10 y π proporcionales a $x$, cuyo total es $t_x = 8182$. Salieron
-            12 elementos:</p>
+            12 elementos</span>:</p>
           <table>
             <caption class="sr-only">Los doce elementos de la muestra de Poisson del ejercicio 6</caption>
             <thead>

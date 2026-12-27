@@ -391,7 +391,7 @@ cifras$disenosCounties <- list(
 )
 assign(".Random.seed", semilla_previa, envir = globalenv())
 
-# Sunter exacto (M5, Gutiérrez Res. 4.4.3): si un umbral pasa de 1 la unidad
+# Sunter exacto (M5; Gutiérrez, §4.4.1): si un umbral pasa de 1 la unidad
 # entra seguro y las pi logradas se apartan de las pedidas. Se calculan por
 # programación dinámica sobre el número de elegidas.
 sunter_pi <- function(p) {

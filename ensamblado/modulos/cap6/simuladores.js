@@ -573,8 +573,8 @@
     };
 
     // ---------------------------------------------------------------
-    // M5 · La escisión de soporte mínimo, etapa por etapa (Gutiérrez,
-    // ej. 4.4.2; las etapas las calcula genera_cap6.R, sección 11)
+    // M5 · La escisión de soporte mínimo, etapa por etapa (el ejemplo
+    // de Gutiérrez; las etapas las calcula genera_cap6.R, sección 11)
     // ---------------------------------------------------------------
     SIMULADORES['escision'] = function (raiz) {
       const E = D6.escision;
@@ -989,7 +989,7 @@
           etiqueta: 'Etapa 1: clases',
           unidad: 'πPT sin reemplazo, $n = 5$',
           icono: 'fa-scale-unbalanced',
-          resumen: 'Cinco clases distintas, sorteadas con $\\pi_i = 5M_i/647$ (Lohr, ej. 6.11). Para la ' +
+          resumen: 'Cinco clases distintas, sorteadas con $\\pi_i = 5M_i/647$ (la muestra de Lohr). Para la ' +
             'varianza se analizan como si fueran cinco extracciones con reemplazo, con $\\psi_i = \\pi_i/5 = ' +
             'M_i/647$: la clase de 100 estudiantes, con 0,155 por extracción; la de 15, con 0,023.',
           pi: '\\pi_i = 5M_i/647,\\quad \\psi_i = \\pi_i/5',
@@ -1044,10 +1044,10 @@
         { concepto: 'Estimador con reemplazo', aqui: '\\hat{t}_{HH}\\ (\\hat{t}_\\psi \\text{ si } n = 1)', lohr: '\\hat{t}_\\psi', gutierrez: '\\hat{t}_{y,p}', r: 'mean(y/psi)' },
         { concepto: 'Su varianza estimada', aqui: 's_z^2/n', lohr: 's_u^2/n', gutierrez: '\\widehat{Var}_{PPT}(\\hat{t}_{y,p})', r: 'var(z)/n' },
         { concepto: 'Estimador sin reemplazo', aqui: '\\hat{t}_\\pi', lohr: '\\hat{t}_{HT}', gutierrez: '\\hat{t}_{y,\\pi}', r: 'svytotal + probs' },
-        { concepto: 'Varianza SYG', aqui: '\\widehat{V}_{SYG}', lohr: '\\widehat{V}_{SYG}', gutierrez: '\\text{Res. 4.3.1, con } \\Delta_{kl}', r: 'variance = "YG"' },
-        { concepto: 'Diseño πPT / πps', aqui: '\\pi_k \\propto x_k', lohr: '\\text{pps sin reemplazo}', gutierrez: '\\pi PT', r: 'UPsystematic, UPbrewer, UPtille, UPmaxentropy, S.piPS' },
+        { concepto: 'Varianza SYG', aqui: '\\widehat{V}_{SYG}', lohr: '\\widehat{V}_{SYG}', gutierrez: '\\text{con } \\Delta_{kl}', r: 'variance = "YG"' },
+        { concepto: 'Diseño πPT / πps', aqui: '\\pi_k \\propto x_k', lohr: '\\text{prob. desiguales sin reemplazo}', gutierrez: '\\pi PT', r: 'UPsystematic, UPbrewer, UPtille, UPmaxentropy, S.piPS' },
         { concepto: 'Varianza sin $\\pi_{kl}$, con reemplazo', aqui: 's_z^2/n,\\ z_k = n\\,y_k/\\pi_k', lohr: '\\text{(6.24)}', gutierrez: '\\text{—}', r: 'var(z) / n' },
-        { concepto: 'Varianza sin $\\pi_{kl}$, Hájek–Deville', aqui: '\\widehat{V}_{Deville}', lohr: '\\text{—}', gutierrez: '\\text{Res. 4.4.4}', r: 'varest(), pps = "brewer"' },
+        { concepto: 'Varianza sin $\\pi_{kl}$, Hájek–Deville', aqui: '\\widehat{V}_{Deville}', lohr: '\\text{—}', gutierrez: 'b_k,\\ c_k', r: 'varest(), pps = "brewer"' },
         { concepto: 'Diseño de Poisson', aqui: '\\text{PO}(\\pi)', lohr: '\\text{Poisson sampling}', gutierrez: 'PO', r: 'rbinom(N, 1, pi)' },
         { concepto: 'Inclusión forzosa', aqui: '\\pi_k = 1', lohr: '\\text{certainty psu}', gutierrez: '\\text{incl. forzosa}', r: 'pik >= 1' },
         { concepto: 'Peso de diseño', aqui: 'w_k = 1/\\pi_k', lohr: 'w_i', gutierrez: 'd_k', r: 'SamplingWeight' }
@@ -1197,7 +1197,7 @@
         pista: '¿Cuánto aporta al HT cada unidad que sale? ¿Y cuántas unidades salen?',
         opciones: [
           { texto: 'No es cero: cada unidad que sale aporta $t/n$, así que el HT vale $t\\,n_s/n$ y cambia con $n_s$.', correcta: true,
-            retro: 'Exacto (Gutiérrez, §4.1.3). Con tamaño fijo esas π darían varianza cero; con Poisson, todo el error viene del tamaño aleatorio. Por eso conviene corregir con la razón, $t_x\\,\\hat{t}_{y,\\pi}/\\hat{t}_{x,\\pi}$, que cancela la fracción $n_s/n$.' },
+            retro: 'Exacto: es el efecto que señala Gutiérrez en el módulo 6. Con tamaño fijo esas π darían varianza cero; con Poisson, todo el error viene del tamaño aleatorio. Por eso conviene corregir, por ejemplo con la razón, $t_x\\,\\hat{t}_{y,\\pi}/\\hat{t}_{x,\\pi}$, que cancela la fracción $n_s/n$.' },
           { texto: 'Cero, porque los cocientes $y_k/\\pi_k$ son todos iguales, como en el πPT con $y$ proporcional a $x$.', correcta: false,
             retro: 'Los cocientes sí son iguales, $t/n$, pero el HT es su suma sobre la muestra, y en Poisson el número de sumandos es aleatorio. La idea central del capítulo da varianza cero solo con tamaño fijo.' },
           { texto: 'No se puede calcular: Poisson no tiene $\\pi_{kl}$, y sin ellas la varianza del HT no está definida.', correcta: false,
@@ -1213,11 +1213,11 @@
         pista: '¿Cómo suma cada forma sus términos?',
         opciones: [
           { texto: 'La forma HT suma términos grandes de signos opuestos, que casi se cancelan; la SYG suma solo positivos.', correcta: true,
-            retro: 'Exacto. Ambas estiman la <em>misma</em> varianza teórica; difieren como estimadores. La aritmética de cancelaciones de la forma HT amplifica cualquier desajuste; los cuadrados de SYG mucho menos. (Sin las $\\pi_{kl}$, Lohr recomienda en general una tercera vía: la aproximación con reemplazo, que aquí da un ee muy cercano al de SYG.)' },
+            retro: 'Exacto. Ambas estiman la <em>misma</em> varianza teórica; difieren como estimadores. La aritmética de cancelaciones de la forma HT amplifica cualquier desajuste; los cuadrados de SYG mucho menos. (Hay una tercera vía, que Lohr recomienda en general: la aproximación con reemplazo, que no pide las $\\pi_{kl}$ y aquí da un ee muy cercano al de SYG.)' },
           { texto: 'La forma HT está mal programada: con los mismos datos y las mismas $\\pi_{kl}$, las dos deberían dar lo mismo.', correcta: false,
             retro: 'survey reproduce ambas cifras exactamente (variance = "HT" y "YG"): no hay error. Son dos <em>estimadores</em> distintos de una misma cantidad, y pueden diferir mucho en una muestra concreta.' },
           { texto: 'La SYG subestima: el error estándar verdadero es el de la forma HT, que usa todos los términos de la matriz.', correcta: false,
-            retro: 'No hay «verdadero» entre los dos sin más información — pero la teoría y la práctica (Lohr §6.4.1, ej. 6.10) señalan a la forma HT como el estimador errático. Aquí, además, 70 millones implicaría un cv del 7,5 % para un diseño construido para ser preciso.' },
+            retro: 'No hay «verdadero» entre los dos sin más información — pero la teoría y la práctica señalan a la forma HT como el estimador errático, y Lohr la descarta en este mismo ejemplo por inestable. Aquí, además, 70 millones implicaría un cv del 7,5 % para un diseño construido para ser preciso.' },
           { texto: 'La SYG sale más pequeña porque deja fuera los términos de $k = l$, que la forma HT sí suma uno por uno.', correcta: false,
             retro: 'Las dos formas son insesgadas para la misma varianza: SYG no necesita los términos de $k = l$ porque los absorbe al escribir la suma con diferencias al cuadrado. La distancia entre 70,5 y 11,7 es de estabilidad, no de qué términos entran.' }
         ]

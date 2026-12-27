@@ -1,7 +1,7 @@
 {
   "norma": 1,
   "curso": 20939,
-  "generado": "2026-12-15",
+  "generado": "2026-12-27",
   "obras": {
     "aapor2016standard": {
       "rol": "primaria",
@@ -29,8 +29,10 @@
       "rol": "primaria",
       "ejemplar": false,
       "edicion_comprobada": null,
-      "capitulos": [],
-      "citas": 0,
+      "capitulos": [
+        6
+      ],
+      "citas": 1,
       "afirmaciones": {},
       "sin_marcar": 0
     },
@@ -113,9 +115,9 @@
       "capitulos": [
         6
       ],
-      "citas": 0,
+      "citas": 1,
       "afirmaciones": {},
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "gelman2006data": {
       "rol": "complementaria",
@@ -165,11 +167,11 @@
         7,
         8
       ],
-      "citas": 41,
+      "citas": 64,
       "afirmaciones": {
-        "respaldada": 35
+        "respaldada": 60
       },
-      "sin_marcar": 23
+      "sin_marcar": 2
     },
     "gutierrez2020teachingsampling": {
       "rol": "datos",
@@ -311,14 +313,13 @@
       "ejemplar": true,
       "edicion_comprobada": "1.ª ed. por la portada (Duxbury Press, sello de Brooks/Cole, ITP) y por la numeración (cap. 3 razón y regresión, cap. 4 estratificado). El escaneo no trae página de créditos, así que el año no se lee en el ejemplar: 1999 y el ISBN 978-0-534-35361-2 los da Open Library (ediciones OL7784218M, «December 15, 1999», «1 edition», y OL382186M, LCCN 98044566, consultadas el 2026-11-13), y concuerdan con la portada en editorial y lugar.",
       "capitulos": [
-        1,
-        6
+        1
       ],
       "citas": 13,
       "afirmaciones": {
         "respaldada": 14
       },
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "lohr2022sampling": {
       "rol": "basica",
@@ -334,12 +335,12 @@
         7,
         8
       ],
-      "citas": 152,
+      "citas": 172,
       "afirmaciones": {
-        "respaldada": 158,
+        "respaldada": 179,
         "con-matiz": 2
       },
-      "sin_marcar": 37
+      "sin_marcar": 13
     },
     "lumley2004analysis": {
       "rol": "datos",
@@ -348,9 +349,10 @@
       "capitulos": [
         1,
         2,
-        3
+        3,
+        6
       ],
-      "citas": 4,
+      "citas": 5,
       "afirmaciones": {},
       "sin_marcar": 0
     },
@@ -385,6 +387,17 @@
       "edicion_comprobada": null,
       "capitulos": [
         4
+      ],
+      "citas": 1,
+      "afirmaciones": {},
+      "sin_marcar": 0
+    },
+    "owen2013monte": {
+      "rol": "complementaria",
+      "ejemplar": false,
+      "edicion_comprobada": null,
+      "capitulos": [
+        6
       ],
       "citas": 1,
       "afirmaciones": {},
@@ -447,9 +460,20 @@
         6,
         7
       ],
-      "citas": 9,
+      "citas": 13,
       "afirmaciones": {},
-      "sin_marcar": 4
+      "sin_marcar": 0
+    },
+    "schaul2016prioritized": {
+      "rol": "primaria",
+      "ejemplar": false,
+      "edicion_comprobada": null,
+      "capitulos": [
+        6
+      ],
+      "citas": 1,
+      "afirmaciones": {},
+      "sin_marcar": 0
     },
     "schouten2009indicators": {
       "rol": "primaria",
@@ -459,6 +483,17 @@
         8
       ],
       "citas": 2,
+      "afirmaciones": {},
+      "sin_marcar": 0
+    },
+    "settles2009active": {
+      "rol": "complementaria",
+      "ejemplar": false,
+      "edicion_comprobada": null,
+      "capitulos": [
+        6
+      ],
+      "citas": 1,
       "afirmaciones": {},
       "sin_marcar": 0
     },
@@ -495,8 +530,10 @@
       "rol": "primaria",
       "ejemplar": false,
       "edicion_comprobada": null,
-      "capitulos": [],
-      "citas": 0,
+      "capitulos": [
+        6
+      ],
+      "citas": 1,
       "afirmaciones": {},
       "sin_marcar": 0
     },

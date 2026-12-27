@@ -93,7 +93,7 @@ print(f"V por SYG = {V_syg:.2f}   V enumerada = {(p_s * (ht - t)**2).sum():.2f}"
 #> V por SYG = 15025.67   V enumerada = 15025.67
 
 print("\n###BLOQUE-P6###\n")
-# El metodo de Sunter (Gutierrez, sec. 4.4.1), programado a mano: se recorre la
+# El metodo de Sunter (modulo 5), programado a mano: se recorre la
 # lista de mayor a menor y se decide unidad por unidad. Si ya van e_k elegidas
 # y las pi de las anteriores suman A_k, la unidad k entra con probabilidad
 #   pi_k * (n - e_k) / (n - A_k).
@@ -210,7 +210,7 @@ print("Sunter:", sorted(muestra))
 #> Sunter: [1, 2, 5, 7, 8, 9]
 
 print("\n###BLOQUE-P8###\n")
-# EJERCICIO 6 en Python: el Poisson de Sarndal et al. (p. 117).
+# EJERCICIO 6 en Python: el Poisson de Sarndal et al.
 import numpy as np                     # la solucion corre sola
 xs = np.array([54, 671, 28, 27, 29, 62, 42, 48, 33, 446, 12, 46], dtype=float)
 ys = np.array([5246, 59877, 2208, 2546, 2903, 6850, 3773, 4055, 4014, 38945, 1162, 4852], dtype=float)

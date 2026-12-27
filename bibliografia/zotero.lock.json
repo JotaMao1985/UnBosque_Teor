@@ -274,6 +274,13 @@
       "tipo": "journalArticle",
       "zotero": "YIMLZNGS"
     },
+    "owen2013monte": {
+      "adjuntos": [],
+      "etiquetas": [],
+      "rol": "complementaria",
+      "tipo": "book",
+      "zotero": "CPGMRQY5"
+    },
     "portela2007tecnicas": {
       "adjuntos": [],
       "etiquetas": [
@@ -311,12 +318,26 @@
       "tipo": "book",
       "zotero": "CC6ERYNH"
     },
+    "schaul2016prioritized": {
+      "adjuntos": [],
+      "etiquetas": [],
+      "rol": "primaria",
+      "tipo": "conferencePaper",
+      "zotero": "74755H8V"
+    },
     "schouten2009indicators": {
       "adjuntos": [],
       "etiquetas": [],
       "rol": "primaria",
       "tipo": "journalArticle",
       "zotero": "PBANZGHL"
+    },
+    "settles2009active": {
+      "adjuntos": [],
+      "etiquetas": [],
+      "rol": "complementaria",
+      "tipo": "report",
+      "zotero": "QJE5IXLC"
     },
     "siniff1964aerial": {
       "adjuntos": [],
@@ -354,5 +375,5 @@
       "zotero": "MLZ63TEE"
     }
   },
-  "zotero": "10.0.10"
+  "zotero": "10.0.11"
 }

@@ -1114,6 +1114,25 @@
     "volume": "97"
   },
   {
+    "URL": "https://artowen.su.domains/mc/",
+    "author": [
+      {
+        "family": "Owen",
+        "given": "Art B."
+      }
+    ],
+    "id": "owen2013monte",
+    "issued": {
+      "date-parts": [
+        [
+          "2013"
+        ]
+      ]
+    },
+    "title": "Monte Carlo theory, methods and examples",
+    "type": "book"
+  },
+  {
     "ISBN": "978-84-96866-13-3",
     "author": [
       {
@@ -1299,6 +1318,38 @@
     "type": "book"
   },
   {
+    "URL": "https://arxiv.org/abs/1511.05952",
+    "author": [
+      {
+        "family": "Schaul",
+        "given": "Tom"
+      },
+      {
+        "family": "Quan",
+        "given": "John"
+      },
+      {
+        "family": "Antonoglou",
+        "given": "Ioannis"
+      },
+      {
+        "family": "Silver",
+        "given": "David"
+      }
+    ],
+    "container-title": "International Conference on Learning Representations (ICLR)",
+    "id": "schaul2016prioritized",
+    "issued": {
+      "date-parts": [
+        [
+          "2016"
+        ]
+      ]
+    },
+    "title": "Prioritized Experience Replay",
+    "type": "paper-conference"
+  },
+  {
     "URL": "https://www150.statcan.gc.ca/n1/en/catalogue/12-001-X200900110887",
     "author": [
       {
@@ -1328,6 +1379,28 @@
     "title": "Indicators for the Representativeness of Survey Response",
     "type": "article-journal",
     "volume": "35"
+  },
+  {
+    "URL": "http://digital.library.wisc.edu/1793/60660",
+    "author": [
+      {
+        "family": "Settles",
+        "given": "Burr"
+      }
+    ],
+    "genre": "Computer Sciences Technical Report",
+    "id": "settles2009active",
+    "issued": {
+      "date-parts": [
+        [
+          "2009"
+        ]
+      ]
+    },
+    "number": "1648",
+    "publisher": "University of Wisconsin-Madison, Department of Computer Sciences",
+    "title": "Active Learning Literature Survey",
+    "type": "report"
   },
   {
     "DOI": "10.2307/3798104",

@@ -1,0 +1,1032 @@
+# Registro de contraste del capítulo 6 (probabilidades desiguales).
+# Qué es cada campo: precalculo/_contraste.py. Lo valida precalculo/verifica_citas.py.
+#
+# MIGRACIÓN (2026-12-21, T7.170, plan PLAN_Cap6_Citas.md). Las citas del capítulo eran texto escrito a mano.
+# Gutiérrez se cita por sección: la instantánea web no numera sus resultados ni sus ejemplos. Yates y Grundy
+# se citan de segunda mano por Lohr (2022), y Deville y Tillé y Särndal et al. (el ejercicio 6) por Gutiérrez;
+# Särndal et al., Owen, Settles, Beygelzimer et al., Schaul et al. y Lumley van como lectura, sin localizador.
+# Fase 2 (21 dic): dos lectores FU leyeron las 45; 4 salieron con matiz y se corrigieron (c6-m5-01, -07, -08, c6-m9-03).
+# Las releyó otro lector; la del ejemplo de escisión (c6-m5-07) pasó por cuatro relecturas. Quedan respaldadas.
+afirmaciones:
+- id: c6-m1-01
+  tipo: dato
+  afirmacion: Lohr (2022, §6.1 y tabla 6.1) plantea el ejemplo de cuatro supermercados, A, B, C y D, de los que
+    se conoce el área; la D tiene diez veces el área de la A y hace el 82 % de las ventas.
+  hash_texto: 4b6e34c67a8cc2dc
+  veredicto: respaldada
+  motivo: Lohr §6.1 (pp. 221-222) plantea los cuatro supermercados, y la tabla 6.1 da 100 y 1000 m2 y ventas 11
+    (A) y 245 de 300 (D, 82 %).
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.1; tabla 6.1
+    pagina: 221
+    hash_pasaje: 72f4eb9c24d17c77
+  - clave: lohr2022sampling
+    loc: §6.1; tabla 6.1
+    pagina: 221
+    hash_pasaje: 8067b3d969d7134e
+  - clave: lohr2022sampling
+    loc: §6.1; tabla 6.1
+    pagina: 221
+    hash_pasaje: 3140754a782c12a8
+- id: c6-m1-02
+  tipo: atribucion
+  afirmacion: Lohr (2022, §6.1) trae el ejemplo de las cuatro tiendas.
+  hash_texto: 423d92da547ef04c
+  veredicto: respaldada
+  motivo: el ejemplo de las cuatro tiendas está en §6.1, pp. 221-223.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.1
+    pagina: 221
+    hash_pasaje: 10aed5fa67173879
+- id: c6-m1-03
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016) trata el diseño de Poisson (§4.1), el PPT con reemplazo (§4.2) y el πPT (§4.3 y §4.4),
+    cada uno con su algoritmo de selección y un ejemplo pequeño, a mano o en R.
+  hash_texto: a9474b46d0b7a086
+  veredicto: respaldada
+  motivo: §4.1 (Poisson), §4.2 (PPT con reemplazo) y §4.3-4.4 (πPT) van en ese orden, con algoritmos (§4.1.1, §4.2.1,
+    §4.4) y ejemplos pequeños a mano o en R. En πPT el algoritmo está en §4.4, incluida en la cita.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.1; §4.2; §4.3; §4.4
+    instantanea: cap4
+    hash_pasaje: ff9512763afa856f
+  - clave: gutierrez2016estrategias
+    loc: §4.1; §4.2; §4.3; §4.4
+    instantanea: cap4
+    hash_pasaje: fab0145dc05555dd
+  - clave: gutierrez2016estrategias
+    loc: §4.1; §4.2; §4.3; §4.4
+    instantanea: cap4
+    hash_pasaje: 49a3dd007e1af77c
+  - clave: gutierrez2016estrategias
+    loc: §4.1; §4.2; §4.3; §4.4
+    instantanea: cap4
+    hash_pasaje: 84cc848a01730c04
+- id: c6-m2-01
+  tipo: historica
+  afirmacion: El estimador de Hansen–Hurwitz lleva el nombre de quienes lo propusieron en 1943 (Gutiérrez, §4.2.2).
+  hash_texto: 005c3d7b334da17e
+  veredicto: respaldada
+  motivo: §4.2.2 dice que Hansen y Hurwitz (1943) propusieron el estimador.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.2.2
+    instantanea: cap4
+    hash_pasaje: dab30233d71a098f
+- id: c6-m2-02
+  tipo: atribucion
+  afirmacion: Lohr (2022) trata el muestreo con reemplazo de una etapa en la §6.2 y demuestra en la §6.2.2 que el
+    estimador es insesgado.
+  hash_texto: c74e8f02843aff53
+  veredicto: respaldada
+  motivo: §6.2 (pp. 224-230) es el muestreo de una etapa con reemplazo y §6.2.2 (pp. 226-229) demuestra el insesgamiento
+    del estimador (y del estimador de su varianza).
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.2; §6.2.2
+    pagina: 224
+    hash_pasaje: 7c3ea363419d615f
+  - clave: lohr2022sampling
+    loc: §6.2; §6.2.2
+    pagina: 227
+    hash_pasaje: b19b472e77ac2db2
+- id: c6-m2-03
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016) presenta el diseño PPT con reemplazo (§4.2) y el estimador de Hansen–Hurwitz con
+    su varianza y la varianza estimada (§4.2.2).
+  hash_texto: 85fe19c561641b4f
+  veredicto: respaldada
+  motivo: §4.2 define el diseño PPT con reemplazo y §4.2.2 da el estimador de Hansen-Hurwitz, su varianza y la varianza
+    estimada.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.2; §4.2.2
+    instantanea: cap4
+    hash_pasaje: 3770069e30c854f8
+  - clave: gutierrez2016estrategias
+    loc: §4.2; §4.2.2
+    instantanea: cap4
+    hash_pasaje: ec764cb8d2a925d6
+- id: c6-m3-01
+  tipo: atribucion
+  afirmacion: Lohr (2022, §6.2.1) explica el método acumulativo y el de Lahiri con el ejemplo de las clases (ejemplos
+    6.2 y 6.3).
+  hash_texto: 50eb6c9e40259d05
+  veredicto: respaldada
+  motivo: §6.2.1 (pp. 224-226) describe el método acumulativo y el de Lahiri; los ejemplos 6.2 (p. 224) y 6.3 (p.
+    226) los aplican a las clases.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.2.1; ejemplo 6.2; ejemplo 6.3
+    pagina: 224
+    hash_pasaje: abf9af274d60ba97
+  - clave: lohr2022sampling
+    loc: §6.2.1; ejemplo 6.2; ejemplo 6.3
+    pagina: 224
+    hash_pasaje: 29d6a6b22924d41d
+  - clave: lohr2022sampling
+    loc: §6.2.1; ejemplo 6.2; ejemplo 6.3
+    pagina: 226
+    hash_pasaje: eb1c59c3e7b81009
+- id: c6-m3-02
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016) explica paso a paso el método acumulativo total (§4.2.1.1), que atribuye a Hansen,
+    Hurwitz y Madow (1953), y el de Lahiri (1951) (§4.2.1.2).
+  hash_texto: 1edee225fabfdd14
+  veredicto: respaldada
+  motivo: §4.2.1.1 atribuye el acumulativo total a Hansen et al. (1953), que en la bibliografía del capítulo es
+    Hansen, Hurwitz y Madow; §4.2.1.2 da el de Lahiri por pasos.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.2.1.1; §4.2.1.2
+    instantanea: cap4
+    hash_pasaje: 8be0dbc75a50663a
+  - clave: gutierrez2016estrategias
+    loc: §4.2.1.1; §4.2.1.2
+    instantanea: cap4
+    hash_pasaje: 252e147074c77924
+- id: c6-m4-01
+  tipo: dato
+  afirmacion: 'En los ejemplos 6.8 y 6.9, Lohr (2022) sortea las cuatro tiendas extracción a extracción: la primera
+    con las ψ, la segunda entre las tres que quedan con ψ/(1 − ψ_k).'
+  hash_texto: 4350b446416dcea6
+  veredicto: respaldada
+  motivo: el ejemplo 6.8 (pp. 234-235) sortea las cuatro tiendas extracción a extracción con ψ/(1 − ψ) en la segunda,
+    y el 6.9 (pp. 236-237) usa ese sorteo.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 6.8; ejemplo 6.9
+    pagina: 234
+    hash_pasaje: 8dc2e6d51e993f71
+  - clave: lohr2022sampling
+    loc: ejemplo 6.8; ejemplo 6.9
+    pagina: 237
+    hash_pasaje: a637a6bec339d629
+- id: c6-m4-02
+  tipo: atribucion
+  afirmacion: Lohr (2022, §6.4.2) atribuye ese método de extracción a extracción a Yates y Grundy (1953).
+  hash_texto: 0457fe446fae80b3
+  veredicto: respaldada
+  motivo: §6.4.2 (p. 239) llama al método extracción a extracción «due to Yates and Grundy (1953)».
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.4.2
+    pagina: 239
+    hash_pasaje: ae0ca6169e8b3a70
+- id: c6-m4-03
+  tipo: atribucion
+  afirmacion: Lohr (2022) trata el muestreo sin reemplazo con probabilidades desiguales en la §6.4; los ejemplos
+    6.8 y 6.9 son las cuatro tiendas sorteadas extracción a extracción; la tabla 6.6 da sus π_kl, y la §6.6 trae
+    las demostraciones.
+  hash_texto: 2610f665bb6b4644
+  veredicto: respaldada
+  motivo: §6.4, ejemplos 6.8 y 6.9, tabla 6.6 (p. 235, πik) y §6.6 (pp. 247-254, demostraciones) contienen lo dicho.
+    «La última sección» se entiende como la última citada, no la última del capítulo.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.4; ejemplo 6.8; ejemplo 6.9; tabla 6.6; §6.6
+    pagina: 233
+    hash_pasaje: a419a67b7d4a63f6
+  - clave: lohr2022sampling
+    loc: §6.4; ejemplo 6.8; ejemplo 6.9; tabla 6.6; §6.6
+    pagina: 234
+    hash_pasaje: b3f448097eb96b11
+  - clave: lohr2022sampling
+    loc: §6.4; ejemplo 6.8; ejemplo 6.9; tabla 6.6; §6.6
+    pagina: 237
+    hash_pasaje: 099eb5c71d3a328e
+  - clave: lohr2022sampling
+    loc: §6.4; ejemplo 6.8; ejemplo 6.9; tabla 6.6; §6.6
+    pagina: 235
+    hash_pasaje: 2a79a9717dddab0d
+  - clave: lohr2022sampling
+    loc: §6.4; ejemplo 6.8; ejemplo 6.9; tabla 6.6; §6.6
+    pagina: 247
+    hash_pasaje: 31c109caf76cfca4
+- id: c6-m4-04
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016, §4.3) presenta el πPT como caso general de la mayoría de los diseños sin reemplazo;
+    con x constante da probabilidades iguales, π_k = n/N.
+  hash_texto: 78831ee1f967c796
+  veredicto: respaldada
+  motivo: §4.3 presenta el πPT como generalización de la mayoría de diseños sin reemplazo y muestra que con x constante
+    π = n/N.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.3
+    instantanea: cap4
+    hash_pasaje: 4b7ae7edfe45d7b3
+  - clave: gutierrez2016estrategias
+    loc: §4.3
+    instantanea: cap4
+    hash_pasaje: 03b2139f684db4d4
+- id: c6-m5-01
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016, §4.3) llama πPT al diseño con π proporcional a x, y Lohr (2022, §6.4) lo trata dentro
+    del muestreo con probabilidades desiguales sin reemplazo (unequal-probability sampling without replacement).
+  hash_texto: 6fec3928afde95a8
+  veredicto: respaldada
+  motivo: Gutiérrez §4.3 se titula «Diseño de muestreo πPT», y Lohr trata las inclusiones proporcionales al tamaño
+    dentro de la §6.4 «Unequal-Probability Sampling without Replacement» (pp. 233–243). Lohr no usa la sigla πPT
+    en esas páginas, y el material no se la atribuye.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6 (tanda A o B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.3
+    instantanea: cap4
+    hash_pasaje: 28d268c2b9519893
+  - clave: lohr2022sampling
+    loc: §6.4
+    pagina: 233
+    hash_pasaje: 40d5f7453005c16b
+  - clave: lohr2022sampling
+    loc: §6.4
+    pagina: 239
+    hash_pasaje: cba0225382348845
+- id: c6-m5-02
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016, §4.4) presenta varios algoritmos πPT de tamaño fijo, entre ellos el de Brewer, el
+    de Sunter y la escisión.
+  hash_texto: fde06d5780b42b32
+  veredicto: respaldada
+  motivo: §4.4 presenta Brewer (§4.4.0.2), Sunter (§4.4.1) y escisión (§4.4.2), todos de tamaño fijo. Ver «Otras
+    observaciones» sobre Brewer (solo n = 2).
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.4
+    instantanea: cap4
+    hash_pasaje: 6ae96e332676b7cf
+  - clave: gutierrez2016estrategias
+    loc: §4.4
+    instantanea: cap4
+    hash_pasaje: 599e93a69e78d479
+  - clave: gutierrez2016estrategias
+    loc: §4.4
+    instantanea: cap4
+    hash_pasaje: 82c44264ab3d94cf
+- id: c6-m5-03
+  tipo: resultado
+  afirmacion: 'Gutiérrez (2016, §4.4.1): el método de Sunter pide la lista ordenada de mayor a menor, y las π que
+    induce no son exactamente proporcionales a x, porque las unidades más pequeñas comparten una misma π; para sortear
+    con él usa TeachingSampling::S.piPS.'
+  hash_texto: 7175ae9830e207b0
+  veredicto: respaldada
+  motivo: §4.4.1 exige orden descendente y que las unidades pequeñas compartan π, dice que las π no son estrictamente
+    proporcionales y usa S.piPS de TeachingSampling.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.4.1
+    instantanea: cap4
+    hash_pasaje: cf42dbc5123bd306
+  - clave: gutierrez2016estrategias
+    loc: §4.4.1
+    instantanea: cap4
+    hash_pasaje: 44a78433a5897ab0
+  - clave: gutierrez2016estrategias
+    loc: §4.4.1
+    instantanea: cap4
+    hash_pasaje: e39d777896da26b1
+- id: c6-m5-04
+  tipo: resultado
+  afirmacion: Gutiérrez (2016, §4.2.3) da un criterio exacto para saber si el PPT con reemplazo gana al MAS con
+    reemplazo, resultado que demostró Raj en 1954.
+  hash_texto: 53acaf874bd2ad58
+  veredicto: respaldada
+  motivo: §4.2.3 atribuye a Raj (1954) la demostración de Var_MRAS − Var_PPT = (N²/m) Cov(x, y²/x).
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3
+    instantanea: cap4
+    hash_pasaje: 5c521f2923edf041
+- id: c6-m5-05
+  tipo: atribucion
+  afirmacion: 'Gutiérrez (2016, §4.2.3), citando a Lehtonen y Pahkinen, da una lectura geométrica: para que el PPT
+    gane, la recta de y sobre x tiene que pasar cerca del origen.'
+  hash_texto: 3a6a6fad6ea879db
+  veredicto: respaldada
+  motivo: 'Gutiérrez §4.2.3 cita a Lehtonen y Pahkinen (2003): para que el PPT supere al MAS con reemplazo, β0 debe
+    ser pequeña, es decir, la recta de regresión debe ajustar cerca del origen. La frase que sigue en el párrafo
+    («El criterio es exacto...») es del material; ver Otras observaciones.'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6 (tanda A o B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3
+    instantanea: cap4
+    hash_pasaje: 5acedf1556525381
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3
+    instantanea: cap4
+    hash_pasaje: c29007af4210682f
+- id: c6-m5-06
+  tipo: dato
+  afirmacion: 'Gutiérrez (2016, §4.4.2.2) aplica la escisión de soporte mínimo a cinco personas con n = 3: Leslie,
+    Yves, Ken, Erik y Sharon, con x = 50, 52, 60, 75 y 100.'
+  hash_texto: e5c30d6b97abdf5c
+  veredicto: respaldada
+  motivo: el ejemplo de §4.4.2.2 (soporte mínimo) usa las cinco personas con esas x y n = 3, y sale en cuatro etapas
+    con cinco muestras.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: c2b10a9238895114
+  - clave: gutierrez2016estrategias
+    loc: §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: 45c13557feb36999
+- id: c6-m5-07
+  tipo: dato
+  afirmacion: En ese ejemplo, Gutiérrez (2016, §4.4.2.2) trabaja con las π y los λ a dos decimales; para Leslie
+    y Sharon toma 0,44 y 0,90 (el redondeo de 3x/337 sería 0,45 y 0,89), y sus λ de las etapas 2, 3 y 4 son 0,06,
+    0,02 y 0,78.
+  hash_texto: a95c8087702dd10d
+  veredicto: respaldada
+  motivo: 'En §4.4.2.2 (Ejemplo y tabla de mínimo soporte, cap4) Gutiérrez usa π = (0,46; 0,53; 0,67; 0,90; 0,44)
+    y λ(2), λ(3), λ(4) = 0,06, 0,02, 0,78, con dos decimales, y el redondeo de 50·3/337 y 100·3/337 sería 0,45 y
+    0,89. El 0,29 de Erik (0,298 truncado, no redondeado) queda cubierto por «redondear en cada paso» y no hace
+    falta decirlo: es una explicación del material, y aun redondeando bien con sus π saldría λ(4) = 0,76, distinto
+    del exacto 0,752.'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A, y cuatro relecturas de las versiones corregidas
+    (Sonnet, contexto limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: c297bef5f5d93f78
+  - clave: gutierrez2016estrategias
+    loc: §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: b8d8d6d02d3b774c
+  - clave: gutierrez2016estrategias
+    loc: §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: e9f8a247ac1efd8e
+- id: c6-m5-08
+  tipo: atribucion
+  afirmacion: Lohr (2022) trata en §6.4.1 y §6.4.2 el muestreo sin reemplazo con probabilidades desiguales y cómo
+    sortearlo; su ejemplo 6.10 es agpps, y los estados (statepps) salen en sus ejercicios, con reemplazo (ejercicios
+    6.9 y 6.10).
+  hash_texto: 1e79f9e17528e9e0
+  veredicto: respaldada
+  motivo: '§6.4.1 (pp. 235–239) da el HT sin reemplazo, §6.4.2 (p. 239) la selección y el ejemplo 6.10 usa agpps.
+    statepps solo aparece en los ejercicios (pp. 260–261): el 6.9 sortea con reemplazo y el 6.10 usa esa muestra.'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6 (tanda A o B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.4.1; §6.4.2; ejemplo 6.10; ejercicio 6.9; ejercicio 6.10
+    pagina: 235
+    hash_pasaje: 99c40cbc88e56587
+  - clave: lohr2022sampling
+    loc: §6.4.1; §6.4.2; ejemplo 6.10; ejercicio 6.9; ejercicio 6.10
+    pagina: 239
+    hash_pasaje: cba0225382348845
+  - clave: lohr2022sampling
+    loc: §6.4.1; §6.4.2; ejemplo 6.10; ejercicio 6.9; ejercicio 6.10
+    pagina: 238
+    hash_pasaje: f8380b989109c8f4
+  - clave: lohr2022sampling
+    loc: §6.4.1; §6.4.2; ejemplo 6.10; ejercicio 6.9; ejercicio 6.10
+    pagina: 260
+    hash_pasaje: f776395ad9f27e66
+  - clave: lohr2022sampling
+    loc: §6.4.1; §6.4.2; ejemplo 6.10; ejercicio 6.9; ejercicio 6.10
+    pagina: 260
+    hash_pasaje: 6fa606e99dd5a231
+- id: c6-m5-09
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016) da el criterio de Raj (§4.2.3); el ejemplo con BigLucy, con el ingreso como medida
+    de tamaño, donde la recta de los empleados sobre el ingreso corta el eje en 29 y la de los impuestos en −13,7
+    (§4.2.4); π_k ∝ x_k y la inclusión forzosa (§4.3); y los métodos de Brewer (§4.4.0.2), Sunter (§4.4.1) y escisión
+    (§4.4.2.2). No trata el πPT sistemático.
+  hash_texto: ea09c0fd6413e5cc
+  veredicto: respaldada
+  motivo: cada sección contiene lo dicho (Raj en §4.2.3; BigLucy con interceptos 29,12 y −13,68 en §4.2.4; inclusión
+    forzosa en §4.3; Brewer, Sunter y escisión en §4.4.0.2, §4.4.1 y §4.4.2.2), y el capítulo 4 no trata el πPT
+    sistemático.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4; §4.3; §4.4.0.2; §4.4.1; §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: 5c521f2923edf041
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4; §4.3; §4.4.0.2; §4.4.1; §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: 6e0883d814d3fea4
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4; §4.3; §4.4.0.2; §4.4.1; §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: a8115c0e221ed2cd
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4; §4.3; §4.4.0.2; §4.4.1; §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: 52f13b2e8b96ac05
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4; §4.3; §4.4.0.2; §4.4.1; §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: b31ac718111cef5c
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4; §4.3; §4.4.0.2; §4.4.1; §4.4.2.2
+    instantanea: cap4
+    hash_pasaje: 29411be5274a00bb
+- id: c6-m5-10
+  tipo: atribucion
+  afirmacion: 'Gutiérrez (2016, §4.4.2): el artículo de Deville y Tillé (1998) propuso el método de escisión, entre
+    otros métodos nuevos.'
+  hash_texto: 203d7077e6739dcd
+  veredicto: respaldada
+  motivo: §4.4.2 dice que Deville y Tillé (1998) presentan ocho métodos nuevos, entre ellos el de escisión, propuesto
+    por ellos.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.4.2
+    instantanea: cap4
+    hash_pasaje: 828ff9b0eead751f
+- id: c6-m6-01
+  tipo: resultado
+  afirmacion: Gutiérrez (2016, §4.1.3) señala un efecto del diseño de Poisson que no tienen los diseños de tamaño
+    fijo.
+  hash_texto: 109950636806122d
+  veredicto: respaldada
+  motivo: '§4.1.3 (instantánea cap4): con π proporcional a y, el HT queda t_y·n(S)/n y su variación viene del tamaño
+    de muestra, por lo que el autor remite a diseños de tamaño fijo (razonamiento que atribuye en parte a Särndal
+    et al.).'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.1.3
+    instantanea: cap4
+    hash_pasaje: 927b6e2d178b4422
+  - clave: gutierrez2016estrategias
+    loc: §4.1.3
+    instantanea: cap4
+    hash_pasaje: 4e6ba24041ebc7c7
+- id: c6-m6-02
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016, §4.1.3) propone el estimador alternativo N·t̂_y,π / N̂_π.
+  hash_texto: aa86ff4d554f78bc
+  veredicto: respaldada
+  motivo: §4.1.3 (cap4) propone el «estimador alternativo» HT·N/N̂π para el total bajo Poisson.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.1.3
+    instantanea: cap4
+    hash_pasaje: d9703c39e58310e7
+- id: c6-m6-03
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016) presenta el diseño de Poisson (§4.1), su algoritmo (§4.1.1), el resultado sobre π
+    ∝ y y el estimador alternativo (§4.1.3).
+  hash_texto: d58b2252628a0dc2
+  veredicto: respaldada
+  motivo: §4.1 define el diseño de Poisson, §4.1.1 da el algoritmo de selección y §4.1.3 trae el resultado sobre
+    π proporcional a y y el estimador alternativo.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.1; §4.1.1; §4.1.3
+    instantanea: cap4
+    hash_pasaje: 6e9db9bbddca4f17
+  - clave: gutierrez2016estrategias
+    loc: §4.1; §4.1.1; §4.1.3
+    instantanea: cap4
+    hash_pasaje: ff9512763afa856f
+  - clave: gutierrez2016estrategias
+    loc: §4.1; §4.1.1; §4.1.3
+    instantanea: cap4
+    hash_pasaje: 4c3903c5ac4bdb87
+- id: c6-m6-04
+  tipo: atribucion
+  afirmacion: Lohr (2022) presenta el muestreo 3-P de los forestales, un caso de Poisson, en el ejemplo 6.14, y
+    lo desarrolla en el ejercicio 6.27.
+  hash_texto: 138714d9401abb8e
+  veredicto: respaldada
+  motivo: El ejemplo 6.14 (pp. 245–246) presenta el muestreo 3-P forestal como caso particular de Poisson; el ejercicio
+    6.27 (p. 265, según el índice y la remisión de la p. 246) desarrolla el muestreo de Poisson.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 6.14; ejercicio 6.27
+    pagina: 245
+    hash_pasaje: 7b0f39995ff3e5ad
+  - clave: lohr2022sampling
+    loc: ejemplo 6.14; ejercicio 6.27
+    pagina: 246
+    hash_pasaje: b40cdf352c29f748
+  - clave: lohr2022sampling
+    loc: ejemplo 6.14; ejercicio 6.27
+    pagina: 265
+    hash_pasaje: 1e713162c28e42f2
+- id: c6-m7-01
+  tipo: dato
+  afirmacion: 'agpps (Lohr, 2022, ejemplo 6.10): quince condados de EE. UU. sorteados del archivo agpop con π proporcional
+    a acres87, para estimar el total de acres92.'
+  hash_texto: 04d277a1b16ef626
+  veredicto: respaldada
+  motivo: 'Ejemplo 6.10 (p. 238): 15 condados de agpop con probabilidad proporcional a acres87, para estimar el
+    total de acres92.'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 6.10
+    pagina: 238
+    hash_pasaje: 4f1c4c08dd80e8ea
+  - clave: lohr2022sampling
+    loc: ejemplo 6.10
+    pagina: 238
+    hash_pasaje: f70a643bdee50499
+- id: c6-m7-02
+  tipo: regla
+  afirmacion: Lohr (2022, ec. 6.24) recomienda en general la aproximación con reemplazo de la varianza.
+  hash_texto: 36a07d480e4d345b
+  veredicto: respaldada
+  motivo: 'P. 238, justo después de la ec. 6.24: Lohr recomienda en general ese estimador (con la salvedad de que
+    puede sobrestimar si n/N es grande).'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ec. 6.24
+    pagina: 238
+    hash_pasaje: c0194d4db14df396
+- id: c6-m7-03
+  tipo: resultado
+  afirmacion: Gutiérrez (2016, §4.4.3) presenta, para los diseños exponenciales, una aproximación de la varianza
+    que solo usa las π de primer orden.
+  hash_texto: e1375afb6ec846ba
+  veredicto: respaldada
+  motivo: §4.4.3 (cap4) da, para la familia de diseños exponenciales, una aproximación (atribuida a Deville y Tillé,
+    con b_k de Hájek y c_k de Deville) que solo usa π de primer orden.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.4.3
+    instantanea: cap4
+    hash_pasaje: 7569ae9140e12061
+  - clave: gutierrez2016estrategias
+    loc: §4.4.3
+    instantanea: cap4
+    hash_pasaje: d822f6a389f68681
+- id: c6-m7-04
+  tipo: atribucion
+  afirmacion: Lohr (2022, §6.4.1) da los dos estimadores de la varianza (ecs. 6.22 y 6.23) y la aproximación con
+    reemplazo (ec. 6.24), con agpps como ejemplo 6.10.
+  hash_texto: 3c6a06c67b274162
+  veredicto: respaldada
+  motivo: §6.4.1 (pp. 235–239) contiene las ecs. 6.22 y 6.23 (p. 236), la 6.24 (p. 238) y el ejemplo 6.10 con agpps
+    (pp. 238–239).
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.4.1; ec. 6.22; ec. 6.23; ec. 6.24; ejemplo 6.10
+    pagina: 235
+    hash_pasaje: 99c40cbc88e56587
+  - clave: lohr2022sampling
+    loc: §6.4.1; ec. 6.22; ec. 6.23; ec. 6.24; ejemplo 6.10
+    pagina: 236
+    hash_pasaje: d531480b46daeb8f
+  - clave: lohr2022sampling
+    loc: §6.4.1; ec. 6.22; ec. 6.23; ec. 6.24; ejemplo 6.10
+    pagina: 236
+    hash_pasaje: 0aad2b3000435ed0
+  - clave: lohr2022sampling
+    loc: §6.4.1; ec. 6.22; ec. 6.23; ec. 6.24; ejemplo 6.10
+    pagina: 238
+    hash_pasaje: 8ea87433b5795014
+  - clave: lohr2022sampling
+    loc: §6.4.1; ec. 6.22; ec. 6.23; ec. 6.24; ejemplo 6.10
+    pagina: 238
+    hash_pasaje: f8380b989109c8f4
+- id: c6-m7-05
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016) escribe la varianza del HT y su estimador con Δ_kl, la forma SYG (§4.3), y da la
+    aproximación de Hájek–Deville, que no pide π_kl (§4.4.3).
+  hash_texto: 2b68151ff712a23e
+  veredicto: respaldada
+  motivo: §4.3 da la varianza del HT y su estimador con Δ_kl en la forma de diferencias al cuadrado (la SYG, aunque
+    allí no se la nombra así) y §4.4.3 la aproximación con b_k de Hájek y c_k de Deville, sin π_kl.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.3; §4.4.3
+    instantanea: cap4
+    hash_pasaje: 8e8f0403c1ea34bd
+  - clave: gutierrez2016estrategias
+    loc: §4.3; §4.4.3
+    instantanea: cap4
+    hash_pasaje: 015c8bdb1a54307e
+  - clave: gutierrez2016estrategias
+    loc: §4.3; §4.4.3
+    instantanea: cap4
+    hash_pasaje: e0ca69dbe53afacb
+- id: c6-m8-01
+  tipo: historica
+  afirmacion: 'El problema del elefante viene de un ejemplo de Basu (1971) que cuenta Lohr (2022, §6.7): un dueño
+    de circo quiere estimar el peso de sus 50 elefantes pesando uno; su estadístico sortea el mediano con probabilidad
+    99/100 y cada uno de los otros 49 con 1/4900.'
+  hash_texto: 97aa74a8344333b8
+  veredicto: respaldada
+  motivo: §6.7 (pp. 255–256) cuenta el ejemplo de Basu (1971) con 50 elefantes, probabilidades 99/100 y 1/4900,
+    y estimaciones insesgadas pero absurdas.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.7
+    pagina: 255
+    hash_pasaje: b43b37b8167a24d8
+  - clave: lohr2022sampling
+    loc: §6.7
+    pagina: 256
+    hash_pasaje: 5a17248c2fcf2e71
+  - clave: lohr2022sampling
+    loc: §6.7
+    pagina: 256
+    hash_pasaje: 8868fd2c47b676a6
+- id: c6-m8-02
+  tipo: atribucion
+  afirmacion: 'Lohr (2022, §6.7) cierra la historia: con x_i, el peso de cada elefante hace tres años, el estimador
+    de razón t_x·y_i/x_i; con él, el estadístico quizá habría conservado su puesto aun con aquel mal diseño.'
+  hash_texto: 03c16fc1db85df63
+  veredicto: respaldada
+  motivo: §6.7 (p. 256) cierra con el estimador de razón basado en el peso de hace tres años y dice que así el estadístico
+    quizá habría salvado el puesto pese al mal diseño.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.7
+    pagina: 256
+    hash_pasaje: 7c4bd12c617a00fb
+  - clave: lohr2022sampling
+    loc: §6.7
+    pagina: 256
+    hash_pasaje: 301e64afa834093e
+- id: c6-m8-03
+  tipo: atribucion
+  afirmacion: Lohr (2022, §6.7) trata el problema del elefante, un HT insesgado e inútil cuando las π no acompañan
+    a la variable, y cómo pudo salvarlo el estimador de razón.
+  hash_texto: bc881a7de1ecded8
+  veredicto: respaldada
+  motivo: §6.7 (pp. 255–256) presenta el problema del elefante como ejemplo famoso de HT mal aplicado y el rescate
+    con el estimador de razón.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.7
+    pagina: 255
+    hash_pasaje: d2b31637275172e8
+  - clave: lohr2022sampling
+    loc: §6.7
+    pagina: 256
+    hash_pasaje: e9474ca21cc6b6b6
+- id: c6-m9-01
+  tipo: dato
+  afirmacion: El marco classes trae las 15 clases de estadística de una universidad, con 647 estudiantes en total
+    (Lohr, 2022, ejemplo 6.2 y tabla 6.2).
+  hash_texto: 5b3e797ac9f9fa6c
+  veredicto: respaldada
+  motivo: 'Ejemplo 6.2 y tabla 6.2 (p. 224): 15 clases introductorias de estadística con 647 estudiantes en total.'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 6.2; tabla 6.2
+    pagina: 224
+    hash_pasaje: 6ffd23efbb3ffea0
+  - clave: lohr2022sampling
+    loc: ejemplo 6.2; tabla 6.2
+    pagina: 224
+    hash_pasaje: 5a192bcbc6b92774
+- id: c6-m9-02
+  tipo: dato
+  afirmacion: En el ejemplo 6.11, Lohr (2022) sortea n = 5 clases sin reemplazo con π_i = 5M_i/647; salen la 1,
+    la 4, la 9, la 10 y la 14, y no dice con qué algoritmo.
+  hash_texto: 3761b0419b39d6c6
+  veredicto: respaldada
+  motivo: 'Ejemplo 6.11 (pp. 241–242): muestra en dos etapas sin reemplazo con π proporcional a M_i; la tabla 6.8
+    muestra las clases 4, 10, 1, 9 y 14, y el texto no nombra el algoritmo.'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 6.11
+    pagina: 241
+    hash_pasaje: cc9088127ba08be9
+  - clave: lohr2022sampling
+    loc: ejemplo 6.11
+    pagina: 241
+    hash_pasaje: 233be37fcc3ad8f7
+- id: c6-m9-03
+  tipo: dato
+  afirmacion: 'Lohr (2022, ejemplo 6.12) describe la encuesta de seroprevalencia de COVID-19 en España: secciones
+    censales sorteadas con PPT y 24 hogares en cada una; dentro de cada estrato la muestra seleccionada era aproximadamente
+    autoponderada, y cada sección daba aproximadamente la misma carga de trabajo, conocida de antemano.'
+  hash_texto: 2269817d1e0cf688
+  veredicto: respaldada
+  motivo: 'El ejemplo 6.12 (p. 243) dice las cuatro cosas: secciones censales con probabilidad proporcional a la
+    población, 24 hogares por sección, muestra aproximadamente autoponderada dentro de cada estrato y carga de trabajo
+    aproximadamente igual y conocida de antemano.'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6 (tanda A o B) y relector de las corregidas (Sonnet, contexto
+    limpio); los pasajes se grabaron por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 6.12
+    pagina: 243
+    hash_pasaje: d0e957f1867f83fc
+  - clave: lohr2022sampling
+    loc: ejemplo 6.12
+    pagina: 243
+    hash_pasaje: f20ac370ded0ea4f
+  - clave: lohr2022sampling
+    loc: ejemplo 6.12
+    pagina: 243
+    hash_pasaje: c590e46107995f7f
+- id: c6-m9-04
+  tipo: atribucion
+  afirmacion: 'Gutiérrez (2016, §7.3.1): fijar el número de entrevistas por UPM es una forma de controlar el trabajo
+    de campo.'
+  hash_texto: 2f15e87c407d9713
+  veredicto: respaldada
+  motivo: §7.3.1 (cap7) dice que los diseños autoponderados se usan cuando se quiere controlar el trabajo de campo,
+    con un número constante de entrevistas por UPM.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §7.3.1
+    instantanea: cap7
+    hash_pasaje: 38ec3fa9d8f4b32c
+- id: c6-m9-05
+  tipo: regla
+  afirmacion: Lohr (2022, ejemplo 6.11) advierte que, con n/N = 5/15, la aproximación con reemplazo probablemente
+    sobrestima la varianza.
+  hash_texto: 3d7cf82df1309f6d
+  veredicto: respaldada
+  motivo: 'Ejemplo 6.11 (p. 242): como n = 5 es grande frente a N = 15, el error estándar con reemplazo probablemente
+    es una sobrestimación.'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 6.11
+    pagina: 242
+    hash_pasaje: e067c14cf4c0bfe3
+- id: c6-m9-06
+  tipo: atribucion
+  afirmacion: Lohr (2022) trata las dos etapas con reemplazo (§6.3) y sin reemplazo (§6.4.3 y §6.4.4), con classpps
+    como ejemplo 6.11, y explica en el ejemplo 6.12 por qué las encuestas grandes en persona sortean sus UPM con
+    pps.
+  hash_texto: de44c7c3d6bbbf8a
+  veredicto: respaldada
+  motivo: §6.3 (con reemplazo), §6.4.3–6.4.4 (sin reemplazo), ejemplo 6.11 con classpps y ejemplo 6.12 sobre pps
+    en encuestas presenciales, en las páginas indicadas.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.3; §6.4.3; §6.4.4; ejemplo 6.11; ejemplo 6.12
+    pagina: 230
+    hash_pasaje: fd2dc48154e571cc
+  - clave: lohr2022sampling
+    loc: §6.3; §6.4.3; §6.4.4; ejemplo 6.11; ejemplo 6.12
+    pagina: 239
+    hash_pasaje: d960c06d998f7a29
+  - clave: lohr2022sampling
+    loc: §6.3; §6.4.3; §6.4.4; ejemplo 6.11; ejemplo 6.12
+    pagina: 240
+    hash_pasaje: 79b5e27d4a86feef
+  - clave: lohr2022sampling
+    loc: §6.3; §6.4.3; §6.4.4; ejemplo 6.11; ejemplo 6.12
+    pagina: 241
+    hash_pasaje: 465d064e730b9241
+  - clave: lohr2022sampling
+    loc: §6.3; §6.4.3; §6.4.4; ejemplo 6.11; ejemplo 6.12
+    pagina: 243
+    hash_pasaje: db96fd7ce1e2de1c
+- id: c6-m9-07
+  tipo: atribucion
+  afirmacion: 'Gutiérrez (2016, §7.3.1) trata los diseños autoponderados: πPT en la primera etapa y el mismo número
+    de unidades en la segunda.'
+  hash_texto: 2cc34efa0e26039c
+  veredicto: respaldada
+  motivo: '§7.3.1 (cap7): πPT por tamaño en la primera etapa y tamaño constante n_0 en la segunda.'
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §7.3.1
+    instantanea: cap7
+    hash_pasaje: a4507c91f9fccdd0
+  - clave: gutierrez2016estrategias
+    loc: §7.3.1
+    instantanea: cap7
+    hash_pasaje: 72ae16cef01a7134
+- id: c6-m10-01
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016) da la varianza del PPT con reemplazo (§4.2.2) y aplica el PPT a BigLucy (§4.2.4).
+  hash_texto: 22f2a5abc3d0e24d
+  veredicto: respaldada
+  motivo: §4.2.2 da la varianza del estimador de Hansen-Hurwitz en PPT y §4.2.4 lo aplica a BigLucy.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.2.2; §4.2.4
+    instantanea: cap4
+    hash_pasaje: 7d28c02dbc0f1c3f
+  - clave: gutierrez2016estrategias
+    loc: §4.2.2; §4.2.4
+    instantanea: cap4
+    hash_pasaje: 4d771a9e8087c07e
+- id: c6-m11-01
+  tipo: atribucion
+  afirmacion: Los ejercicios 5 y 6 del módulo 11 vienen de los ejercicios de Gutiérrez (2016, §4.5).
+  hash_texto: d7ccdbe6a448272b
+  veredicto: respaldada
+  motivo: Los dos enunciados (población de 10 con tamaños dados; Poisson con N = 284) están entre los ejercicios
+    de §4.5.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.5
+    instantanea: cap4
+    hash_pasaje: 7fc4e24df7f5bdce
+  - clave: gutierrez2016estrategias
+    loc: §4.5
+    instantanea: cap4
+    hash_pasaje: 55fa2e0a78806b21
+- id: c6-m11-02
+  tipo: dato
+  afirmacion: 'Ejercicio de Gutiérrez (2016, §4.5): una población de 10 unidades con tamaños 62, 151, 76, 77, 80,
+    60, 194, 78, 74 y 61 (suman 913), y una muestra de tamaño esperado 6.'
+  hash_texto: 3d3b756b0e1987e3
+  veredicto: respaldada
+  motivo: §4.5 trae los diez tamaños en el mismo orden (suman 913) y pide tamaño esperado 6.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.5
+    instantanea: cap4
+    hash_pasaje: 4e02ca2e6e1264b6
+- id: c6-m11-03
+  tipo: dato
+  afirmacion: 'Ejercicio de Särndal et al. (1992) recogido por Gutiérrez (2016, §4.5): N = 284, Poisson con tamaño
+    esperado 10 y π proporcional a x, t_x = 8182; salieron 12 elementos.'
+  hash_texto: 5f604f1633fed0c5
+  veredicto: respaldada
+  motivo: §4.5 atribuye el ejercicio a Särndal et al. 1992, p. 117, con N = 284, tamaño esperado 10, t_x = 8182
+    y 12 elementos; las 12 parejas (x, y) de la tabla coinciden una a una.
+  redactado_por: sesión maestra, migración de citas del cap. 6 (T7.170)
+  verificado_por: lector FU de la migración del cap. 6, tanda B (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-21
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.5
+    instantanea: cap4
+    hash_pasaje: b6b3b722a7aadb39
+  - clave: gutierrez2016estrategias
+    loc: §4.5
+    instantanea: cap4
+    hash_pasaje: 4b2a1ffad8ad91b0

@@ -3,7 +3,7 @@ Sys.setlocale("LC_CTYPE", "en_US.UTF-8")
 options(warn = 1, survey.lonely.psu = "adjust")
 
 cat("\n###BLOQUE-R1###\n")
-# Cuatro tiendas y sus ventas (Lohr, §6.1 y Tabla 6.1): la
+# Cuatro tiendas y sus ventas (el ejemplo de Lohr del modulo 1): la
 # tienda D tiene diez veces el area de la A. Si el sorteo las trata igual,
 # el azar decide si la muestra ve el 82 % de las ventas o el 4 %.
 library(survey)               # el diseno y sus estimadores
@@ -190,8 +190,8 @@ round(tiendas$ventas / pi_k, 1)
 #> [1]  29.3  48.0  52.4 326.7
 
 cat("\n###BLOQUE-R5c###\n")
-# Otro diseno sin reemplazo con las mismas tiendas: el de Lohr (ejemplos 6.8 y
-# 6.9), extraccion a extraccion. La primera tienda sale con psi; la segunda,
+# Otro diseno sin reemplazo con las mismas tiendas: el de Lohr (modulo 4),
+# extraccion a extraccion. La primera tienda sale con psi; la segunda,
 # entre las tres que quedan, con psi_l / (1 - psi_k). Cada pareja puede salir
 # en dos ordenes, y su p(s) suma los dos:
 p_lohr <- apply(muestras, 1, function(m) {
@@ -427,7 +427,7 @@ c(alfabetica = pares_cero(UPsystematicpi2(p9)),
 #>           830           828
 
 cat("\n###BLOQUE-R21###\n")
-# Antes de muestrear: el criterio de Raj (Gutierrez, Resultado 4.2.7). Con
+# Antes de muestrear: el criterio de Raj (modulo 5). Con
 # reemplazo, la varianza del PPT y la del MAS con reemplazo, con n extracciones
 # (Gutierrez las llama m), difieren en
 #   V_MRAS - V_PPT = (N^2 / n) Cov(x, y^2 / x),
@@ -479,7 +479,7 @@ v_syg <- function(P2, p, y) {
   d <- y / p; D <- outer(p, p) - P2; diag(D) <- 0
   sum(D * outer(d, d, "-")^2) / 2
 }
-# La escision de soporte minimo, como la presenta Gutierrez (ej. 4.4.2): la
+# La escision de soporte minimo, como la presenta Gutierrez (modulo 5): la
 # lista se ordena una vez por pi creciente; en cada etapa, las primeras sin
 # decidir van a 0 y las ultimas a 1, y lambda es el mayor valor con el que las
 # pi siguen entre 0 y 1. Devuelve todas sus muestras y sus probabilidades.
@@ -608,7 +608,7 @@ for (k in 1:14) for (l in (k + 1):15) {
   V_syg <- V_syg + (agpps$SelectionProb[k] * agpps$SelectionProb[l] - Pmat[k, l]) /
     Pmat[k, l] * (d[k] - d[l])^2
 }
-# Y el tercero, el que Lohr recomienda en general (ec. 6.24): la
+# Y el tercero, el que Lohr recomienda en general: la
 # aproximacion con reemplazo, que no usa ninguna pi_kl (psi_k = pi_k/15):
 V_wr_ag <- 15 / 14 * sum((d - t_ht / 15)^2)
 round(c(ee_forma_HT = as.numeric(sqrt(V_ht)), ee_SYG = as.numeric(sqrt(V_syg)),
@@ -618,7 +618,7 @@ round(c(ee_forma_HT = as.numeric(sqrt(V_ht)), ee_SYG = as.numeric(sqrt(V_syg)),
 # MISMOS datos, MISMA varianza teorica... y el estimador en forma HT da un
 # ee 6 veces mayor: es notoriamente inestable (puede hasta dar negativa).
 # SYG, con las pi_kl, y la aproximacion WR, sin ellas, quedan cerca: con
-# n/N = 15/3078 la WR apenas sobreestima (Lohr, ej. 6.10).
+# n/N = 15/3078 la WR apenas sobreestima.
 
 cat("\n###BLOQUE-R11###\n")
 # survey hace las dos cuentas con la matriz de conjuntas (pps = ppsmat):
@@ -638,8 +638,8 @@ svytotal(~acres92, dis_ht)
 # agpop (cap. 1) era 944 millones (943 951 718): cae dentro.
 
 cat("\n###BLOQUE-R23###\n")
-# Sin pi_kl: la aproximacion de Hajek de la varianza (Gutierrez, Resultado
-# 4.4.4), con b_k = N pi_k (1 - pi_k) / (N - 1), y el estimador de Deville,
+# Sin pi_kl: la aproximacion de Hajek de la varianza (Gutierrez,
+# modulo 7), con b_k = N pi_k (1 - pi_k) / (N - 1), y el estimador de Deville,
 # con c_k = (1 - pi_k) n / (n - 1). Los dos piden solo las pi de primer orden.
 hajek <- function(y, p) {
   b <- length(p) * p * (1 - p) / (length(p) - 1)
@@ -725,10 +725,10 @@ round(sapply(c(pi_area = pi_e[20], pi_005 = 0.005, pi_05 = 0.05, pi_5 = 0.5), V_
 # tamanos de referencia actualizados, o inclusion forzosa.
 
 cat("\n###BLOQUE-R13###\n")
-# PPT en dos etapas, el diseno de las encuestas reales. classpps (Lohr,
-# ej. 6.11): 5 clases sorteadas SIN reemplazo con pi_i = 5 M_i/647 (ninguna
+# PPT en dos etapas, el diseno de las encuestas reales. classpps (de
+# Lohr): 5 clases sorteadas SIN reemplazo con pi_i = 5 M_i/647 (ninguna
 # se repite) y 4 estudiantes por clase. Se analiza COMO SI fuera con
-# reemplazo, con psi_i = pi_i/5 = M_i/647 (Lohr, ec. 6.30): el HH de dos
+# reemplazo, con psi_i = pi_i/5 = M_i/647: el HH de dos
 # etapas promedia t_hat_i / psi_i:
 clases <- read.csv("CSV data sets for SDA 3e/classes.csv")      # marco: 15 clases
 classpps <- read.csv("CSV data sets for SDA 3e/classpps.csv")   # la muestra
@@ -958,7 +958,7 @@ round(sapply(statepps[c("waterarea", "counties")], function(y)
 # el sistematico con counties: la exacta difiere un 0.6 %, el error de simular.)
 
 cat("\n###BLOQUE-R25###\n")
-# EJERCICIO 5 (Gutierrez, sec. 4.5). Diez unidades con estos tamanos y n = 6:
+# EJERCICIO 5 (de los ejercicios de Gutierrez). Diez unidades con estos tamanos y n = 6:
 x5 <- c(62, 151, 76, 77, 80, 60, 194, 78, 74, 61)
 sum(x5)
 #> [1] 913
@@ -1006,7 +1006,7 @@ sort(TeachingSampling::S.piPS(6, x5, e = xi)[, 1])   # lo mismo con S.piPS
 #> [1] 1 2 5 7 8 9
 
 cat("\n###BLOQUE-R26###\n")
-# EJERCICIO 6 (Sarndal et al., 1992, p. 117, via Gutierrez). Poisson sobre
+# EJERCICIO 6 (de Sarndal et al., via los ejercicios de Gutierrez). Poisson sobre
 # N = 284 unidades con pi_k = 10 x_k / 8182: salieron 12, no 10.
 xs <- c(54, 671, 28, 27, 29, 62, 42, 48, 33, 446, 12, 46)
 ys <- c(5246, 59877, 2208, 2546, 2903, 6850, 3773, 4055, 4014, 38945, 1162, 4852)

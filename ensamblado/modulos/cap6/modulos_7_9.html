@@ -116,9 +116,10 @@
       <h3>Con datos reales: <code>agpps</code></h3>
 
       <div class="note">
-        <p><strong>Los datos: <code>agpps</code> (Lohr, ej. 6.10).</strong> Quince de los 3078 condados de EE. UU.,
-          sorteados con $\pi$ proporcional a los acres agrícolas de 1987 (<code>acres87</code>). Se estima el total de
-          acres agrícolas de 1992 (<code>acres92</code>). El archivo trae algo que casi ningún archivo trae: la matriz
+        <p><strong>Los datos: <code>agpps</code>.</strong> <span data-afirma="c6-m7-01">Quince condados de EE. UU.,
+          sorteados del archivo <code>agpop</code> con $\pi$ proporcional a los acres agrícolas de 1987
+          (<code>acres87</code>), para estimar el total de acres agrícolas de 1992 (<code>acres92</code>)
+          <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 6.10"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 6.10)</a></cite>.</span> <code>agpop</code> tiene 3078 condados. El archivo trae algo que casi ningún archivo trae: la matriz
           15 × 15 de las $\pi_{kl}$ (las columnas <code>JtProb</code>).</p>
       </div>
 
@@ -158,8 +159,10 @@
         La varianza se estima como en el Hansen–Hurwitz del módulo 2, $\widehat{V} = s_z^2/n$. Las unidades
         forzosas se dejan fuera, porque no aportan varianza; así lo hizo el bloque del módulo 5.</p>
 
-      <p>Solo pide las $\pi$ de primer orden, y es conservadora: sobrestima la varianza, porque ignora que sin
-        reemplazo una unidad no se repite. El exceso crece con $n/N$. Lohr la recomienda en general (su ec. 6.24).
+      <p>Solo pide las $\pi$ de primer orden, y suele ser conservadora: cuando sortear sin reemplazo es más eficiente
+        que con reemplazo, sobrestima la varianza. El exceso suele ser pequeño si $n/N$ es pequeño y puede ser apreciable si
+        es grande. Con probabilidades desiguales no está garantizado que sin reemplazo sea más eficiente, y por tanto
+        tampoco que la aproximación sea conservadora. <span data-afirma="c6-m7-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="ec. 6.24" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ec. 6.24)</a></cite> la recomienda en general.</span>
         Con los estados ($n/N = 0{,}2$), su esperanza es 1,53 veces la varianza verdadera del sistemático; con
         cientos de UPM, la diferencia se vuelve despreciable.</p>
 
@@ -168,8 +171,9 @@
         <div class="profundizar-cuerpo">
           <p>Esta parte amplía el módulo y no hace falta para seguir el capítulo.</p>
 
-          <p>Gutiérrez (Resultado 4.4.4) presenta una aproximación más fina, que también usa solo las $\pi$ de primer
-            orden. Corrige el defecto de la anterior: una unidad con $\pi_k$ cerca de 1 casi no aporta varianza.</p>
+          <p><span data-afirma="c6-m7-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.4.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.4.3)</a></cite> presenta, para los diseños exponenciales, una
+            aproximación que también usa solo las $\pi$ de primer orden.</span> Es más fina que la anterior, porque
+            tiene en cuenta que una unidad con $\pi_k$ cerca de 1 casi no aporta varianza.</p>
 
           <div class="formula">
             <p class="formula-titulo">Estimador de Deville</p>
@@ -229,8 +233,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §6.4.1: los dos estimadores (ecs. 6.22 y 6.23) y la aproximación con reemplazo (6.24); agpps es su ejemplo 6.10.</li>
-          <li>Gutiérrez — Resultado 4.3.1: la varianza del HT y su estimador escritos con $\Delta_{kl}$, la forma SYG; §4.4.3: la aproximación de Hájek–Deville, que no pide $\pi_{kl}$. Särndal et al. §2.8 para la teoría fina.</li>
+          <li data-afirma="c6-m7-04"><cite class="cita" data-ref="lohr2022sampling" data-loc="§6.4.1; ec. 6.22; ec. 6.23; ec. 6.24; ejemplo 6.10" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.4.1; ec. 6.22; ec. 6.23; ec. 6.24; ejemplo 6.10)</a></cite> — los dos estimadores de la varianza, la aproximación con reemplazo y agpps como ejemplo.</li>
+          <li data-afirma="c6-m7-05"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.3; §4.4.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.3; §4.4.3)</a></cite> — la varianza del HT y su estimador escritos con $\Delta_{kl}$, la forma SYG, y la aproximación de Hájek–Deville, que no pide $\pi_{kl}$.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-sarndal1992model" title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</a></cite> — la teoría fina.</li>
           <li>Este material — cap. 2, módulo 3: donde SYG apareció por primera vez.</li>
           <li>Este material — el <a href="laboratorio-ppt.html#t=3&amp;e=barrios&amp;n=3&amp;d=sistematico_fijo">laboratorio πPT</a>, pestaña 3: la matriz $\pi_{kl}$ de tres diseños con las mismas $\pi_k$, los pares que nunca salen juntos y el espacio de muestras completo.</li>
         </ul>
@@ -276,10 +281,10 @@
 
       <h3>Un ejemplo: el elefante</h3>
 
-      <p>Este fallo se conoce como el problema del elefante de Basu. El nombre viene de un ejemplo famoso de Basu
-        (1971), que Lohr cuenta en su §6.7. Un dueño de circo quiere
+      <p>Este fallo se conoce como el problema del elefante de Basu. <span data-afirma="c6-m8-01">El nombre viene de
+        un ejemplo famoso de Basu, de 1971, que cuenta <cite class="cita" data-ref="lohr2022sampling" data-loc="§6.7" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.7)</a></cite>. Un dueño de circo quiere
         estimar el peso total de sus 50 elefantes pesando uno solo. Su estadístico propone sortear el elefante mediano
-        con probabilidad 99/100 y cada uno de los otros 49 con 1/4900; en total, $0{,}99 + 49/4900 = 1$. El total
+        con probabilidad 99/100 y cada uno de los otros 49 con 1/4900;</span> en total, $0{,}99 + 49/4900 = 1$. El total
         buscado es unas 50 veces el peso de un elefante. Si sale el mediano, el HT da 100/99 veces su peso, casi 50
         veces menos de lo que debería; si sale otro, 4900 veces su peso, casi 100 veces más. El estimador es
         insesgado, y absurdo con cualquier muestra.</p>
@@ -327,9 +332,10 @@
           <li><strong>Al diseñar: inclusión forzosa.</strong> Ante la sospecha, $\pi_k = 1$, y esa unidad deja de
             aportar varianza (módulo 5).</li>
           <li><strong>Al estimar: el estimador de razón</strong> (capítulo 3), si hay una variable auxiliar que sí
-            acompañe a $y$. Lohr (§6.7) cierra así la historia de Basu: con $x_i$, el peso de cada elefante hace tres
-            años, conocido para los 50, el estimador de razón da $t_x\,y_i/x_i$, el peso de la manada de entonces
-            multiplicado por cuánto cambió el elefante pesado, y es razonable salga el que salga. No salva el ejemplo
+            acompañe a $y$. <span data-afirma="c6-m8-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="§6.7" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.7)</a></cite> cierra así la historia de Basu: con
+            $x_i$, el peso de cada elefante hace tres años, conocido para los 50, el estimador de razón da
+            $t_x\,y_i/x_i$, el peso de la manada de entonces multiplicado por cuánto cambió el elefante pesado; con él,
+            el estadístico quizá habría conservado su puesto, aun con aquel mal diseño.</span> No salva el ejemplo
             de los 20 negocios: allí la variable auxiliar sería la misma área que no anticipa las ventas del
             elefante.</li>
           <li><strong>Después: recortar el peso.</strong> Si el elefante ya salió con un peso enorme, se le puede
@@ -345,8 +351,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §6.7: los elefantes de Basu (1971), el ejemplo clásico de un HT insesgado e inútil cuando las π no acompañan a la variable, y cómo lo habría salvado el estimador de razón.</li>
-          <li>Särndal et al. — §2.8: condiciones para que el π-estimador sea eficiente.</li>
+          <li data-afirma="c6-m8-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§6.7" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.7)</a></cite> — el problema del elefante, el ejemplo clásico de un HT insesgado e inútil cuando las π no acompañan a la variable, y cómo pudo salvarlo el estimador de razón.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-sarndal1992model" title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</a></cite> — la eficiencia del π-estimador, a fondo.</li>
         </ul>
       </div>
     </div>
@@ -383,13 +389,13 @@
       <div class="diagrama-diseno" data-diagrama="ppt-dos-etapas"></div>
 
       <div class="note">
-        <p><strong>Los datos: <code>classes</code> y <code>classpps</code> (Lohr, ej. 6.11).</strong> El marco,
-          <code>classes</code>, trae las 15 clases de estadística de una universidad, con $K = 647$ estudiantes en
-          total; la clase $i$ tiene $M_i$ estudiantes. $M_i$ es la medida de tamaño, la $x_k$ de los módulos
+        <p><strong>Los datos: <code>classes</code> y <code>classpps</code>.</strong> <span data-afirma="c6-m9-01">El
+          marco, <code>classes</code>, trae las 15 clases de estadística de una universidad, con $K = 647$
+          estudiantes en total <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 6.2; tabla 6.2"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">(Lohr, 2022, ejemplo 6.2; tabla 6.2)</a></cite></span>; la clase $i$ tiene $M_i$ estudiantes. $M_i$ es la medida de tamaño, la $x_k$ de los módulos
           anteriores, y $K$ su total, la $t_x$; aquí se escriben como en el capítulo 5. La muestra está en
-          <code>classpps</code>. Lohr sorteó $n = 5$
+          <code>classpps</code>. <span data-afirma="c6-m9-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 6.11" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 6.11)</a></cite> sorteó $n = 5$
           clases sin reemplazo con $\pi_i = 5M_i/647$, y salieron la 1, la 4, la 9, la 10 y la 14; no dice con qué
-          algoritmo, y con esas $\pi$ serviría cualquiera de los del módulo 5. En cada una
+          algoritmo</span>, y con esas $\pi$ serviría cualquiera de los del módulo 5. En cada una
           sorteó $m = 4$ estudiantes y les preguntó cuántas horas estudian estadística (<code>hours</code>).</p>
       </div>
 
@@ -413,11 +419,11 @@
           común, la media estimada es la media simple de los datos.</p>
       </div>
 
-      <p>Por eso este esquema es tan común en las encuestas grandes que se hacen en persona. Lohr (ej. 6.12) describe
+      <p>Por eso este esquema es tan común en las encuestas grandes que se hacen en persona. <span data-afirma="c6-m9-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 6.12" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 6.12)</a></cite> describe
         la encuesta de seroprevalencia de COVID-19 en España: secciones censales sorteadas con PPT y 24 hogares en
-        cada una. Dentro de cada estrato la muestra quedó aproximadamente autoponderada, y cada sección dio la misma
-        carga de trabajo, conocida de antemano. Gutiérrez (§7.3.1) da el mismo motivo: fijar el número de entrevistas
-        por UPM es una forma de controlar el trabajo de campo.</p>
+        cada una. Dentro de cada estrato, la muestra seleccionada era aproximadamente autoponderada, y cada sección
+        daba aproximadamente la misma carga de trabajo, conocida de antemano.</span> <span data-afirma="c6-m9-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.3.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.3.1)</a></cite> da
+        el mismo motivo: fijar el número de entrevistas por UPM es una forma de controlar el trabajo de campo.</span></p>
 
       <h3>El estimador y su varianza</h3>
 
@@ -451,8 +457,8 @@
         </div>
       </div>
 
-      <p>El total estimado de horas es 2232,15, con un error estándar de 311,8. Con $n/N = 5/15$, la aproximación
-        con reemplazo probablemente sobrestima la varianza, como advierte Lohr; con cientos de UPM el exceso sería
+      <p>El total estimado de horas es 2232,15, con un error estándar de 311,8. Con $n/N = 5/15$, <span data-afirma="c6-m9-05">la aproximación
+        con reemplazo probablemente sobrestima la varianza, como advierte <cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 6.11" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 6.11)</a></cite></span>; con cientos de UPM el exceso sería
         despreciable. El bloque siguiente lo hace con <code>survey</code> y los pesos del archivo, y comprueba que
         todos valen 32,35:</p>
 
@@ -491,8 +497,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §6.3: dos etapas con reemplazo; §6.4.3–6.4.4: sin reemplazo, con el ejemplo 6.11 (<code>classpps</code>); ejemplo 6.12: por qué las encuestas grandes en persona sortean sus UPM con pps.</li>
-          <li>Gutiérrez — §7.3.1: diseños autoponderados (πPT en la primera etapa y el mismo número de unidades en la segunda).</li>
+          <li data-afirma="c6-m9-06"><cite class="cita" data-ref="lohr2022sampling" data-loc="§6.3; §6.4.3; §6.4.4; ejemplo 6.11; ejemplo 6.12" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.3; §6.4.3; §6.4.4; ejemplo 6.11; ejemplo 6.12)</a></cite> — dos etapas con reemplazo y sin reemplazo, con <code>classpps</code> como ejemplo, y por qué las encuestas grandes en persona sortean sus UPM con pps.</li>
+          <li data-afirma="c6-m9-07"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§7.3.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §7.3.1)</a></cite> — diseños autoponderados (πPT en la primera etapa y el mismo número de unidades en la segunda).</li>
+          <li><cite class="cita" data-ref="lumley2004analysis" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-lumley2004analysis" title="Lumley, T. (2004). Analysis of Complex Survey Samples. Journal of Statistical Software, 9(8). https://doi.org/10.18637/jss.v009.i08">Lumley (2004)</a></cite> — el análisis de encuestas complejas con el paquete <code>survey</code> de R.</li>
           <li>Este material — cap. 5, módulos 2 y 6: la notación y el caso de probabilidades iguales.</li>
         </ul>
       </div>

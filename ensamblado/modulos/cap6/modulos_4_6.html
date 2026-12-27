@@ -105,10 +105,11 @@
 
       <h3>Otro diseño sin reemplazo: el de Lohr</h3>
 
-      <p>Lohr (ejemplos 6.8 y 6.9) sortea las mismas cuatro tiendas de otro modo, <strong>extracción a
+      <p><span data-afirma="c6-m4-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 6.8; ejemplo 6.9" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 6.8; ejemplo 6.9)</a></cite> sortea las mismas cuatro tiendas de otro modo, <strong>extracción a
         extracción</strong>. La primera tienda sale con las $\psi$ del módulo 2. La segunda sale entre las tres que
         quedan, con sus $\psi$ divididas entre $1 - \psi_k$ para que vuelvan a sumar 1, donde $k$ es la tienda que
-        salió primero. Lohr atribuye el método a Yates y Grundy (1953).</p>
+        salió primero.</span> <span data-afirma="c6-m4-02">Lohr atribuye el método a
+        <cite class="cita" data-ref="yates1953selection" data-loc="§6.4.2" data-via="lohr2022sampling" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Yates y Grundy (1953, citado en Lohr, 2022, §6.4.2)</a></cite>.</span></p>
 
       <p><strong>A mano.</strong> La pareja AD sale si A va primera y D segunda, o al revés:
         $p(AD) = \frac{1}{16}\cdot\frac{10}{15} + \frac{10}{16}\cdot\frac{1}{6} = 0{,}1458$. Con las seis parejas,
@@ -217,8 +218,8 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §6.4: muestreo sin reemplazo con probabilidades desiguales; sus ejemplos 6.8 y 6.9 son estas cuatro tiendas, sorteadas extracción a extracción (Tabla 6.6, con las $\pi_{kl}$). §6.6 para las demostraciones.</li>
-          <li>Gutiérrez — §4.3: el diseño πPT como caso general de los diseños sin reemplazo; con $x$ constante se reduce al MAS del cap. 2.</li>
+          <li data-afirma="c6-m4-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="§6.4; ejemplo 6.8; ejemplo 6.9; tabla 6.6; §6.6" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.4; ejemplo 6.8; ejemplo 6.9; tabla 6.6; §6.6)</a></cite> — el muestreo sin reemplazo con probabilidades desiguales; los dos ejemplos son estas cuatro tiendas, sorteadas extracción a extracción, y la tabla da sus $\pi_{kl}$. La última sección trae las demostraciones.</li>
+          <li data-afirma="c6-m4-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.3)</a></cite> — el diseño πPT, que presenta como caso general de la mayoría de los diseños sin reemplazo; con $x$ constante da probabilidades iguales, $\pi_k = n/N$, como el MAS del cap. 2.</li>
           <li>Este material — cap. 2, módulos 1–4: el diseño $p(s)$, las $\pi_k$ y el HT; y la tabla de notación del módulo 11, con $\psi$ y $\pi$ en Lohr y en Gutiérrez.</li>
         </ul>
       </div>
@@ -255,8 +256,9 @@
 
       $$\pi_k = n\,\frac{x_k}{t_x},$$
 
-      <p>con $t_x$ el total de la medida de tamaño, como en el módulo 1. Gutiérrez lo llama πPT; Lohr lo llama
-        muestreo <em>pps</em> sin reemplazo. Si $y_k$ es proporcional a $x_k$, los cocientes $y_k/\pi_k$ son todos
+      <p>con $t_x$ el total de la medida de tamaño, como en el módulo 1. <span data-afirma="c6-m5-01"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.3)</a></cite> lo llama πPT, y
+        <cite class="cita" data-ref="lohr2022sampling" data-loc="§6.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.4)</a></cite> lo trata dentro del muestreo con probabilidades desiguales sin reemplazo
+        (<em>unequal-probability sampling without replacement</em>).</span> Si $y_k$ es proporcional a $x_k$, los cocientes $y_k/\pi_k$ son todos
         iguales y la varianza del HT es cero: la idea central del capítulo llevada al extremo. (Las unidades de
         inclusión forzosa, que se ven enseguida, son la excepción: su cociente es otro, pero entran en todas las
         muestras y tampoco aportan varianza.)</p>
@@ -352,7 +354,9 @@
         muchas parejas de unidades nunca salen juntas: con los 50 estados que se sortean, en el orden alfabético,
         830 de las 1225 parejas tienen $\pi_{kl} = 0$ (828 con la lista ordenada por población), y sin
         $\pi_{kl} > 0$ no hay forma insesgada de estimar la varianza (módulo 7).
-        Gutiérrez (§4.4) presenta algoritmos sin esos inconvenientes. Estos son los dos más sencillos.</p>
+        <span data-afirma="c6-m5-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.4)</a></cite> presenta varios algoritmos πPT de tamaño fijo, entre ellos el de
+        Brewer, el de Sunter y la escisión.</span> Los dos primeros son los más sencillos, y con los dos todas las
+        $\pi_{kl}$ son positivas.</p>
 
       <div class="definition">
         <h4>Algoritmo: Brewer, para $n = 2$</h4>
@@ -392,11 +396,13 @@
       <p>Cada muestra sale con la probabilidad pedida: {C, D} con 1/2; {B, D} con
         $\tfrac12 \times \tfrac23 = \tfrac13$; y {A, D} con $\tfrac12 \times \tfrac13 = \tfrac16$.</p>
 
-      <p>Sunter tiene una condición (Gutiérrez, Resultado 4.4.3): ningún umbral debe pasar de 1. En las tiendas el
-        último vale justo 1, y no hay problema. Hacia el final de una lista larga puede pasarse; entonces la unidad
-        entra con seguridad, y las $\pi$ de las unidades más pequeñas se apartan un poco de las pedidas. En los
-        estados el desvío es inapreciable, y en el ejercicio 5 no llega a dos milésimas. Es el algoritmo de
-        <code>TeachingSampling::S.piPS</code>.</p>
+      <p>Recorrer la lista con umbrales tiene un límite. Si hacia el final de una lista larga un umbral pasa de 1,
+        la unidad entra con seguridad, y las $\pi$ de las unidades más pequeñas se apartan un poco de las pedidas.
+        <span data-afirma="c6-m5-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.4.1" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.4.1)</a></cite> lo dice así: el método pide la lista ordenada de mayor a menor,
+        y las $\pi$ que induce no son exactamente proporcionales a $x$, porque las unidades más pequeñas terminan con
+        una misma $\pi$. Para sortear con él usa <code>TeachingSampling::S.piPS</code>.</span> En las tiendas el
+        último umbral vale justo 1, y no hay problema. En los estados el desvío es inapreciable, y en el ejercicio 5
+        no llega a dos milésimas.</p>
 
       <p>El bloque de R da la varianza exacta del HT de <code>counties</code> con el sistemático, en los dos órdenes,
         y sortea Brewer 4000 veces, porque no trae sus $\pi_{kl}$. La pestaña Python programa Sunter a mano: primero
@@ -423,8 +429,8 @@
 
       <h3>¿Cuándo gana el πPT? Una cuenta antes de muestrear</h3>
 
-      <p>Que $y$ y $x$ estén correlacionados no basta. Gutiérrez (Resultado 4.2.7) da un criterio exacto para el
-        diseño con reemplazo, debido a Raj. Con $n$ extracciones (Gutiérrez las llama $m$), compara dos formas de
+      <p>Que $y$ y $x$ estén correlacionados no basta. <span data-afirma="c6-m5-04"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.2.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.2.3)</a></cite> da un criterio
+        exacto para el diseño con reemplazo, que demostró Raj en 1954.</span> Con $n$ extracciones (Gutiérrez las llama $m$), compara dos formas de
         sortear con reemplazo: con
         probabilidades iguales (el MAS con reemplazo, MRAS) y con probabilidades proporcionales al tamaño (PPT). La
         diferencia entre sus varianzas es</p>
@@ -442,9 +448,9 @@
         covarianza es positiva, 8765. La fórmula da $\frac{16}{2} \times 8765 = 70\,120$, que es justo la diferencia
         entre 77 244 (el MAS con reemplazo) y 7124 (el Hansen–Hurwitz). El PPT gana.</p>
 
-      <p>Gutiérrez añade, citando a Lehtonen y Pahkinen, una lectura geométrica: el PPT funciona cuando la recta de
-        $y$ sobre $x$ pasa cerca del origen, es decir, cuando una unidad sin tamaño tendría $y \approx 0$. El criterio
-        es exacto con reemplazo y orientativo para el πPT. El bloque lo aplica a las tiendas y después a los
+      <p><span data-afirma="c6-m5-05">Gutiérrez añade, citando a Lehtonen y Pahkinen, una lectura geométrica
+        <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.2.3"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">(Gutiérrez, 2016, §4.2.3)</a></cite>: para que el PPT gane, la recta de $y$ sobre $x$ tiene que pasar cerca del origen</span>: una unidad sin tamaño tendría $y \approx 0$. El criterio de Raj es exacto con
+        reemplazo; la recta es solo una guía, y los dos son orientativos para el πPT. El bloque lo aplica a las tiendas y después a los
         estados:</p>
 
       <div class="code-tabs">
@@ -552,7 +558,7 @@
           <h4>La escisión, paso a paso</h4>
 
           <div class="definition">
-            <h4>Algoritmo: escisión de soporte mínimo (Deville y Tillé, 1998)</h4>
+            <h4>Algoritmo: escisión de soporte mínimo</h4>
             <ol style="margin-bottom:0;">
               <li>Ordenar las unidades de menor a mayor $\pi$, una sola vez.</li>
               <li>Entre las unidades aún sin decidir (con $0 < \pi < 1$), las primeras van a 0 y las últimas a 1, tantas
@@ -568,13 +574,15 @@
           </div>
 
           <p>Funciona porque $\lambda\,\pi^a + (1 - \lambda)\,\pi^b = \pi$: en cada etapa, en promedio, las
-            probabilidades no cambian. Gutiérrez (ejemplo 4.4.2) lo aplica a cinco personas con $n = 3$. Ordenadas de
-            menor a mayor, Leslie, Yves, Ken, Erik y Sharon tienen $x = 50, 52, 60, 75$ y $100$, y $\pi = 3x/337$. En la
+            probabilidades no cambian. <span data-afirma="c6-m5-06"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.4.2.2" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.4.2.2)</a></cite> lo aplica a cinco personas con
+            $n = 3$. Ordenadas de menor a mayor, Leslie, Yves, Ken, Erik y Sharon tienen $x = 50, 52, 60, 75$ y
+            $100$</span>, y $\pi = 3x/337$. En la
             primera etapa, Leslie y Yves, las de menor $\pi$, van a 0, y
             $\lambda = 0{,}534$: con esa probabilidad la muestra es {Ken, Erik, Sharon}. En cuatro etapas sale un diseño con
-            solo cinco muestras posibles de las diez que hay, y por eso se llama de soporte mínimo. Gutiérrez parte de
-            las $\pi$ redondeadas a dos decimales, y el redondeo se arrastra: sus $\lambda$ de las etapas 2, 3 y 4 (0,06,
-            0,02 y 0,78) difieren de los exactos (0,045, 0,007 y 0,752), y con ellos las probabilidades de las cuatro
+            solo cinco muestras posibles de las diez que hay, y por eso se llama de soporte mínimo. <span data-afirma="c6-m5-07">Gutiérrez trabaja
+            con las $\pi$ y los $\lambda$ a dos decimales <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.4.2.2"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">(Gutiérrez, 2016, §4.4.2.2)</a></cite>, y para Leslie y Sharon toma 0,44 y 0,90, donde
+            el redondeo sería 0,45 y 0,89. Por eso, y por redondear en cada paso, sus $\lambda$ de las etapas
+            2, 3 y 4 (0,06, 0,02 y 0,78) difieren de los exactos</span> (0,045, 0,007 y 0,752), y con ellos las probabilidades de las cuatro
             últimas muestras. Las muestras y el orden de las etapas coinciden.</p>
 
           <div class="simulador" data-simulador="escision">
@@ -599,9 +607,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Lohr — §6.4.1–6.4.2: el muestreo sin reemplazo con probabilidades desiguales y cómo sortearlo; su ejemplo 6.10 es agpps (módulo 7). Los estados (<code>statepps</code>) salen en sus ejercicios, y allí con reemplazo.</li>
-          <li>Gutiérrez — §4.2.3: el criterio de Raj (Resultado 4.2.7); §4.2.4: su ejemplo con BigLucy, donde el ingreso es la medida de tamaño (la recta de los empleados sobre el ingreso corta el eje en 29, y la de los impuestos, en −13,7; el módulo 10 invierte los papeles); §4.3: $\pi_k \propto x_k$ y la inclusión forzosa (ej. 4.3.1); §4.4: Brewer, Sunter y la escisión (ej. 4.4.2). No trata el sistemático.</li>
-          <li>Deville y Tillé (1998), «Unequal probability sampling without replacement through a splitting method», <em>Biometrika</em> 85: el método de escisión.</li>
+          <li data-afirma="c6-m5-08"><cite class="cita" data-ref="lohr2022sampling" data-loc="§6.4.1; §6.4.2; ejemplo 6.10; ejercicio 6.9; ejercicio 6.10" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.4.1; §6.4.2; ejemplo 6.10; ejercicio 6.9; ejercicio 6.10)</a></cite> — el muestreo sin reemplazo con probabilidades desiguales y cómo sortearlo; el ejemplo es agpps (módulo 7). Los estados (<code>statepps</code>) salen en sus ejercicios, y allí con reemplazo.</li>
+          <li data-afirma="c6-m5-09"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.2.3; §4.2.4; §4.3; §4.4.0.2; §4.4.1; §4.4.2.2" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.2.3; §4.2.4; §4.3; §4.4.0.2; §4.4.1; §4.4.2.2)</a></cite> — en ese orden: el criterio de Raj; el ejemplo con BigLucy, donde el ingreso es la medida de tamaño (la recta de los empleados sobre el ingreso corta el eje en 29, y la de los impuestos, en −13,7; el módulo 10 invierte los papeles); $\pi_k \propto x_k$ y la inclusión forzosa; y los métodos de Brewer, de Sunter y de escisión. No trata el πPT sistemático.</li>
+          <li data-afirma="c6-m5-10"><cite class="cita" data-ref="deville1998unequal" data-loc="§4.4.2" data-via="gutierrez2016estrategias" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Deville y Tillé (1998, citado en Gutiérrez, 2016, §4.4.2)</a></cite> — el artículo que propuso el método de escisión, entre otros métodos nuevos.</li>
           <li>Este material — el <a href="laboratorio-ppt.html#t=1">laboratorio πPT</a>: la regla del sorteo sistemático, la inclusión forzosa y, en su pestaña 2, cuándo gana el πPT, con las tiendas y otros cinco escenarios.</li>
         </ul>
       </div>
@@ -709,7 +717,8 @@
 
       <h3>Lo que cuesta el tamaño aleatorio, y cómo corregirlo</h3>
 
-      <p>Gutiérrez (§4.1.3) señala un efecto que no tienen los diseños de tamaño fijo. Sea $n$ el tamaño de muestra
+      <p><span data-afirma="c6-m6-01"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.1.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.1.3)</a></cite> señala un efecto que no tienen los diseños de tamaño
+        fijo.</span> Sea $n$ el tamaño de muestra
         esperado, $n = \sum \pi_k$. Si las $\pi$ fueran proporcionales a la propia $y$, $\pi_k = n\,y_k/t$, cada
         unidad de la muestra aportaría lo mismo al HT, $y_k/\pi_k = t/n$, y el HT valdría</p>
 
@@ -727,8 +736,8 @@
 
       $$\hat{t}_{\text{razón}} = t_x\,\frac{\hat{t}_{y,\pi}}{\hat{t}_{x,\pi}}.$$
 
-      <p>Si salieron más unidades de las esperadas, los dos HT crecen juntos y el cociente lo compensa. Gutiérrez
-        propone también $N\,\hat{t}_{y,\pi}/\hat{N}_\pi$, que corrige con el número de unidades en vez de con $x$:</p>
+      <p>Si salieron más unidades de las esperadas, los dos HT crecen juntos y el cociente lo compensa. <span data-afirma="c6-m6-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.1.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.1.3)</a></cite>
+        propone también $N\,\hat{t}_{y,\pi}/\hat{N}_\pi$</span>, que corrige con el número de unidades en vez de con $x$:</p>
 
       <div class="code-tabs">
         <div class="code-tabs-nav" role="tablist" aria-label="Poisson con pi proporcional a y, y la corrección de razón">
@@ -767,8 +776,9 @@
       <div class="references">
         <h3><i class="fas fa-book-open mr-2" aria-hidden="true"></i>Para ampliar este módulo</h3>
         <ul style="margin-bottom:0;">
-          <li>Gutiérrez — §4.1: el diseño de Poisson, con su algoritmo (§4.1.1) y el resultado sobre $\pi \propto y$ y el estimador alternativo (§4.1.3). Lohr lo presenta en su ejemplo 6.14 (el muestreo 3-P de los forestales, un caso de Poisson) y lo desarrolla en un ejercicio del cap. 6.</li>
-          <li>Särndal, Swensson y Wretman — §3.2: Poisson como familia de diseños «de lista».</li>
+          <li data-afirma="c6-m6-03"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.1; §4.1.1; §4.1.3" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.1; §4.1.1; §4.1.3)</a></cite> — el diseño de Poisson, con su algoritmo, el resultado sobre $\pi \propto y$ y el estimador alternativo.</li>
+          <li data-afirma="c6-m6-04"><cite class="cita" data-ref="lohr2022sampling" data-loc="ejemplo 6.14; ejercicio 6.27" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, ejemplo 6.14; ejercicio 6.27)</a></cite> — el muestreo 3-P de los forestales, un caso de Poisson, y un ejercicio que lo desarrolla.</li>
+          <li><cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-sarndal1992model" title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</a></cite> — la teoría del muestreo con probabilidades desiguales, a fondo.</li>
           <li>Este material — cap. 2, módulo 8: Bernoulli, el caso de $\pi$ constante; cap. 3: el estimador de razón.</li>
         </ul>
       </div>
