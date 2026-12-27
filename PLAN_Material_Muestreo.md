@@ -10745,3 +10745,34 @@ Errores y matices que estaban publicados:
 **Publicado.** `main` `64e6cdc..c443e65` y `gh-pages` `36f8a57..4bcb9a9`, ambos el 27 dic. La página en vivo es idéntica a la ensamblada (fd4904cb10b2d881). Al mensaje del commit de gh-pages le faltó la línea Co-Authored-By; no se corrigió porque habría que forzar el push.
 
 **Pendiente:** el laboratorio πPT (14 citas sin marcar, un pie que no coincide y un localizador fuera del vocabulario) y la portada (1 sin marcar y 4 defectos de pie). Falta, opcional, refrescar el vault.
+
+### T7.171 — Las citas del laboratorio πPT, al sistema verificado (hecha y publicada, 2026-12-27)
+
+Javier, el 27 dic: «Sí, empieza» (diagnóstico) y «Sí, extiéndelas» (D1: las herramientas aceptan páginas que no son capítulos). Plan y bitácora en `PLAN_Laboratorio_Citas.md`, fuera de git.
+
+**Herramientas (fase 1).**
+- `_contraste.py`: `SUELTAS` registra las páginas sueltas. `laboratorio-ppt` usa ids `lab-p<pestaña>-<nn>` y `portada`, ids `portada-<nn>`. Cada una tiene su `contraste/<página>.yml`, y fuera de los capítulos `hash_texto` es obligatorio.
+- `verifica_citas.py`:
+  - nuevo R2: `data-afirma`, o una cita con localizador, en una página que no puede tener registro;
+  - nuevo K1: un registro sin página;
+  - `--cierre` acepta `laboratorio-ppt` y `portada`.
+- `genera_referencias.py` regenera también `ensamblado/laboratorio_ppt/` (`--pie laboratorio_ppt`).
+- `ensambla_laboratorio_ppt.py` inserta el pie en `<!--@@pie-referencias@@-->`.
+- `prueba_citas.py` gana 9 inyecciones (80 en total). Las 7 de defectos se le escapaban al auditor anterior.
+
+**Migración.**
+- 12 citas: 11 afirmaciones en `contraste/laboratorio-ppt.yml` (Lohr y Gutiérrez) y la del pie de página, sin localizador. Pie generado con las dos obras.
+- El JS y `escenarios.json` ya no llevan localizadores, solo el nombre de Lohr.
+- La línea base perdió las 16 entradas del laboratorio. Quedan 1 cita sin marcar y 4 defectos, todos de la portada.
+- Un lector FU leyó las 11: 10 respaldadas y 1 con matiz, que se corrigió y otro lector releyó. Las 11 quedan respaldadas, con 38 pasajes (604 en el registro global).
+- Arreglo de paso: un enlace `#pie-…` ya no reinicia el laboratorio, que guarda su estado en el `#`.
+
+Errores y matices que estaban publicados:
+- «Gutiérrez, Resultado 4.2.7» → §4.2.3. Raj y la recta están en la §4.2.3; la §4.2.4 es el ejemplo con BigLucy.
+- Los M_i y K = 647 están en el ejemplo 6.2 y la tabla 6.2 (p. 224), no en el 6.11; Lohr no nombra `classes.csv`. Las 20 horas publicadas: ejemplo 6.11 y tabla 6.8.
+- El m óptimo es la versión para poblaciones grandes que sigue a la ec. 5.36, y Lohr dice que «a menudo» otros valores funcionan casi igual (p. 195). El «solo una guía» entre comillas de `interfaz.js` no era de Lohr.
+- El pie decía «CRC Press»; la ficha dice Chapman and Hall/CRC.
+
+**Publicado.** `main` `58ddf9a..bf6cf9e` y `gh-pages` `4bcb9a9..a55579d` (esta vez con Co-Authored-By), ambos el 27 dic. La página en vivo es idéntica a la ensamblada (5c6aeb54cfa53bee).
+
+**Pendiente:** la portada (`sitio/muestreo/index.html`: 1 cita sin marcar y 4 defectos de pie). Se edita en `sitio/` y `genera_referencias.py` todavía no la cubre; `SUELTAS` ya le reserva `portada.yml`. Falta, opcional, refrescar el vault.
