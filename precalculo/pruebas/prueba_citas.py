@@ -732,6 +732,36 @@ def main() -> int:
         informa({x.codigo for x in fallas} == {"L7"} and any("el pie de referencias no es el que escribe" in str(x) for x in fallas),
                 "inyección: entrada del pie generado retocada a mano", f"{[str(x)[:140] for x in fallas]}")
 
+        # 4d. Una página de sitio/ que no se ensambla (la portada, T7.172): el generador la reescribe
+        #     en su sitio, --comprobar la ve desfasada sin tocarla, y una segunda pasada no cambia nada
+        caso = tmp / "portada"
+        shutil.copytree(limpio, caso)
+        b, ruta = caso / "bibliografia", caso / "sitio" / "muestreo" / "index.html"
+        crudo = ("<!DOCTYPE html>\n<html lang=\"es\">\n<body>\n<main>\n"
+                 '  <p>Material basado en <cite class="cita" data-ref="lohr2022sampling" data-loc="" '
+                 'data-modo="narrativa"></cite>.</p>\n'
+                 "</main>\n<footer>\n<!--PIE-REFERENCIAS:inicio--><!--PIE-REFERENCIAS:fin-->\n</footer>\n"
+                 "</body>\n</html>\n")
+        ruta.write_text(crudo, "utf-8")
+        n1, desfasada = G.genera_pagina(ruta, True, b)
+        intacta = ruta.read_text("utf-8") == crudo
+        n2, escrita = G.genera_pagina(ruta, False, b)
+        _, otra_vez = G.genera_pagina(ruta, True, b)
+        fallas, *_ = audita(b, caso / "sitio")
+        de_la_portada = [str(x)[:140] for x in fallas if "index" in str(x)]
+        informa(desfasada and intacta and escrita and not otra_vez and n1 == n2 == 1 and not de_la_portada
+                and 'id="pie-lohr2022sampling"' in ruta.read_text("utf-8"),
+                "una página suelta de sitio/ se regenera en su sitio, idempotente, y el auditor la acepta",
+                f"desfasada={desfasada} intacta={intacta} escrita={escrita} otra_vez={otra_vez} n={n1},{n2} · {de_la_portada}")
+        generada = ruta.read_text("utf-8")
+        ruta.write_text(G.RE_CITA.sub(lambda m: f'<cite{m.group("atributos")}>Lohr (2021)</cite>', generada, count=1), "utf-8")
+        assert ruta.read_text("utf-8") != generada, "la inyección no tocó la cita"
+        _, ve = G.genera_pagina(ruta, True, b)
+        fallas, *_ = audita(b, caso / "sitio")
+        informa(ve and any(x.codigo == "L7" and "index" in str(x) for x in fallas),
+                "inyección: cita de la portada retocada a mano (--comprobar y L7 la ven)",
+                f"ve={ve} · {[str(x)[:140] for x in fallas if 'index' in str(x)]}")
+
         # 5. El contrato curso → vault
         _, paginas, cat = V.audita(bib, sitio)
         uso = V.uso_de_fuentes(paginas, cat, 20939)["obras"]

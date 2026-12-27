@@ -74,8 +74,10 @@ El repositorio es público. **Aquí no hay ningún libro, ni su texto, ni pasaje
 su propio registro (`SUELTAS`, en `precalculo/_contraste.py`). El laboratorio se redacta en
 `ensamblado/laboratorio_ppt/laboratorio.html`, con ids `lab-p<pestaña>-<nn>`; se genera igual,
 con `--pie laboratorio_ppt` para su pie; se ensambla con `ensamblado/ensambla_laboratorio_ppt.py`
-y se cierra con `--cierre laboratorio-ppt`. La portada usa `portada-<nn>` y `--cierre portada`;
-como no se ensambla (se edita en `sitio/muestreo/index.html`), el generador todavía no la recorre.
+y se cierra con `--cierre laboratorio-ppt`. La portada usa `portada-<nn>` y `--cierre portada`.
+No se ensambla: se edita en `sitio/muestreo/index.html`, y el generador la reescribe ahí mismo
+(`PAGINAS_SUELTAS`), tocando solo el interior de las citas y el bloque del pie. Su pie se activa
+poniendo a mano el par de marcadores vacío `<!--PIE-REFERENCIAS:inicio--><!--PIE-REFERENCIAS:fin-->`.
 Cualquier otra página (talleres, preparciales, la guía del proyecto) no tiene registro, así que
 no puede llevar `data-afirma` ni citas con localizador: el auditor lo marca como R2.
 

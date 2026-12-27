@@ -1,0 +1,218 @@
+# Registro de contraste de la portada del curso (sitio/muestreo/index.html).
+# Qué es cada campo: precalculo/_contraste.py (SUELTAS: ids portada-<nn>). Lo valida precalculo/verifica_citas.py.
+#
+# MIGRACIÓN (2026-12-27, T7.172, plan PLAN_Portada_Citas.md). Las etiquetas «Lohr cap. N» de las tarjetas eran
+# texto a mano que el auditor no veía (se salta «cap.» dentro de una línea). Ahora cada una es una cita generada
+# con su afirmación: a qué capítulo de Lohr (3.ª ed. y, en los caps. 3 y 4, también la 1.ª) corresponde cada
+# capítulo del curso. La cabecera y las lecturas de consulta citan sin localizador.
+# Fase 3 (27 dic): un lector FU respaldó las 9. Por una observación suya, la tarjeta del cap. 1 («… y error total»)
+# pasó a citar también el cap. 16, donde Lohr define el error total (p. 558); la releyó otro lector. Las 9, respaldadas.
+# La huella de las tarjetas que solo contienen la cita es la del texto vacío: el localizador lo vigila R2.
+afirmaciones:
+- id: portada-01
+  tipo: atribucion
+  afirmacion: El capítulo 1 del curso, «Encuestas, sesgos y error total», corresponde al capítulo 1 de Lohr (2022), «Introduction»,
+    y, para el error total, al comienzo de su capítulo 16, donde Lohr lo define.
+  hash_texto: e3b0c44298fc1c14
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas de la portada (T7.172)
+  verificado_por: lector FU de la migración de la portada, relectura R (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 1; cap. 16
+    pagina: 1
+    hash_pasaje: 9708b5ee44cd974e
+  - clave: lohr2022sampling
+    loc: cap. 1; cap. 16
+    pagina: 6
+    hash_pasaje: a46b8e8cb323ecc6
+  - clave: lohr2022sampling
+    loc: cap. 1; cap. 16
+    pagina: 18
+    hash_pasaje: a53666e89745d251
+  - clave: lohr2022sampling
+    loc: cap. 1; cap. 16
+    pagina: 557
+    hash_pasaje: 36df9e89c3a9befb
+  - clave: lohr2022sampling
+    loc: cap. 1; cap. 16
+    pagina: 558
+    hash_pasaje: 716b5c77261ad06a
+- id: portada-02
+  tipo: atribucion
+  afirmacion: El capítulo 2 del curso, «Diseño muestral, MAS y sistemático», corresponde al capítulo 2 de Lohr (2022), «Simple
+    Probability Samples».
+  hash_texto: e3b0c44298fc1c14
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas de la portada (T7.172)
+  verificado_por: lector FU de la migración de la portada, tanda A (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 2
+    pagina: 31
+    hash_pasaje: 2d4ad7dfd5995c01
+  - clave: lohr2022sampling
+    loc: cap. 2
+    pagina: 32
+    hash_pasaje: 1c775193b67ca7ba
+  - clave: lohr2022sampling
+    loc: cap. 2
+    pagina: 55
+    hash_pasaje: d26e100a06f63c3d
+- id: portada-03
+  tipo: atribucion
+  afirmacion: El capítulo 3 del curso, «Estimación de razón y regresión», corresponde al capítulo 4 de Lohr (2022), «Ratio
+    and Regression Estimation», que en la 1.ª ed. (Lohr, 1999) es el capítulo 3.
+  hash_texto: ad9ae6c6f3c285f8
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas de la portada (T7.172)
+  verificado_por: lector FU de la migración de la portada, tanda A (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 4
+    pagina: 122
+    hash_pasaje: bc290a1acb869021
+  - clave: lohr1999sampling
+    loc: cap. 3
+    pagina: 60
+    hash_pasaje: cd7961c7345b2f8d
+- id: portada-04
+  tipo: atribucion
+  afirmacion: El capítulo 4 del curso, «Muestreo estratificado», corresponde al capítulo 3 de Lohr (2022), «Stratified Sampling»,
+    que en la 1.ª ed. (Lohr, 1999) es el capítulo 4.
+  hash_texto: ad9ae6c6f3c285f8
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas de la portada (T7.172)
+  verificado_por: lector FU de la migración de la portada, tanda A (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 3
+    pagina: 79
+    hash_pasaje: 9c790e1327afdb86
+  - clave: lohr1999sampling
+    loc: cap. 4
+    pagina: 95
+    hash_pasaje: 83f2dbf45dfe9c09
+- id: portada-05
+  tipo: atribucion
+  afirmacion: El capítulo 5 del curso, «Muestreo por conglomerados», corresponde al capítulo 5 de Lohr (2022), «Cluster Sampling
+    with Equal Probabilities».
+  hash_texto: e3b0c44298fc1c14
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas de la portada (T7.172)
+  verificado_por: lector FU de la migración de la portada, tanda A (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 5
+    pagina: 167
+    hash_pasaje: 7462f6b218b98b6f
+- id: portada-06
+  tipo: atribucion
+  afirmacion: 'El capítulo 6 del curso, «Probabilidades desiguales: PPT, HH y HT», corresponde al capítulo 6 de Lohr (2022),
+    «Sampling with Unequal Probabilities».'
+  hash_texto: e3b0c44298fc1c14
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas de la portada (T7.172)
+  verificado_por: lector FU de la migración de la portada, tanda A (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 6
+    pagina: 219
+    hash_pasaje: 03cab8b5fefd18ea
+  - clave: lohr2022sampling
+    loc: cap. 6
+    pagina: 226
+    hash_pasaje: c3356d0cd9c50384
+  - clave: lohr2022sampling
+    loc: cap. 6
+    pagina: 235
+    hash_pasaje: 95ee7e71da6e9ae4
+- id: portada-07
+  tipo: atribucion
+  afirmacion: 'El laboratorio πPT (la regla, las π_kl y dos etapas) se apoya en Lohr (2022): las tiendas de la §6.1, el muestreo
+    sin reemplazo con probabilidades desiguales de la §6.4 y el ejemplo 6.11 de las clases.'
+  hash_texto: e3b0c44298fc1c14
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas de la portada (T7.172)
+  verificado_por: lector FU de la migración de la portada, tanda A (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.1; §6.4; ejemplo 6.11
+    pagina: 221
+    hash_pasaje: 75dbc6ecb32f3278
+  - clave: lohr2022sampling
+    loc: §6.1; §6.4; ejemplo 6.11
+    pagina: 235
+    hash_pasaje: 73a5d04f3a54fd59
+  - clave: lohr2022sampling
+    loc: §6.1; §6.4; ejemplo 6.11
+    pagina: 239
+    hash_pasaje: 6465385c41961c29
+  - clave: lohr2022sampling
+    loc: §6.1; §6.4; ejemplo 6.11
+    pagina: 239
+    hash_pasaje: f4c56e70e552446a
+  - clave: lohr2022sampling
+    loc: §6.1; §6.4; ejemplo 6.11
+    pagina: 241
+    hash_pasaje: 0569ff84de32c54b
+- id: portada-08
+  tipo: atribucion
+  afirmacion: 'El capítulo 7 del curso, «Encuestas complejas: pesos, DEFF y replicación», corresponde a los capítulos 7, «Complex
+    Surveys», y 9, «Variance Estimation in Complex Surveys», de Lohr (2022).'
+  hash_texto: e3b0c44298fc1c14
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas de la portada (T7.172)
+  verificado_por: lector FU de la migración de la portada, tanda A (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 7; cap. 9
+    pagina: 273
+    hash_pasaje: e5717393b84847e5
+  - clave: lohr2022sampling
+    loc: cap. 7; cap. 9
+    pagina: 273
+    hash_pasaje: ac92128990f602d6
+  - clave: lohr2022sampling
+    loc: cap. 7; cap. 9
+    pagina: 363
+    hash_pasaje: 10e8991f7f9872ad
+- id: portada-09
+  tipo: atribucion
+  afirmacion: El capítulo 8 del curso, «No respuesta, ponderación e imputación», corresponde al capítulo 8 de Lohr (2022),
+    «Nonresponse».
+  hash_texto: e3b0c44298fc1c14
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas de la portada (T7.172)
+  verificado_por: lector FU de la migración de la portada, tanda A (Sonnet, contexto limpio); los pasajes se grabaron por
+    guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: cap. 8
+    pagina: 311
+    hash_pasaje: 8e63dbfc2108b833
+  - clave: lohr2022sampling
+    loc: cap. 8
+    pagina: 311
+    hash_pasaje: cb0f8adec9341e5c
+  - clave: lohr2022sampling
+    loc: cap. 8
+    pagina: 311
+    hash_pasaje: 590322b3681480be

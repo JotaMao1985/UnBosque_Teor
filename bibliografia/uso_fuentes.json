@@ -68,7 +68,7 @@
         4,
         5
       ],
-      "citas": 2,
+      "citas": 3,
       "afirmaciones": {},
       "sin_marcar": 0
     },
@@ -167,7 +167,7 @@
         7,
         8
       ],
-      "citas": 66,
+      "citas": 67,
       "afirmaciones": {
         "respaldada": 62
       },
@@ -315,9 +315,9 @@
       "capitulos": [
         1
       ],
-      "citas": 13,
+      "citas": 15,
       "afirmaciones": {
-        "respaldada": 14
+        "respaldada": 16
       },
       "sin_marcar": 0
     },
@@ -335,12 +335,12 @@
         7,
         8
       ],
-      "citas": 182,
+      "citas": 192,
       "afirmaciones": {
-        "respaldada": 188,
+        "respaldada": 197,
         "con-matiz": 2
       },
-      "sin_marcar": 1
+      "sin_marcar": 0
     },
     "lumley2004analysis": {
       "rol": "datos",
@@ -352,7 +352,7 @@
         3,
         6
       ],
-      "citas": 5,
+      "citas": 6,
       "afirmaciones": {},
       "sin_marcar": 0
     },
@@ -460,7 +460,7 @@
         6,
         7
       ],
-      "citas": 13,
+      "citas": 14,
       "afirmaciones": {},
       "sin_marcar": 0
     },

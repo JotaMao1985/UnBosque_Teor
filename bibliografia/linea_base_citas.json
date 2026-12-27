@@ -1,12 +1,5 @@
 {
  "_leeme": "Línea base con trinquete de precalculo/verifica_citas.py: las citas escritas a mano que el material ya traía y sus defectos conocidos. Solo puede encoger. No se edita a mano: `--anota` retira lo arreglado y `--anota --admite` añade lo nuevo, después de revisarlo.",
- "defectos": {
-  "muestreo/index|pie|L7|sobra|cochran1977sampling": "[L7] «cochran1977sampling» está en el pie y la página no la cita",
-  "muestreo/index|pie|L7|sobra|gutierrez2016estrategias": "[L7] «gutierrez2016estrategias» está en el pie y la página no la cita",
-  "muestreo/index|pie|L7|sobra|lumley2004analysis": "[L7] «lumley2004analysis» está en el pie y la página no la cita",
-  "muestreo/index|pie|L7|sobra|sarndal1992model": "[L7] «sarndal1992model» está en el pie y la página no la cita"
- },
- "sin_marcar": {
-  "muestreo/index|pagina|a7e197dcea": "Lohr §6.1, §6.4 y ej. 6.11"
- }
+ "defectos": {},
+ "sin_marcar": {}
 }

@@ -215,6 +215,20 @@
     .tarjeta-extra:hover { color: #012820; border-bottom-color: #012820; }
     .tarjeta-extra:focus-visible { outline: 3px solid #012820; outline-offset: 3px; }
 
+    /* La cita de una tarjeta («Lohr (2022, cap. 1)») enlaza con su entrada del pie:
+       es otro segundo enlace y va por encima del `::after` del título, como
+       `.tarjeta-extra`. Subrayado de puntos para que se vea que es un enlace, y
+       relleno vertical para agrandar el blanco de clic sin mover la línea (T7.172). */
+    .tarjeta cite.cita a {
+      position: relative;
+      z-index: 2;
+      padding-block: 4px;
+      text-decoration: underline dotted;
+      text-underline-offset: 2px;
+    }
+    .tarjeta cite.cita a:hover { color: #012820; }
+    .tarjeta cite.cita a:focus-visible { outline: 3px solid #012820; outline-offset: 3px; }
+
     /* Las diapositivas de clase, en una línea propia debajo de «Abrir el
        capítulo». Cada sesión es un `.tarjeta-extra`, por encima del `::after`
        del título; el rótulo no, así que pulsarlo abre el capítulo, como el
@@ -412,8 +426,9 @@
         Fundamentos del <span class="text-gold">Muestreo Estadístico</span>
       </h1>
       <p class="mt-4 max-w-3xl text-white/80 text-base md:text-lg leading-relaxed">
-        Material de estudio autónomo e interactivo basado en <em>Sampling: Design and Analysis</em> de
-        Sharon L. Lohr y <em>Estrategias de muestreo</em> de H. A. Gutiérrez. Los ocho capítulos del semestre,
+        Material de estudio autónomo e interactivo basado en <em>Sampling: Design and Analysis</em>, de
+        <cite class="cita" data-ref="lohr2022sampling" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022)</a></cite>, el texto guía del curso, y en <em>Estrategias de muestreo</em>, de
+        <cite class="cita" data-ref="gutierrez2016estrategias" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016)</a></cite>. Los ocho capítulos del semestre,
         con 76 simuladores, 141 preguntas de autoevaluación, 44 ejercicios guiados y código verificado en R y Python.
       </p>
       <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
@@ -446,7 +461,7 @@
             <h3 class="tarjeta-titulo mt-2 text-base">
               <a href="capitulo-1-encuestas-sesgos.html">Encuestas, sesgos y error total</a>
             </h3>
-            <p class="mt-1 text-xs text-slate-500">Lohr cap. 1</p>
+            <p class="mt-1 text-xs text-slate-500" data-afirma="portada-01"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 1; cap. 16" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 1; cap. 16)</a></cite></p>
           </div>
         </div>
         <div class="tarjeta-meta mt-4">
@@ -469,7 +484,7 @@
             <h3 class="tarjeta-titulo mt-2 text-base">
               <a href="capitulo-2-diseno-mas-sistematico.html">Diseño muestral, MAS y sistemático</a>
             </h3>
-            <p class="mt-1 text-xs text-slate-500">Lohr cap. 2</p>
+            <p class="mt-1 text-xs text-slate-500" data-afirma="portada-02"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 2" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 2)</a></cite></p>
           </div>
         </div>
         <div class="tarjeta-meta mt-4">
@@ -524,7 +539,7 @@
             <h3 class="tarjeta-titulo mt-2 text-base">
               <a href="capitulo-3-razon-y-regresion.html">Estimación de razón y regresión</a>
             </h3>
-            <p class="mt-1 text-xs text-slate-500">Lohr cap. 4 (3.ª ed.) · cap. 3 (1.ª ed.)</p>
+            <p class="mt-1 text-xs text-slate-500" data-afirma="portada-03"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 4)</a></cite> · 1.ª ed.: <cite class="cita" data-ref="lohr1999sampling" data-loc="cap. 3" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr1999sampling" title="Lohr, S. L. (1999). Sampling: design and analysis (1.ª ed.). Duxbury Press.">Lohr (1999, cap. 3)</a></cite></p>
           </div>
         </div>
         <div class="tarjeta-meta mt-4">
@@ -547,7 +562,7 @@
             <h3 class="tarjeta-titulo mt-2 text-base">
               <a href="capitulo-4-muestreo-estratificado.html">Muestreo estratificado</a>
             </h3>
-            <p class="mt-1 text-xs text-slate-500">Lohr cap. 3 (3.ª ed.) · cap. 4 (1.ª ed.) · Cierra con el preparcial del Corte II.</p>
+            <p class="mt-1 text-xs text-slate-500"><span data-afirma="portada-04"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 3" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 3)</a></cite> · 1.ª ed.: <cite class="cita" data-ref="lohr1999sampling" data-loc="cap. 4" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr1999sampling" title="Lohr, S. L. (1999). Sampling: design and analysis (1.ª ed.). Duxbury Press.">Lohr (1999, cap. 4)</a></cite></span> · Cierra con el preparcial del Corte II.</p>
           </div>
         </div>
         <div class="tarjeta-meta mt-4">
@@ -585,7 +600,7 @@
             <h3 class="tarjeta-titulo mt-2 text-base">
               <a href="capitulo-5-conglomerados.html">Muestreo por conglomerados</a>
             </h3>
-            <p class="mt-1 text-xs text-slate-500">Lohr cap. 5</p>
+            <p class="mt-1 text-xs text-slate-500" data-afirma="portada-05"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 5" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 5)</a></cite></p>
           </div>
         </div>
         <div class="tarjeta-meta mt-4">
@@ -613,7 +628,7 @@
             <h3 class="tarjeta-titulo mt-2 text-base">
               <a href="capitulo-6-probabilidades-desiguales.html">Probabilidades desiguales: PPT, HH y HT</a>
             </h3>
-            <p class="mt-1 text-xs text-slate-500">Lohr cap. 6</p>
+            <p class="mt-1 text-xs text-slate-500" data-afirma="portada-06"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 6" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 6)</a></cite></p>
           </div>
         </div>
         <div class="tarjeta-meta mt-4">
@@ -641,7 +656,7 @@
             <h3 class="tarjeta-titulo mt-2 text-base">
               <a href="laboratorio-ppt.html">Laboratorio πPT: la regla, las π<sub>kl</sub> y dos etapas</a>
             </h3>
-            <p class="mt-1 text-xs text-slate-500">Lohr §6.1, §6.4 y ej. 6.11</p>
+            <p class="mt-1 text-xs text-slate-500" data-afirma="portada-07"><cite class="cita" data-ref="lohr2022sampling" data-loc="§6.1; §6.4; ejemplo 6.11" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, §6.1; §6.4; ejemplo 6.11)</a></cite></p>
           </div>
         </div>
         <div class="tarjeta-meta mt-4">
@@ -663,7 +678,7 @@
             <h3 class="tarjeta-titulo mt-2 text-base">
               <a href="capitulo-7-encuestas-complejas.html">Encuestas complejas: pesos, DEFF y replicación</a>
             </h3>
-            <p class="mt-1 text-xs text-slate-500">Lohr caps. 7 y 9</p>
+            <p class="mt-1 text-xs text-slate-500" data-afirma="portada-08"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 7; cap. 9" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 7; cap. 9)</a></cite></p>
           </div>
         </div>
         <div class="tarjeta-meta mt-4">
@@ -686,7 +701,7 @@
             <h3 class="tarjeta-titulo mt-2 text-base">
               <a href="capitulo-8-no-respuesta-ponderacion.html">No respuesta, ponderación e imputación</a>
             </h3>
-            <p class="mt-1 text-xs text-slate-500">Lohr cap. 8</p>
+            <p class="mt-1 text-xs text-slate-500" data-afirma="portada-09"><cite class="cita" data-ref="lohr2022sampling" data-loc="cap. 8" data-modo="narrativa"><a class="cita-enlace" href="#pie-lohr2022sampling" title="Lohr, S. L. (2022). Sampling: Design and Analysis (3.ª ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429298899">Lohr (2022, cap. 8)</a></cite></p>
           </div>
         </div>
         <div class="tarjeta-meta mt-4">
@@ -791,28 +806,37 @@
       <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
         <i class="fas fa-book-open" aria-hidden="true"></i> Referencias bibliográficas
       </h2>
+      <p class="mb-4 text-white/80 text-sm">Lecturas de consulta: <cite class="cita" data-ref="sarndal1992model" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-sarndal1992model" title="Särndal, C.-E., Swensson, B., y Wretman, J. (1992). Model Assisted Survey Sampling. Springer New York. https://doi.org/10.1007/978-1-4612-4378-6">Särndal et al. (1992)</a></cite>, <cite class="cita" data-ref="cochran1977sampling" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-cochran1977sampling" title="Cochran, W. G. (1977). Sampling Techniques (3.ª ed.). Wiley.">Cochran (1977)</a></cite>
+        y el paquete <a href="https://cran.r-project.org/package=survey" class="underline text-gold" target="_blank"
+        rel="noopener">survey</a> de R, que presenta <cite class="cita" data-ref="lumley2004analysis" data-loc="" data-modo="narrativa"><a class="cita-enlace" href="#pie-lumley2004analysis" title="Lumley, T. (2004). Analysis of Complex Survey Samples. Journal of Statistical Software, 9(8). https://doi.org/10.18637/jss.v009.i08">Lumley (2004)</a></cite>.</p>
+      <!--PIE-REFERENCIAS:inicio-->
       <ul class="space-y-3 text-white/90 text-sm">
-        <li class="flex items-start gap-2">
+        <li id="pie-cochran1977sampling" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Lohr, S.L. (2022). <em class="text-gold">Sampling: Design and Analysis</em> (3rd ed.). Chapman and Hall/CRC. <strong>Texto guía del curso.</strong></span>
+          <span class="min-w-0">Cochran, W. G. (1977). <em class="text-gold">Sampling Techniques</em> (3.ª ed.). Wiley.</span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-gutierrez2016estrategias" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Gutiérrez, H.A. <em class="text-gold">Estrategias de Muestreo: diseño de encuestas y estimación de parámetros</em>. Acceso abierto: <a href="https://psirusteam.github.io/EstrategiasDeMuestreo/" class="underline text-gold break-all" target="_blank" rel="noopener">psirusteam.github.io/EstrategiasDeMuestreo<i class="fas fa-arrow-up-right-from-square text-xs ml-1" aria-hidden="true"></i><span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</span>
+          <span class="min-w-0">Gutiérrez, H. A. (2016). <em class="text-gold">Estrategias de muestreo: diseño de encuestas y estimación de parámetros</em> (2.ª ed.). Ediciones de la U. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://psirusteam.github.io/EstrategiasDeMuestreo/">https://psirusteam.github.io/EstrategiasDeMuestreo/</a></span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-lohr1999sampling" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Särndal, C.E., Swensson, B., &amp; Wretman, J. (1992). <em class="text-gold">Model Assisted Survey Sampling</em>. Springer.</span>
+          <span class="min-w-0">Lohr, S. L. (1999). <em class="text-gold">Sampling: design and analysis</em> (1.ª ed.). Duxbury Press.</span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-lohr2022sampling" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Cochran, W.G. (1977). <em class="text-gold">Sampling Techniques</em> (3rd ed.). John Wiley &amp; Sons.</span>
+          <span class="min-w-0">Lohr, S. L. (2022). <em class="text-gold">Sampling: Design and Analysis</em> (3.ª ed.). Chapman and Hall/CRC. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://doi.org/10.1201/9780429298899">https://doi.org/10.1201/9780429298899</a></span>
         </li>
-        <li class="flex items-start gap-2">
+        <li id="pie-lumley2004analysis" class="flex items-start gap-2">
           <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
-          <span>Lumley, T. <em class="text-gold">survey: Analysis of Complex Survey Samples</em> (paquete de R). <a href="https://cran.r-project.org/package=survey" class="underline text-gold break-all" target="_blank" rel="noopener">cran.r-project.org/package=survey<i class="fas fa-arrow-up-right-from-square text-xs ml-1" aria-hidden="true"></i><span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</span>
+          <span class="min-w-0">Lumley, T. (2004). Analysis of Complex Survey Samples. <em class="text-gold">Journal of Statistical Software</em>, <em class="text-gold">9</em>(8). <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://doi.org/10.18637/jss.v009.i08">https://doi.org/10.18637/jss.v009.i08</a></span>
+        </li>
+        <li id="pie-sarndal1992model" class="flex items-start gap-2">
+          <i class="fas fa-bookmark text-secondary mt-1" aria-hidden="true"></i>
+          <span class="min-w-0">Särndal, C.-E., Swensson, B., y Wretman, J. (1992). <em class="text-gold">Model Assisted Survey Sampling</em>. Springer New York. <a class="underline text-gold" style="overflow-wrap:anywhere" target="_blank" rel="noopener" href="https://doi.org/10.1007/978-1-4612-4378-6">https://doi.org/10.1007/978-1-4612-4378-6</a></span>
         </li>
       </ul>
+      <!--PIE-REFERENCIAS:fin-->
       <div class="mt-8 pt-6 border-t border-white/20 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="flex items-center gap-3">
           <div class="usta-gradient p-2 rounded-lg shadow-md">

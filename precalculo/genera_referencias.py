@@ -42,13 +42,19 @@ El laboratorio πPT no es un capítulo, pero se trata igual: su plantilla vive e
 `ensamblado/laboratorio_ppt/` (`CARPETAS_SUELTAS`), su pie en `pie_referencias.html` de esa
 carpeta, y `ensamblado/ensambla_laboratorio_ppt.py` lo pone en su `<footer>`.
 
-Uso:  python3 precalculo/genera_referencias.py              # todos los capítulos y el laboratorio
+La portada del curso (`sitio/muestreo/index.html`) no se ensambla: se edita en `sitio/`
+(`PAGINAS_SUELTAS`). El generador la reescribe en su sitio, y solo toca el interior de cada
+`<cite class="cita">` y el bloque `PIE-REFERENCIAS`, como `ensambla_proyecto.py` solo toca el
+calendario. Su pie se activa poniendo a mano, donde va, el par de marcadores vacío
+`<!--PIE-REFERENCIAS:inicio--><!--PIE-REFERENCIAS:fin-->`; no hay `--pie portada`.
+
+Uso:  python3 precalculo/genera_referencias.py              # capítulos, laboratorio y portada
       python3 precalculo/genera_referencias.py --comprobar  # no escribe; 1 si algo cambiaría
       python3 precalculo/genera_referencias.py --pie cap1   # además, activa el pie del capítulo
       python3 precalculo/genera_referencias.py --pie laboratorio_ppt
 
-Trabaja sobre las FUENTES (`ensamblado/modulos/`), nunca sobre `sitio/`: después hay que
-reensamblar el capítulo (`python3 ensamblado/ensambla_capN.py`).
+Trabaja sobre las FUENTES (`ensamblado/modulos/`), nunca sobre `sitio/`, salvo las páginas de
+`PAGINAS_SUELTAS`: después hay que reensamblar el capítulo (`python3 ensamblado/ensambla_capN.py`).
 """
 from __future__ import annotations
 
@@ -69,6 +75,10 @@ MODULOS = RAIZ / "ensamblado" / "modulos"
 # trata cada una como un capítulo más (sus *.html y, si se activa, su pie_referencias.html).
 CARPETAS_SUELTAS = [RAIZ / "ensamblado" / "laboratorio_ppt"]
 NOMBRE_PIE = "pie_referencias.html"
+# Páginas que no se ensamblan desde ninguna fuente: se editan en `sitio/` y el generador las
+# reescribe en su sitio (solo las citas y el pie). La clave es el nombre con que se nombran aquí
+# y en `_contraste.SUELTAS` (T7.172).
+PAGINAS_SUELTAS = {"portada": RAIZ / "sitio" / "muestreo" / "index.html"}
 
 RE_CITA = re.compile(
     r'<cite\b(?P<atributos>[^>]*\bclass="[^"]*\bcita\b[^"]*"[^>]*)>(?P<dentro>.*?)</cite>', re.S)
@@ -326,6 +336,16 @@ def genera_capitulo(carpeta: pathlib.Path, activar_pie: bool, comprobar: bool,
     return n, cambian
 
 
+def genera_pagina(ruta: pathlib.Path, comprobar: bool, dir_bib: pathlib.Path = BIB) -> tuple[int, bool]:
+    """(número de citas, si cambia o cambiaría) de una página de `PAGINAS_SUELTAS`, reescrita en su sitio."""
+    texto = ruta.read_text("utf-8")
+    nuevo = regenera_pagina(texto, dir_bib)
+    cambia = nuevo != texto
+    if cambia and not comprobar:
+        ruta.write_text(nuevo, "utf-8")
+    return len(citas_de(nuevo)), cambia
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--comprobar", action="store_true",
@@ -335,9 +355,12 @@ def main() -> int:
     args = ap.parse_args()
     nombres = [c.name for c in carpetas()]
     for pedido in args.pie:
+        if pedido in PAGINAS_SUELTAS:
+            ap.error(f"«{pedido}» se edita en sitio/: su pie se activa poniendo a mano, donde va, "
+                     "<!--PIE-REFERENCIAS:inicio--><!--PIE-REFERENCIAS:fin-->")
         if pedido not in nombres:
             ap.error(f"no hay ningún capítulo «{pedido}» en ensamblado/modulos/ ni página suelta con ese nombre")
-    falla, tocados = False, []
+    falla, tocados, escritas = False, [], False
     for carpeta in carpetas():
         try:
             n, cambian = genera_capitulo(carpeta, carpeta.name in args.pie, args.comprobar)
@@ -355,9 +378,29 @@ def main() -> int:
             tocados.append(carpeta.name)
         else:
             print(f"OK     {carpeta.name}: {n} citas, sin cambios")
+    for nombre, ruta in PAGINAS_SUELTAS.items():
+        if not ruta.exists():
+            continue
+        try:
+            n, cambia = genera_pagina(ruta, args.comprobar)
+        except ErrorDeCita as e:
+            print(f"FALLA  {nombre}: {e}")
+            falla = True
+            continue
+        donde = ruta.relative_to(RAIZ)
+        if not n and not cambia:
+            continue
+        if cambia and args.comprobar:
+            print(f"FALLA  {nombre}: {n} citas; quedaría distinto {donde}")
+            falla = True
+        elif cambia:
+            print(f"OK     {nombre}: {n} citas; regenerado {donde} (no se ensambla)")
+            escritas = True
+        else:
+            print(f"OK     {nombre}: {n} citas, sin cambios")
     if tocados:
         print("       Ahora reensambla: " + " · ".join(f"python3 ensamblado/ensambla_{c}.py" for c in tocados))
-    if not falla and not tocados:
+    if not falla and not tocados and not escritas:
         print("OK     citas y pies: nada que regenerar")
     return 1 if falla else 0
 
