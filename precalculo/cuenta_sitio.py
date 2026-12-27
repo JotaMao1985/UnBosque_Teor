@@ -117,6 +117,12 @@ FILA_RE = re.compile(
 # un rojo permanente es tan inutil como no comprobar nada.
 AJENA_RE = re.compile(r'(\d[\d  ]*\d|\d+)\s+cifras')
 
+# La portada raíz (`sitio/index.html`, junto a la carpeta del curso) presenta varios
+# cursos. De Muestreo solo cuenta su tarjeta, y sus cifras son de los ocho capítulos.
+# Se añadió porque se publicó «88 módulos · 65 simuladores» cuando ya eran 94 y 76 (T7.172).
+# Las demás tarjetas son de otros cursos (Series de Tiempo dice «61 módulos») y no se tocan.
+TARJETA_RAIZ_RE = re.compile(r'<a class="course-card" href="muestreo/">(.*?)</a>', re.S)
+
 
 def valor(pagina, campo, cuentas):
     """Lo contado para una página, o para los ocho capítulos si no hay página."""
@@ -171,6 +177,19 @@ def coteja(cuentas, sitio):
                                escrito, contado))
         ajenas += [(ruta.name, texto.count("\n", 0, m.start()) + 1, m.group(1))
                    for m in AJENA_RE.finditer(texto)]
+    raiz = sitio.parent / "index.html"
+    tarjeta = TARJETA_RAIZ_RE.search(raiz.read_text(encoding="utf-8")) if raiz.exists() else None
+    if tarjeta:
+        texto = raiz.read_text(encoding="utf-8")
+        for m in CIFRA_RE.finditer(tarjeta.group(1)):
+            if m.group(2) == "min":
+                continue
+            pos = tarjeta.start(1) + m.start()
+            contado, escrito = valor(None, CAMPO_DE[m.group(2)], cuentas), int(m.group(1))
+            mirados += 1
+            if contado != escrito:
+                fallos.append((f"../{raiz.name}", texto.count("\n", 0, pos) + 1,
+                               "los 8 capítulos", m.group(2), escrito, contado))
     return mirados, fallos, ajenas, sueltas
 
 
@@ -224,7 +243,8 @@ def main():
           f"{sum(c.stat().st_size for c in caps) / 1024:.0f} KB publicados")
 
     mirados, fallos, ajenas, sueltas = coteja(cuentas, sitio)
-    print(f"\nCotejo: {mirados} cifras escritas a mano en {len(ESCRITOS)} archivos "
+    n_archivos = len(ESCRITOS) + ((sitio.parent / "index.html").exists() and 1)
+    print(f"\nCotejo: {mirados} cifras escritas a mano en {n_archivos} archivos "
           f"· {len(fallos)} desajustada{'s' if len(fallos) != 1 else ''}")
     for archivo, linea, ambito, nombre, escrito, contado in fallos:
         print(f"    {archivo}:{linea}  {ambito} · {nombre}: "
