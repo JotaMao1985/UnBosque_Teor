@@ -48,11 +48,13 @@ Qué comprueba (los números L son los del listón de la norma)
   B1  la línea base guarda algo que ya no existe: hay que retirarlo (`--anota`)
   K1  el catálogo es coherente: obras.tsv, referencias.json, ejemplares.yml e índices
 
-Y del registro de contraste (`bibliografia/contraste/capN.yml`, explicado en `_contraste.py`):
+Y del registro de contraste (`bibliografia/contraste/capN.yml`, explicado en `_contraste.py`; el
+laboratorio πPT y la portada tienen el suyo, `laboratorio-ppt.yml` y `portada.yml`):
 
   R1  esquema: campos, vocabularios, identificadores
   R2  cada `data-afirma` tiene su entrada y cada cita marcada con localizador cuelga de una
-      afirmación y coincide con una de sus fuentes
+      afirmación y coincide con una de sus fuentes; una página sin registro posible no lleva
+      ni `data-afirma` ni citas con localizador
   R3  la prosa no cambió desde que se contrastó (huella o literal de ancla)
   R4  el pasaje registrado está en esa página del ejemplar, y esa página, en el localizador
 
@@ -72,6 +74,8 @@ Uso
     python3 precalculo/verifica_citas.py --huella c1-m1-03
                                                       # la huella actual de esa afirmación
     python3 precalculo/verifica_citas.py --cierre 1   # falla si en el cap. 1 queda algo abierto
+    python3 precalculo/verifica_citas.py --cierre laboratorio-ppt
+                                                      # lo mismo en el laboratorio πPT
     python3 precalculo/verifica_citas.py --sin-corpus # en un clon sin ejemplares: R4 informa
 
 `--anota --admite` graba como conocido lo que hoy falla. Solo se ejecuta después de leer la
@@ -919,14 +923,25 @@ def audita(dir_bib: pathlib.Path, dir_sitio: pathlib.Path, sin_corpus: bool = Fa
         return [(x.codigo, x.que) for x in comprueba_marcada(cat, Marcada(clave, loc, "", None, 0), "")]
 
     for p in paginas:
-        m = re.fullmatch(r"capitulo-(\d+)", p.nombre)
-        nombre, entradas = registros.pop(int(m.group(1)), ("", [])) if m else ("", [])
-        if m and (entradas or p.afirmaciones or any(c.loc for c in p.marcadas)):
+        nombre, entradas = registros.pop(p.nombre, ("", []))
+        debido = C.registro_de_pagina(p.nombre)
+        if debido and (entradas or p.afirmaciones or any(c.loc for c in p.marcadas)):
             p.registro = entradas
-            nombre = nombre or f"contraste/cap{m.group(1)}.yml"
             h += [Hallazgo(codigo, donde, que) for codigo, donde, que in
-                  C.comprueba(cat, dir_bib, p, entradas, nombre, int(m.group(1)), comprueba_loc,
+                  C.comprueba(cat, dir_bib, p, entradas, nombre or debido, comprueba_loc,
                               sin_corpus, cat.cuenta)]
+        elif not debido:
+            # Una página que no puede tener registro tampoco puede afirmar con localizador: sin
+            # registro, nadie consta que lo haya leído (antes de T7.171 esto pasaba sin ruido).
+            for ident, (linea, _) in p.afirmaciones.items():
+                h.append(Hallazgo("R2", f"{p.ruta.name}:{linea}",
+                                  f"`data-afirma=\"{ident}\"` en una página sin registro de contraste: "
+                                  "solo los capítulos y las de `SUELTAS` (_contraste.py) lo tienen"))
+            for c in p.marcadas:
+                if c.loc:
+                    h.append(Hallazgo("R2", f"{p.ruta.name}:{c.linea}",
+                                      f"la cita de «{c.clave}» lleva localizador en una página sin registro "
+                                      "de contraste: va sin localizador o la página entra en `SUELTAS`"))
         for c in p.marcadas:
             zona = f"M{c.modulo}" if c.modulo else "página"
             h += comprueba_marcada(cat, c, f"{p.ruta.name}:{c.linea} ({zona})")
@@ -935,8 +950,12 @@ def audita(dir_bib: pathlib.Path, dir_sitio: pathlib.Path, sin_corpus: bool = Fa
         h += comprueba_catalogacion(cat, p)
         h += comprueba_pie(cat, p)
         h += comprueba_generado(cat, p)
-    for capitulo, (nombre, _) in sorted(registros.items()):
-        h.append(Hallazgo("K1", nombre, f"hay registro del capítulo {capitulo} y no hay página de ese capítulo"))
+    for pagina, (nombre, _) in sorted(registros.items()):
+        if pagina.startswith("?"):
+            h.append(Hallazgo("K1", nombre, "este registro no es de ningún capítulo ni de ninguna página de "
+                                            "`SUELTAS` (_contraste.py): nadie lo comprueba"))
+        else:
+            h.append(Hallazgo("K1", nombre, f"hay registro de {pagina} y no hay página {pagina}"))
     return h, paginas, cat
 
 
@@ -1005,8 +1024,7 @@ def uso_de_fuentes(paginas: list[Pagina], cat: Catalogo, curso: int) -> dict:
                      "capitulos": set(), "citas": 0, "afirmaciones": {}, "sin_marcar": 0}
              for clave in sorted(cat.referencias)}
     for p in paginas:
-        m = re.match(r"capitulo-(\d+)", p.nombre)
-        capitulo = int(m.group(1)) if m else None
+        capitulo = C.capitulo_de_pagina(p.nombre)
         for c in p.marcadas:
             if c.clave in obras:
                 obras[c.clave]["citas"] += 1
@@ -1023,7 +1041,8 @@ def uso_de_fuentes(paginas: list[Pagina], cat: Catalogo, curso: int) -> dict:
                 if clave in obras:
                     cuenta = obras[clave]["afirmaciones"]
                     cuenta[e.get("veredicto")] = cuenta.get(e.get("veredicto"), 0) + 1
-                    obras[clave]["capitulos"].add(capitulo)
+                    if capitulo:
+                        obras[clave]["capitulos"].add(capitulo)
     for o in obras.values():
         o["capitulos"] = sorted(o["capitulos"])
     return {"norma": 1, "curso": curso, "obras": obras}
@@ -1090,8 +1109,9 @@ def main() -> int:
                     help="sale con 1 si uso_fuentes.json no está al día")
     ap.add_argument("--sin-corpus", action="store_true",
                     help="en un clon sin los ejemplares: R4 informa de lo que no puede comprobar, no falla")
-    ap.add_argument("--cierre", type=int, nargs="?", const=0, metavar="CAP",
-                    help="falla si queda algo pendiente, por reverificar o que discrepa (en ese capítulo, o en todos)")
+    ap.add_argument("--cierre", nargs="?", const="", metavar="CAP",
+                    help="falla si queda algo pendiente, por reverificar o que discrepa (en ese capítulo —un "
+                         "número— o en esa página de registro propio —«laboratorio-ppt», «portada»—, o en todos)")
     ap.add_argument("--huella", metavar="ID", help="imprime la huella actual de una afirmación (`data-afirma`)")
     ap.add_argument("--pasaje", nargs=3, metavar=("CLAVE", "LUGAR", "TEXTO"),
                     help="comprueba que el pasaje está en esa página impresa (un número) o en esa instantánea "
@@ -1099,6 +1119,13 @@ def main() -> int:
     args = ap.parse_args()
     if args.admite and not args.anota:
         ap.error("--admite solo tiene sentido con --anota")
+    objetivo, donde = None, "en el registro"
+    if args.cierre and args.cierre.isdigit():
+        objetivo, donde = f"capitulo-{int(args.cierre)}", f"en el capítulo {int(args.cierre)}"
+    elif args.cierre in C.SUELTAS:
+        objetivo, donde = C.SUELTAS[args.cierre][0], f"en {args.cierre}"
+    elif args.cierre:
+        ap.error(f"--cierre: «{args.cierre}» no es un capítulo ni una de {', '.join(C.SUELTAS)}")
 
     if args.pasaje:
         clave, lugar, literal = args.pasaje
@@ -1153,10 +1180,11 @@ def main() -> int:
               + f" · pasajes comprobados en el ejemplar: {cat.cuenta['comprobadas']}"
               + (f" · sin corpus aquí: {cat.cuenta['sin_corpus']}" if cat.cuenta["sin_corpus"] else ""))
     if args.cierre is not None:
+        if objetivo and not any(p.nombre == objetivo for p in paginas):
+            ap.error(f"--cierre: no hay ninguna página {objetivo} en el sitio")
         abiertas = [e for p in paginas for e in p.registro if e.get("veredicto") in C.ABIERTOS
-                    and (not args.cierre or p.nombre == f"capitulo-{args.cierre}")]
+                    and (objetivo is None or p.nombre == objetivo)]
         if abiertas:
-            donde = f"en el capítulo {args.cierre}" if args.cierre else "en el registro"
             print(f"FALLA  [cierre] quedan {len(abiertas)} afirmaciones pendientes, por reverificar o que "
                   f"discrepan {donde}: " + ", ".join(str(e.get("id")) for e in abiertas[:12])
                   + ("…" if len(abiertas) > 12 else ""))

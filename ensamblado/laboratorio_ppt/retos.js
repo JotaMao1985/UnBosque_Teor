@@ -199,7 +199,7 @@
             `un ${pct(exceso / d.V)} de más. La parte de la etapa 2 sale exacta; todo el exceso está en la etapa 1: ` +
             `${numero(exceso, 0)} sobre V<sub>1</sub> = ${numero(d.V1, 0)}, un ${pct(exceso / d.V1)}. ` +
             `<span class="marca lectura">Lectura</span> Es casi exactamente lo que se pierde al ignorar el factor de corrección por población ` +
-            `finita de la primera etapa: con 5 de 15 clases, 1/(1 − 5/15) − 1 = 50 %. Lohr (§6.4.1 y ej. 6.11) advierte que, con una ` +
+            `finita de la primera etapa: con 5 de 15 clases, 1/(1 − 5/15) − 1 = 50 %. Lohr lo advierte en el ejemplo de las clases: con una ` +
             `fracción n/N grande, la aproximación con reemplazo puede sobrestimar.`;
         },
       },

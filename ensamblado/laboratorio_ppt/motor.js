@@ -9,10 +9,10 @@
  * calcular nada (T7.118).
  *
  * Todo es exacto, por enumeración de las muestras: N ≤ 9 en una etapa, y las
- * 15 clases de Lohr (ej. 6.11) en dos. Notación de los caps. 5 y 6: ψ_k es la
+ * 15 clases de estadística de Lohr en dos. Notación de los caps. 5 y 6: ψ_k es la
  * probabilidad de una extracción (suman 1), π_k la de inclusión (suman n),
  * π_kl la de segundo orden, t̂_π el estimador de Horvitz–Thompson. Las
- * ecuaciones citadas son las de Lohr, 3.ª ed., cap. 6.
+ * fórmulas siguen la notación de Lohr (3.ª ed.); la página cita dónde está cada una.
  */
 (function (raiz) {
   'use strict';
@@ -303,7 +303,8 @@
 
   // -------------------------------------------------------------- estimadores
 
-  // Las tres estimaciones de varianza para una muestra s (Lohr 6.22–6.24).
+  // Las tres estimaciones de varianza para una muestra s: la de Horvitz–Thompson,
+  // la de Sen–Yates–Grundy y la aproximación con reemplazo.
   // v̂_WR se calcula sin las unidades de inclusión forzosa: son un estrato que
   // se censa y no aportan varianza; con menos de dos unidades sorteadas no
   // existe (null).
@@ -605,7 +606,7 @@
     return { K, media, S2, MSW, MSB, Ra2: 1 - MSW / S2 };
   }
 
-  // m óptimo con presupuesto (cap. 5 M8; Lohr §5.4, ec. 5.36 para N grande):
+  // m óptimo con presupuesto (cap. 5 M8; la versión para N grande):
   // m* = √(c₁(1 − ρ)/(c₂ρ)) y n* = C/(c₁ + c₂m*). Con ρ ≤ 0 no hay óptimo
   // finito: conviene tomar cuantos estudiantes quepan en cada clase.
   function costoOptimo(c1, c2, rho, C) {

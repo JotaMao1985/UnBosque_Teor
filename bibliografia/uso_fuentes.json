@@ -167,11 +167,11 @@
         7,
         8
       ],
-      "citas": 64,
+      "citas": 66,
       "afirmaciones": {
-        "respaldada": 60
+        "respaldada": 62
       },
-      "sin_marcar": 2
+      "sin_marcar": 0
     },
     "gutierrez2020teachingsampling": {
       "rol": "datos",
@@ -335,12 +335,12 @@
         7,
         8
       ],
-      "citas": 172,
+      "citas": 182,
       "afirmaciones": {
-        "respaldada": 179,
+        "respaldada": 188,
         "con-matiz": 2
       },
-      "sin_marcar": 13
+      "sin_marcar": 1
     },
     "lumley2004analysis": {
       "rol": "datos",

@@ -679,8 +679,8 @@
       tarjeta('Con reemplazo (s<sub>z</sub>²/n)', d.eWR === null ? '—' : numero(d.eWR, 0),
         d.eWR === null ? 'Necesita al menos dos clases sorteadas (no forzosas).'
           : `En promedio, frente a V = ${numero(d.V, 0)}: ${d.sesgoWR >= 0 ? '+' : ''}${pct(d.sesgoWR / d.V)}.${d.forzosa.some(Boolean) ? ' Las clases forzosas van aparte, como en una etapa.' : ''}`);
-    // El m óptimo es una aproximación (Lohr §5.4: conglomerados de igual tamaño,
-    // «solo una guía»). Por eso, además, se prueban los m enteros cercanos con el
+    // El m óptimo es una aproximación (conglomerados de igual tamaño, y valores de m
+    // cercanos funcionan casi igual). Por eso, además, se prueban los m enteros cercanos con el
     // presupuesto y se da el de menor V exacta; redondear m_opt no siempre lo es (T7.121).
     const costos = `<span class="marca ilustrativo">Ejemplo ilustrativo</span> Costos en ${esc(DOS.costos.unidad)}.`;
     const c = Motor.costoOptimo(d0.c1, d0.c2, an.Ra2, d0.C);
@@ -900,6 +900,9 @@
     // guía de 10 minutos) solo cambia el #: se relee. `aUrl` usa replaceState, que no
     // dispara este evento, así que no hay bucle.
     window.addEventListener('hashchange', () => {
+      // Una cita enlaza con su entrada del pie (#pie-…): eso solo baja al pie, no es un
+      // estado del laboratorio, y releerlo lo reiniciaría (T7.171).
+      if (location.hash.startsWith('#pie-')) return;
       deUrl(); simulacion = null; construyePoblacion(); eligePestana(E.tab, false, true);
       document.querySelector('.pestanas').scrollIntoView({ block: 'start' });
     });

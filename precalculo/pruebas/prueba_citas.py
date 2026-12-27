@@ -331,6 +331,47 @@ def crea(nombre: str, contenido: str):
     return muta
 
 
+# Las páginas que no son capítulos (T7.171): el laboratorio y la portada tienen su propio registro;
+# cualquier otra no puede afirmar con localizador.
+REGISTRO_SUELTO = """afirmaciones:
+- id: {ident}
+  tipo: dato
+  afirmacion: La revista envió diez millones de papeletas.
+  {ancla}
+  veredicto: {veredicto}
+  redactado_por: material-prueba
+  verificado_por: verificador-d
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §1.1; ejemplo 1.1
+    pagina: 3
+    hash_pasaje: {p}
+"""
+
+
+def pagina_suelta(archivo: str, ident: str, registro: str | None = None, veredicto: str = "respaldada",
+                  ancla_literal: bool = False):
+    """Crea junto al capítulo una página que no es capítulo, con su pie generado y, si se pide, su registro."""
+    def muta(bib, pagina):
+        crudo = ("<!DOCTYPE html>\n<html lang=\"es\">\n<body>\n<main>\n"
+                 f'  <p data-afirma="{ident}">La revista envió diez millones de papeletas {CITA_A}.</p>\n'
+                 "</main>\n<footer>\n<!--PIE-REFERENCIAS:inicio--><!--PIE-REFERENCIAS:fin-->\n</footer>\n"
+                 "</body>\n</html>\n")
+        ruta = pagina.parent / archivo
+        ruta.write_text(G.regenera_pagina(crudo, bib), "utf-8")
+        if registro:
+            prosa = V.lee_pagina(ruta).afirmaciones[ident][1]
+            ancla = ("ancla: La revista envió diez millones" if ancla_literal
+                     else f"hash_texto: {V.C.huella(prosa)}")
+            if veredicto == "pendiente":
+                ancla += "\n  motivo: aún no se ha leído"
+            (bib / "contraste" / registro).write_text(REGISTRO_SUELTO.format(
+                ident=ident, ancla=ancla, veredicto=veredicto, p=V.C.huella(PASAJE_1)), "utf-8")
+    return muta
+
+
+LAB = "laboratorio-ppt.html"
 REG = "contraste/cap1.yml"
 ENTRADA_1 = "veredicto: respaldada\n  redactado_por: material-prueba\n  verificado_por: verificador-a"
 
@@ -414,6 +455,26 @@ INYECCIONES = [
      en_archivo(REG, "  ancla: El marco es la lista de la que se sortea\n", ""), "no tiene ancla"),
     ("registro de un capítulo que no tiene página", {"K1"},
      crea("contraste/cap9.yml", "afirmaciones: []\n"), "no hay página"),
+    # --- las páginas que no son capítulos (T7.171) --------------------------------------
+    ("laboratorio (control, no es un defecto): afirmación respaldada en su propio registro", set(),
+     pagina_suelta(LAB, "lab-p1-01", "laboratorio-ppt.yml"), ""),
+    ("laboratorio: cita con localizador sobre una afirmación pendiente", {"L6"},
+     pagina_suelta(LAB, "lab-p1-01", "laboratorio-ppt.yml", veredicto="pendiente"),
+     "cuyo veredicto es `pendiente`"),
+    ("laboratorio: afirmación sin registro", {"R2"},
+     pagina_suelta(LAB, "lab-p1-01"), "no tiene entrada en contraste/laboratorio-ppt.yml"),
+    ("laboratorio: id con la forma de un capítulo", {"R1"},
+     pagina_suelta(LAB, "c1-m1-09", "laboratorio-ppt.yml"), "lab-p<pestaña>-<nn>"),
+    ("laboratorio: se ancla con un literal, como un módulo sin migrar", {"R1", "R3"},
+     pagina_suelta(LAB, "lab-p1-01", "laboratorio-ppt.yml", ancla_literal=True), "no hay módulos"),
+    ("portada (control, no es un defecto): su registro es portada.yml", set(),
+     pagina_suelta("index.html", "portada-01", "portada.yml"), ""),
+    ("página sin registro posible que afirma con localizador", {"R2"},
+     pagina_suelta("taller-prueba.html", "lab-p1-01"), "página sin registro de contraste"),
+    ("registro de la portada sin la portada", {"K1"},
+     crea("contraste/portada.yml", "afirmaciones: []\n"), "no hay página muestreo/index"),
+    ("registro que no es de ninguna página", {"K1"},
+     crea("contraste/apuntes.yml", "afirmaciones: []\n"), "no es de ningún capítulo"),
     # --- obras leídas en la web ---------------------------------------------------------
     ("web: el pasaje está en otra sección de la misma página", {"R4"},
      web_y_registro("§1.3"), "NO está en «§1.3»"),

@@ -1,28 +1,12 @@
 {
  "_leeme": "Línea base con trinquete de precalculo/verifica_citas.py: las citas escritas a mano que el material ya traía y sus defectos conocidos. Solo puede encoger. No se edita a mano: `--anota` retira lo arreglado y `--anota --admite` añade lo nuevo, después de revisarlo.",
  "defectos": {
-  "laboratorio-ppt|pagina|5ce91b9cc0|V1|gutierrez-estrategias|Resultado 4.2.7": "[V1] «Resultado 4.2.7» no se puede llevar al vocabulario de localizadores",
-  "laboratorio-ppt|pie|L7|falta|gutierrez2016estrategias": "[L7] «gutierrez2016estrategias» se cita en la página y no está en el pie",
   "muestreo/index|pie|L7|sobra|cochran1977sampling": "[L7] «cochran1977sampling» está en el pie y la página no la cita",
   "muestreo/index|pie|L7|sobra|gutierrez2016estrategias": "[L7] «gutierrez2016estrategias» está en el pie y la página no la cita",
   "muestreo/index|pie|L7|sobra|lumley2004analysis": "[L7] «lumley2004analysis» está en el pie y la página no la cita",
   "muestreo/index|pie|L7|sobra|sarndal1992model": "[L7] «sarndal1992model» está en el pie y la página no la cita"
  },
  "sin_marcar": {
-  "laboratorio-ppt|js|0cf308e763": "Lohr (§6.4.1 y ej. 6.11",
-  "laboratorio-ppt|js|2a8f8a3913": "Lohr, 3.ª ed., ej. 6.11",
-  "laboratorio-ppt|js|45459b7e54": "Lohr §5.4, ec. 5.36",
-  "laboratorio-ppt|js|7f64b85787": "Lohr, ej. 6.11",
-  "laboratorio-ppt|js|c4430b5a3d": "Lohr (ej. 6.11",
-  "laboratorio-ppt|js|d22ca6e5e5": "Lohr §5.4",
-  "laboratorio-ppt|js|dc236191ed": "Lohr, 3.ª ed., §6.1 y tabla 6.1",
-  "laboratorio-ppt|pagina|014cb85a0b": "Lohr, ec. 6.27",
-  "laboratorio-ppt|pagina|3c1b093a3b": "Lohr, §5.4, ec. 5.36",
-  "laboratorio-ppt|pagina|5ce91b9cc0": "Gutiérrez, Resultado 4.2.7",
-  "laboratorio-ppt|pagina|a0fa494260": "Lohr, 3.ª ed., §6.4.1",
-  "laboratorio-ppt|pagina|b6b6e88875": "Lohr, ec. 6.21",
-  "laboratorio-ppt|pagina|c419bf0381": "Gutiérrez, §4.2.3 y §4.2.4",
-  "laboratorio-ppt|pagina|c4430b5a3d": "Lohr (ej. 6.11",
   "muestreo/index|pagina|a7e197dcea": "Lohr §6.1, §6.4 y ej. 6.11"
  }
 }

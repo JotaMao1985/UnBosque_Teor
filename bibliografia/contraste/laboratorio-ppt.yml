@@ -1,0 +1,282 @@
+# Registro de contraste del laboratorio πPT (sitio/muestreo/laboratorio-ppt.html), que acompaña al capítulo 6.
+# Qué es cada campo: precalculo/_contraste.py (SUELTAS: ids lab-p<pestaña>-<nn>). Lo valida precalculo/verifica_citas.py.
+#
+# MIGRACIÓN (2026-12-27, T7.171, plan PLAN_Laboratorio_Citas.md). Las citas del laboratorio eran texto escrito a mano
+# en la plantilla, en el JS y en los escenarios. Ahora solo la plantilla cita, con localizador; el JS y los datos
+# nombran a Lohr sin localizador. Gutiérrez se cita por sección (la instantánea web no numera sus resultados).
+# Fase 3 (27 dic): un lector FU leyó las 11; 10 respaldadas y 1 con matiz (lab-p4-04: Lohr dice que «a menudo»
+# otros valores de m funcionan casi igual de bien). Se corrigió, la releyó otro lector y quedan las 11 respaldadas.
+afirmaciones:
+- id: lab-p1-01
+  tipo: atribucion
+  afirmacion: Lohr (2022) trae las cuatro tiendas en la §6.1 y la tabla 6.1, y el estimador de Horvitz–Thompson sin reemplazo
+    en la §6.4.1.
+  hash_texto: 1a8eb21f991a7815
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.1; tabla 6.1; §6.4.1
+    pagina: 221
+    hash_pasaje: 1c3dd0b06fdded9b
+  - clave: lohr2022sampling
+    loc: §6.1; tabla 6.1; §6.4.1
+    pagina: 221
+    hash_pasaje: 756ec3c8b9dc8525
+  - clave: lohr2022sampling
+    loc: §6.1; tabla 6.1; §6.4.1
+    pagina: 235
+    hash_pasaje: 99c40cbc88e56587
+  - clave: lohr2022sampling
+    loc: §6.1; tabla 6.1; §6.4.1
+    pagina: 236
+    hash_pasaje: 98c18ea68066fd61
+- id: lab-p2-01
+  tipo: resultado
+  afirmacion: 'El criterio de Raj, que da Gutiérrez (2016, §4.2.3), compara el MAS con reemplazo con el PPT con reemplazo
+    (Hansen–Hurwitz): V_MRAS − V_PPT = (N²/n)·Cov(x, y²/x), con la covarianza de divisor N.'
+  hash_texto: e9c0ab3d6d61c098
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3
+    instantanea: cap4
+    hash_pasaje: 858f6413e09513ee
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3
+    instantanea: cap4
+    hash_pasaje: b5470fadf7134d8c
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3
+    instantanea: cap4
+    hash_pasaje: 673c47e9aa84fcff
+- id: lab-p2-02
+  tipo: atribucion
+  afirmacion: Gutiérrez (2016) da el criterio de Raj y la recta que pasa cerca del origen en la §4.2.3, y aplica el criterio
+    a BigLucy en la §4.2.4.
+  hash_texto: 38b2ea6a7aefbd36
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4
+    instantanea: cap4
+    hash_pasaje: 858f6413e09513ee
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4
+    instantanea: cap4
+    hash_pasaje: 5acedf1556525381
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4
+    instantanea: cap4
+    hash_pasaje: 913e4c3b35f61474
+  - clave: gutierrez2016estrategias
+    loc: §4.2.3; §4.2.4
+    instantanea: cap4
+    hash_pasaje: d3a9c8e9e916d9e0
+- id: lab-p3-01
+  tipo: resultado
+  afirmacion: Lohr (2022) da la varianza del estimador de Horvitz–Thompson en la forma de Sen–Yates–Grundy (ec. 6.21) y su
+    estimador V̂_SYG (ec. 6.23), que divide cada término de la muestra por π_kl.
+  hash_texto: eb06fdaec4aa0ee5
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ec. 6.21; ec. 6.23
+    pagina: 236
+    hash_pasaje: 6c9f0209bd520ec5
+  - clave: lohr2022sampling
+    loc: ec. 6.21; ec. 6.23
+    pagina: 236
+    hash_pasaje: d80b384bcf73d2b6
+  - clave: lohr2022sampling
+    loc: ec. 6.21; ec. 6.23
+    pagina: 236
+    hash_pasaje: b757ab27869c7516
+- id: lab-p3-02
+  tipo: resultado
+  afirmacion: El estimador con reemplazo de la varianza, V̂_WR (Lohr, 2022, ec. 6.24), no pide las π_kl y nunca sale negativo.
+  hash_texto: 30492185ced7bedd
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ec. 6.24
+    pagina: 238
+    hash_pasaje: 7094552b1f6f9663
+  - clave: lohr2022sampling
+    loc: ec. 6.24
+    pagina: 238
+    hash_pasaje: 6a35954d368d7c2f
+- id: lab-p3-03
+  tipo: atribucion
+  afirmacion: La §6.4.1 de Lohr (2022) trae la varianza del estimador de Horvitz–Thompson, sus dos estimadores insesgados
+    y la aproximación con reemplazo.
+  hash_texto: d07605106d721f82
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.4.1
+    pagina: 236
+    hash_pasaje: 5cfe7c80844d05c8
+  - clave: lohr2022sampling
+    loc: §6.4.1
+    pagina: 236
+    hash_pasaje: b757ab27869c7516
+  - clave: lohr2022sampling
+    loc: §6.4.1
+    pagina: 238
+    hash_pasaje: 1c7cb6c3122d910f
+- id: lab-p4-01
+  tipo: dato
+  afirmacion: Las 15 clases de estadística de Lohr (2022, ejemplo 6.2 y tabla 6.2) suman K = 647 estudiantes; de ahí salen
+    los M_i.
+  hash_texto: 5dbd5f5d91bfb6de
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 6.2; tabla 6.2
+    pagina: 224
+    hash_pasaje: 6ffd23efbb3ffea0
+  - clave: lohr2022sampling
+    loc: ejemplo 6.2; tabla 6.2
+    pagina: 224
+    hash_pasaje: 5a192bcbc6b92774
+- id: lab-p4-02
+  tipo: dato
+  afirmacion: De las horas de estudio, Lohr (2022, ejemplo 6.11 y tabla 6.8) solo publica las de los 20 estudiantes de la
+    muestra.
+  hash_texto: 481706d4b54cb037
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: ejemplo 6.11; tabla 6.8
+    pagina: 241
+    hash_pasaje: 465d064e730b9241
+  - clave: lohr2022sampling
+    loc: ejemplo 6.11; tabla 6.8
+    pagina: 241
+    hash_pasaje: d158f606d06c47c3
+  - clave: lohr2022sampling
+    loc: ejemplo 6.11; tabla 6.8
+    pagina: 241
+    hash_pasaje: 5e12673d4c775750
+- id: lab-p4-03
+  tipo: resultado
+  afirmacion: 'La varianza del estimador de Horvitz–Thompson en dos etapas (Lohr, 2022, §6.4.3, ec. 6.27) está otra vez en
+    la forma de Sen–Yates–Grundy: el primer término es la varianza entre clases, la de medir a todos en las clases sorteadas,
+    y el segundo la que añade submuestrear dentro de cada una.'
+  hash_texto: 446bc67aed6002b4
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.4.3; ec. 6.27
+    pagina: 239
+    hash_pasaje: 662143d3d94036c5
+  - clave: lohr2022sampling
+    loc: §6.4.3; ec. 6.27
+    pagina: 240
+    hash_pasaje: ab819ccf75f7142c
+  - clave: lohr2022sampling
+    loc: §6.4.3; ec. 6.27
+    pagina: 240
+    hash_pasaje: de5dde6df42769c4
+  - clave: lohr2022sampling
+    loc: §6.4.3; ec. 6.27
+    pagina: 240
+    hash_pasaje: 2a0a7ecb533c8925
+- id: lab-p4-04
+  tipo: regla
+  afirmacion: La fórmula del m óptimo de la página es la de Lohr (2022, §5.4.2, ec. 5.36) para conglomerados de igual tamaño,
+    en su versión para poblaciones grandes, y a menudo otros valores de m funcionan casi igual de bien.
+  hash_texto: 3f5c321f1b18b76b
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, relectura R (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §5.4.2; ec. 5.36
+    pagina: 194
+    hash_pasaje: 663a1b932daef103
+  - clave: lohr2022sampling
+    loc: §5.4.2; ec. 5.36
+    pagina: 194
+    hash_pasaje: 18ef833e6ab7f380
+  - clave: lohr2022sampling
+    loc: §5.4.2; ec. 5.36
+    pagina: 195
+    hash_pasaje: e65f29c8c154d73e
+  - clave: lohr2022sampling
+    loc: §5.4.2; ec. 5.36
+    pagina: 195
+    hash_pasaje: 20e509001022be50
+  - clave: lohr2022sampling
+    loc: §5.4.2; ec. 5.36
+    pagina: 196
+    hash_pasaje: 31466f8b57e32c8d
+- id: lab-p4-05
+  tipo: atribucion
+  afirmacion: Lohr (2022) trae el estimador de Horvitz–Thompson en dos etapas en la §6.4.3, el ejemplo de las clases en el
+    ejemplo 6.11 y el diseño de una muestra por conglomerados (tamaño de las UPM y de la submuestra) en la §5.4.
+  hash_texto: 07733390b9c0d9b2
+  veredicto: respaldada
+  redactado_por: sesión maestra, migración de citas del laboratorio πPT (T7.171)
+  verificado_por: lector FU de la migración del laboratorio πPT, tanda A (Sonnet, contexto limpio); los pasajes se grabaron
+    por guion
+  fecha: 2026-12-27
+  fuentes:
+  - clave: lohr2022sampling
+    loc: §6.4.3; ejemplo 6.11; §5.4
+    pagina: 239
+    hash_pasaje: e13aea0f28d84ecd
+  - clave: lohr2022sampling
+    loc: §6.4.3; ejemplo 6.11; §5.4
+    pagina: 241
+    hash_pasaje: d164c1fdad0eeb87
+  - clave: lohr2022sampling
+    loc: §6.4.3; ejemplo 6.11; §5.4
+    pagina: 193
+    hash_pasaje: 809a5f52482fa0eb
+  - clave: lohr2022sampling
+    loc: §6.4.3; ejemplo 6.11; §5.4
+    pagina: 193
+    hash_pasaje: 716bf1a8955c22a8
+  - clave: lohr2022sampling
+    loc: §6.4.3; ejemplo 6.11; §5.4
+    pagina: 193
+    hash_pasaje: cf067a87bd5bc6dd

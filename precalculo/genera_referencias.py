@@ -38,9 +38,14 @@ capítulo cita está marcado y en el catálogo**: el pie generado no puede traer
 Es idempotente: volver a correrlo no cambia nada. `verifica_citas.py` (L7) se apoya en eso para
 comprobar que la página publicada es exactamente la que este guion escribiría.
 
-Uso:  python3 precalculo/genera_referencias.py              # todos los capítulos
+El laboratorio πPT no es un capítulo, pero se trata igual: su plantilla vive en
+`ensamblado/laboratorio_ppt/` (`CARPETAS_SUELTAS`), su pie en `pie_referencias.html` de esa
+carpeta, y `ensamblado/ensambla_laboratorio_ppt.py` lo pone en su `<footer>`.
+
+Uso:  python3 precalculo/genera_referencias.py              # todos los capítulos y el laboratorio
       python3 precalculo/genera_referencias.py --comprobar  # no escribe; 1 si algo cambiaría
       python3 precalculo/genera_referencias.py --pie cap1   # además, activa el pie del capítulo
+      python3 precalculo/genera_referencias.py --pie laboratorio_ppt
 
 Trabaja sobre las FUENTES (`ensamblado/modulos/`), nunca sobre `sitio/`: después hay que
 reensamblar el capítulo (`python3 ensamblado/ensambla_capN.py`).
@@ -60,6 +65,9 @@ import tempfile
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BIB = RAIZ / "bibliografia"
 MODULOS = RAIZ / "ensamblado" / "modulos"
+# Páginas que no son capítulos y se ensamblan desde su propia carpeta de fuentes: el generador
+# trata cada una como un capítulo más (sus *.html y, si se activa, su pie_referencias.html).
+CARPETAS_SUELTAS = [RAIZ / "ensamblado" / "laboratorio_ppt"]
 NOMBRE_PIE = "pie_referencias.html"
 
 RE_CITA = re.compile(
@@ -282,6 +290,11 @@ def capitulos(modulos: pathlib.Path = MODULOS) -> list[pathlib.Path]:
     return sorted(p for p in modulos.iterdir() if p.is_dir())
 
 
+def carpetas(modulos: pathlib.Path = MODULOS) -> list[pathlib.Path]:
+    """Las carpetas de fuentes que el generador recorre: los capítulos y las páginas sueltas."""
+    return capitulos(modulos) + [c for c in CARPETAS_SUELTAS if c.is_dir()]
+
+
 def genera_capitulo(carpeta: pathlib.Path, activar_pie: bool, comprobar: bool,
                     dir_bib: pathlib.Path = BIB) -> tuple[int, list[str]]:
     """(número de citas, archivos que cambian o cambiarían) de un capítulo."""
@@ -318,14 +331,14 @@ def main() -> int:
     ap.add_argument("--comprobar", action="store_true",
                     help="no escribe; sale con 1 si algún archivo quedaría distinto")
     ap.add_argument("--pie", action="append", default=[], metavar="capN",
-                    help="activa el pie generado de ese capítulo (crea su pie_referencias.html)")
+                    help="activa el pie generado de ese capítulo o de esa página suelta (crea su pie_referencias.html)")
     args = ap.parse_args()
-    nombres = [c.name for c in capitulos()]
+    nombres = [c.name for c in carpetas()]
     for pedido in args.pie:
         if pedido not in nombres:
-            ap.error(f"no hay ningún capítulo «{pedido}» en ensamblado/modulos/")
+            ap.error(f"no hay ningún capítulo «{pedido}» en ensamblado/modulos/ ni página suelta con ese nombre")
     falla, tocados = False, []
-    for carpeta in capitulos():
+    for carpeta in carpetas():
         try:
             n, cambian = genera_capitulo(carpeta, carpeta.name in args.pie, args.comprobar)
         except ErrorDeCita as e:

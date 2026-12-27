@@ -14,9 +14,19 @@ marcadores, y cada uno se sustituye una sola vez por su pieza.
     // @@escenarios@@     ← escenarios.json, como `const ESCENARIOS = …`
     // @@interfaz@@       ← retos.js e interfaz.js
 
+Y un quinto, en el `<footer>`, desde T7.171:
+
+    <!--@@pie-referencias@@-->  ← pie_referencias.html, el pie que escribe
+                                   `precalculo/genera_referencias.py --pie laboratorio_ppt`
+                                   con solo las obras que la página cita
+
+Si la plantilla no lo lleva, el laboratorio se ensambla como antes; si lo lleva, el pie tiene
+que existir.
+
 No carga nada de internet salvo las fuentes, que tienen respaldo del sistema:
 sin red se ve y calcula igual (T7.99 enseñó que una dependencia de CDN deja la
-página en blanco).
+página en blanco). Los enlaces (`<a href>`) no cargan nada: un DOI del pie puede
+apuntar fuera.
 
     python3 ensamblado/ensambla_laboratorio_ppt.py            # escribe
     python3 ensamblado/ensambla_laboratorio_ppt.py --revisar  # solo compara
@@ -28,6 +38,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTE = RAIZ / "ensamblado" / "laboratorio_ppt"
+MARCA_PIE = "<!--@@pie-referencias@@-->"
+PIE = FUENTE / "pie_referencias.html"
 DESTINO = RAIZ / "sitio" / "muestreo" / "laboratorio-ppt.html"
 
 # Los únicos servidores remotos admitidos: las fuentes, que tienen respaldo del
@@ -70,8 +82,18 @@ def ensambla():
             sys.exit(f"ERROR: la pieza de {marca!r} contiene {hallado.group(0)!r} (línea {linea}): "
                      "el HTML lo leería como etiqueta y cortaría el bloque.")
         plantilla = plantilla.replace(marca, pieza)
-    # Ningún recurso remoto salvo las fuentes de Google (con respaldo).
-    for anfitrion in sorted(set(re.findall(r"https?://([^/\"'\s)<>]+)", plantilla))):
+    veces = plantilla.count(MARCA_PIE)
+    if veces > 1:
+        sys.exit(f"ERROR: el marcador {MARCA_PIE!r} aparece {veces} veces en laboratorio.html; debe aparecer una.")
+    if veces == 1:
+        if not PIE.exists():
+            sys.exit(f"ERROR: laboratorio.html pide el pie de referencias y no existe {PIE.relative_to(RAIZ)}: "
+                     "python3 precalculo/genera_referencias.py --pie laboratorio_ppt")
+        plantilla = plantilla.replace(MARCA_PIE, PIE.read_text(encoding="utf-8").strip())
+    # Ningún recurso remoto salvo las fuentes de Google (con respaldo). Un enlace entero
+    # (<a …>…</a>, con su href, su title y su texto) no carga nada y no cuenta.
+    cargado = re.sub(r"<a\b[^>]*>.*?</a>", " ", plantilla, flags=re.S)
+    for anfitrion in sorted(set(re.findall(r"https?://([^/\"'\s)<>]+)", cargado))):
         if anfitrion not in PERMITIDOS:
             sys.exit(f"ERROR: el laboratorio no puede depender de {anfitrion}: sin red se rompe.")
     return plantilla

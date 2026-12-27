@@ -6,7 +6,10 @@ Norma: Vault/Estandar/Capa de fuentes.md («Registro de contraste»).
 
 `verifica_citas.py` comprueba que un localizador EXISTA. Que diga lo que la frase le atribuye
 solo se sabe leyendo, y este registro es la constancia de esa lectura: una entrada por cada
-afirmación que exige fuente, en `bibliografia/contraste/capN.yml`.
+afirmación que exige fuente, en `bibliografia/contraste/capN.yml`. Las dos páginas que no son
+capítulos tienen el suyo, con su propia forma de id (`SUELTAS`): el laboratorio πPT,
+`contraste/laboratorio-ppt.yml` (`lab-p<pestaña>-<nn>`), y la portada, `contraste/portada.yml`
+(`portada-<nn>`).
 
     afirmaciones:
     - id: c1-m1-03                 # c<capítulo>-m<módulo>-<nn>; no cambia nunca
@@ -59,6 +62,14 @@ VEREDICTOS = {"respaldada", "con-matiz", "discrepa", "propia", "pendiente", "por
 CITABLES = {"respaldada", "con-matiz"}
 ABIERTOS = {"pendiente", "por-reverificar", "discrepa"}
 RE_ID = re.compile(r"^c(\d+)-m(\d+)-(\d{2,})$")
+# Las páginas que no son capítulos y pueden tener registro: nombre del archivo de registro →
+# (nombre corto de la página en `verifica_citas.py`, forma del id, la forma dicha, capítulo al que
+# pertenece para `uso_fuentes.json`). Una página que no esté aquí ni sea un capítulo no puede
+# llevar citas con localizador: nadie podría constar que las leyó.
+SUELTAS = {
+    "laboratorio-ppt": ("laboratorio-ppt", re.compile(r"^lab-p(\d+)-(\d{2,})$"), "lab-p<pestaña>-<nn>", 6),
+    "portada": ("muestreo/index", re.compile(r"^portada-(\d{2,})$"), "portada-<nn>", None),
+}
 MIN_PALABRAS_PASAJE = 5
 
 CABECERA_PASAJES = (
@@ -83,12 +94,40 @@ def huella(texto: str) -> str:
     return hashlib.sha256(normaliza(texto).encode("utf-8")).hexdigest()[:16]
 
 
-def lee_registros(dir_bib: pathlib.Path) -> dict[int, tuple[str, list[dict]]]:
-    """{capítulo: (nombre del archivo, entradas)} de bibliografia/contraste/capN.yml."""
+def pagina_de_registro(ruta: pathlib.Path) -> str | None:
+    """«capitulo-6» para contraste/cap6.yml, «laboratorio-ppt» para el suyo; None si no es de nadie."""
+    m = re.fullmatch(r"cap(\d+)", ruta.stem)
+    if m:
+        return f"capitulo-{int(m.group(1))}"
+    return SUELTAS[ruta.stem][0] if ruta.stem in SUELTAS else None
+
+
+def registro_de_pagina(pagina: str) -> str | None:
+    """El archivo de registro que le toca a una página (su nombre corto), o None si no puede tenerlo."""
+    m = re.fullmatch(r"capitulo-(\d+)", pagina)
+    if m:
+        return f"contraste/cap{m.group(1)}.yml"
+    return next((f"contraste/{archivo}.yml" for archivo, (nombre, *_) in SUELTAS.items() if nombre == pagina), None)
+
+
+def capitulo_de_pagina(pagina: str) -> int | None:
+    """El capítulo al que pertenece una página: el suyo, o el que declara `SUELTAS` (el laboratorio, el 6)."""
+    m = re.fullmatch(r"capitulo-(\d+)", pagina)
+    if m:
+        return int(m.group(1))
+    return next((cap for nombre, _, _, cap in SUELTAS.values() if nombre == pagina), None)
+
+
+def lee_registros(dir_bib: pathlib.Path) -> dict[str, tuple[str, list[dict]]]:
+    """{página: (nombre del archivo, entradas)} de bibliografia/contraste/*.yml.
+
+    Un archivo que no es de ningún capítulo ni de ninguna página de `SUELTAS` se devuelve con la
+    clave «?<nombre>», para que el auditor lo señale en lugar de ignorarlo.
+    """
     fuera = {}
-    for ruta in sorted((dir_bib / "contraste").glob("cap*.yml")):
-        capitulo = int(re.search(r"cap(\d+)", ruta.name).group(1))
-        fuera[capitulo] = (f"contraste/{ruta.name}", (F.lee_yaml(ruta).get("afirmaciones") or []))
+    for ruta in sorted((dir_bib / "contraste").glob("*.yml")):
+        pagina = pagina_de_registro(ruta) or f"?{ruta.stem}"
+        fuera[pagina] = (f"contraste/{ruta.name}", (F.lee_yaml(ruta).get("afirmaciones") or []))
     return fuera
 
 
@@ -125,16 +164,22 @@ def guarda_pasaje(dir_bib: pathlib.Path, clave: str, pagina: int, desfase: int, 
 # --------------------------------------------------------------------------- #
 # Comprobaciones. Devuelven (código, dónde, qué).
 # --------------------------------------------------------------------------- #
-def esquema(entradas: list[dict], nombre: str, capitulo: int) -> list[tuple[str, str, str]]:
+def esquema(entradas: list[dict], nombre: str, pagina: str) -> list[tuple[str, str, str]]:
     h, vistos = [], set()
+    capitulo = re.fullmatch(r"capitulo-(\d+)", pagina)
+    suelta = next(((forma, dicha) for nombre_p, forma, dicha, _ in SUELTAS.values() if nombre_p == pagina),
+                  None)
     for e in entradas:
         ident = str(e.get("id", "¿sin id?"))
         donde = f"{nombre} · {ident}"
-        m = RE_ID.match(ident)
-        if not m:
-            h.append(("R1", donde, "el id no tiene la forma c<cap>-m<mod>-<nn>"))
-        elif int(m.group(1)) != capitulo:
-            h.append(("R1", donde, f"el id es de otro capítulo (este registro es del {capitulo})"))
+        if capitulo:
+            m = RE_ID.match(ident)
+            if not m:
+                h.append(("R1", donde, "el id no tiene la forma c<cap>-m<mod>-<nn>"))
+            elif int(m.group(1)) != int(capitulo.group(1)):
+                h.append(("R1", donde, f"el id es de otro capítulo (este registro es del {int(capitulo.group(1))})"))
+        elif suelta and not suelta[0].match(ident):
+            h.append(("R1", donde, f"el id no tiene la forma {suelta[1]} (este registro es de {pagina})"))
         if ident in vistos:
             h.append(("R1", donde, "id repetido en el registro"))
         vistos.add(ident)
@@ -150,6 +195,9 @@ def esquema(entradas: list[dict], nombre: str, capitulo: int) -> list[tuple[str,
             h.append(("R1", donde, "`fecha` no es una fecha AAAA-MM-DD"))
         if not e.get("ancla") and not e.get("hash_texto"):
             h.append(("R1", donde, "no tiene ancla: ni `ancla` (literal de la prosa) ni `hash_texto`"))
+        elif not capitulo and not e.get("hash_texto"):
+            h.append(("R1", donde, "fuera de los capítulos no hay módulos donde buscar un `ancla`: la "
+                                   "afirmación se envuelve con `data-afirma` y se ancla con `hash_texto`"))
         if veredicto in ("pendiente", "discrepa") and not e.get("motivo"):
             h.append(("R1", donde, f"veredicto `{veredicto}` sin `motivo`"))
         if veredicto == "con-matiz" and not e.get("matiz"):
@@ -301,15 +349,15 @@ def evidencia(cat, dir_bib: pathlib.Path, f: dict, pasajes: dict[str, str], sin_
     return None
 
 
-def comprueba(cat, dir_bib: pathlib.Path, pagina, entradas: list[dict], nombre: str, capitulo: int,
+def comprueba(cat, dir_bib: pathlib.Path, pagina, entradas: list[dict], nombre: str,
               comprueba_loc, sin_corpus: bool, cuenta: dict) -> list[tuple[str, str, str]]:
-    """Todo lo del registro de un capítulo contra su página.
+    """Todo lo del registro de una página (un capítulo, el laboratorio, la portada) contra ella.
 
     `pagina` trae `afirmaciones` ({id: (línea, texto)}), `marcadas` (con `.afirma`), `textos`
     ({«M3»: prosa del módulo}) y `problemas`. `comprueba_loc(clave, loc)` son las mismas
     comprobaciones L1, L2, L4 y V1 de una cita marcada.
     """
-    h = esquema(entradas, nombre, capitulo)
+    h = esquema(entradas, nombre, pagina.nombre)
     por_id = {str(e.get("id")): e for e in entradas}
     archivo = pagina.ruta.name
     pasajes = lee_pasajes(dir_bib)

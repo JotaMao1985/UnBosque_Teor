@@ -21,7 +21,7 @@ El repositorio es público. **Aquí no hay ningún libro, ni su texto, ni pasaje
 | `ejemplares.yml` | La huella de cada ejemplar leído: sha256, páginas, **edición comprobada contra la portada**, procedencia | `precalculo/extrae_fuente.py`; lo de la portada, a mano |
 | `instantaneas.yml` | Las obras leídas en la web: URL, fecha de consulta y huella del texto de cada página guardada | `precalculo/extrae_fuente.py --web` |
 | `indices/<clave>.json` | Qué secciones, ejemplos, ejercicios, ecuaciones, tablas y páginas existen en ese ejemplar. Sin títulos y sin texto | `precalculo/indexa_epub.py`, `indexa_pdf.py`, `indexa_web.py` |
-| `contraste/capN.yml` | El registro de contraste: cada afirmación que exige fuente, su veredicto y quién la leyó | a mano, con los verificadores |
+| `contraste/capN.yml` | El registro de contraste: cada afirmación que exige fuente, su veredicto y quién la leyó. El laboratorio πPT y la portada tienen el suyo: `laboratorio-ppt.yml` y `portada.yml` | a mano, con los verificadores |
 | `linea_base_citas.json` | Las citas escritas a mano que el material ya traía, y sus defectos conocidos. Solo encoge | `precalculo/verifica_citas.py --anota` |
 | `uso_fuentes.json` | El contrato con el vault: por obra, capítulos, citas y afirmaciones | `precalculo/verifica_citas.py --uso` |
 | `ALTA_ZOTERO.md` | Qué se dio de alta en Zotero, qué falta y cómo se hizo | a mano |
@@ -69,6 +69,15 @@ El repositorio es público. **Aquí no hay ningún libro, ni su texto, ni pasaje
 
 6. **El auditor lo comprueba todo**: `python3 precalculo/verifica_citas.py`. Para cerrar un
    capítulo, `--cierre N` falla si le queda algo pendiente.
+
+**Las páginas que no son capítulos.** El laboratorio πPT y la portada siguen el mismo camino con
+su propio registro (`SUELTAS`, en `precalculo/_contraste.py`). El laboratorio se redacta en
+`ensamblado/laboratorio_ppt/laboratorio.html`, con ids `lab-p<pestaña>-<nn>`; se genera igual,
+con `--pie laboratorio_ppt` para su pie; se ensambla con `ensamblado/ensambla_laboratorio_ppt.py`
+y se cierra con `--cierre laboratorio-ppt`. La portada usa `portada-<nn>` y `--cierre portada`;
+como no se ensambla (se edita en `sitio/muestreo/index.html`), el generador todavía no la recorre.
+Cualquier otra página (talleres, preparciales, la guía del proyecto) no tiene registro, así que
+no puede llevar `data-afirma` ni citas con localizador: el auditor lo marca como R2.
 
 ## Reglas que el auditor hace cumplir
 
