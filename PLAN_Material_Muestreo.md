@@ -10714,3 +10714,34 @@ Errores que estaban publicados:
 **Publicado.** `main` `ea5f22e..4c9d651` y `gh-pages` `5a9e689..36f8a57`, ambos el 15 dic; la página en vivo es idéntica a la del commit.
 
 **Pendiente:** el cap. 6 (Deville y Tillé, 1998; Särndal §2.8; los «Resultado» de Gutiérrez, que no caben en el vocabulario de localizadores), el laboratorio πPT y la portada. Falta, opcional, refrescar el vault.
+
+### T7.170 — Las citas del capítulo 6, al sistema verificado (hecha y publicada, 2026-12-27)
+
+Javier, el 21 dic: «Sí, con fichas». Plan y bitácora en `PLAN_Cap6_Citas.md`, fuera de git.
+
+**Migración.**
+- 54 citas: 45 afirmaciones en `contraste/cap6.yml` y 9 lecturas.
+- Pie generado con 8 obras, conectado en `ensambla_cap6.py`. Sale Cochran, que la página no citaba.
+- La línea base tenía 75 entradas del cap. 6, todas ya arregladas, y se retiraron. En total quedan 15 citas sin marcar y 6 defectos, de la portada y del laboratorio.
+- Fuera de la prosa, la tabla de notación, los comentarios de `cadena.R`/`cadena.py` y los textos de `simuladores.js`: los números de Resultado y de Ejemplo de Gutiérrez, que no caben en el vocabulario de localizadores.
+- Särndal et al. y Deville y Tillé no tienen ejemplar: ya no llevan sección y van como lectura o de segunda mano. El ejercicio 6 de Särndal se cita vía Gutiérrez, §4.5.
+- Dos lectores FU leyeron las 45. Las corregidas se releyeron, y la de la escisión necesitó cuatro relecturas: 45 respaldadas, con 566 pasajes comprobados en el registro global.
+
+Errores y matices que estaban publicados:
+- M5: el mecanismo del umbral de las π es cálculo propio (`genera_cap6.R`). De Gutiérrez (§4.4.1) son el orden descendente, que las π no son exactamente proporcionales y que las más pequeñas comparten una misma π.
+- M5: Lohr no «llama» así al πPT; lo trata dentro del muestreo sin reemplazo con probabilidades desiguales (§6.4).
+- M5: `statepps` con reemplazo es el ejercicio 6.9 de Lohr; el 6.10 reutiliza esa muestra.
+- M5: en la escisión (§4.4.2.2), Gutiérrez trabaja con π y λ a dos decimales, toma 0,44 y 0,90 para Leslie y Sharon (el redondeo sería 0,45 y 0,89) y redondea en cada paso. Por eso sus λ difieren de los exactos.
+- M5, frase propia: que la recta de y sobre x pase cerca del origen es necesario para que gane el PPT, y es solo una guía. El criterio exacto, con reemplazo, es el de Raj.
+- M7, frase propia: la aproximación con reemplazo es conservadora solo si sortear sin reemplazo es más eficiente, y con probabilidades desiguales eso no está garantizado (Lohr, pp. 238 y 265).
+- M9: en la encuesta de COVID-19 de España, la carga de trabajo por sección era «aproximadamente» igual (p. 243).
+- M10: sin «desde los años cincuenta», que no tenía fuente.
+
+**Además:**
+- Altas en Zotero: Owen (2013), CPGMRQY5, y Settles (2009), QJE5IXLC, en «2 Complementaria»; Schaul et al. (2016), 74755H8V, en «3 Fuentes primarias».
+- `uso_fuentes.json` al día: 46 obras, 41 en uso.
+- 8 referencias cruzadas nuevas del cap. 6, revisadas a mano y grabadas.
+
+**Publicado.** `main` `64e6cdc..c443e65` y `gh-pages` `36f8a57..4bcb9a9`, ambos el 27 dic. La página en vivo es idéntica a la ensamblada (fd4904cb10b2d881). Al mensaje del commit de gh-pages le faltó la línea Co-Authored-By; no se corrigió porque habría que forzar el push.
+
+**Pendiente:** el laboratorio πPT (14 citas sin marcar, un pie que no coincide y un localizador fuera del vocabulario) y la portada (1 sin marcar y 4 defectos de pie). Falta, opcional, refrescar el vault.
