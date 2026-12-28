@@ -208,7 +208,7 @@ La segunda. La primera falla por «siempre»: con grupos que no se parecen por d
 <small>Fuente: cap. 5, módulo 11, pregunta 1 de la autoevaluación (tres de sus cuatro opciones, sin letras: el material las baraja).</small>
 
 ???
-Pedir que la escriban antes de revelar. El enunciado del material recuerda la inversión: el capítulo 4 quería estratos bien distintos entre sí, y este sufre cuando los conglomerados son homogéneos por dentro. La retroalimentación del material para la tercera opción habla de «π condicionales en cero»; no es exacto: las π de primer orden son positivas en los dos diseños (n/N en el conglomerado); cambian las muestras posibles y las \(\pi_{kl}\). La cuarta opción del material («estratos para poblaciones grandes, conglomerados para pequeñas») se puede decir en voz alta: el criterio es el costo y el marco, no el tamaño.
+Pedir que la escriban antes de revelar. El enunciado del material recuerda la inversión: el capítulo 4 quería estratos bien distintos entre sí, y este sufre cuando los conglomerados son homogéneos por dentro. Sobre la tercera opción: las π de primer orden son positivas en los dos diseños (n/N en el conglomerado); cambian las muestras posibles y las \(\pi_{kl}\). La cuarta opción del material («estratos para poblaciones grandes, conglomerados para pequeñas») se puede decir en voz alta: el criterio es el costo y el marco, no el tamaño.
 
 # La notación de dos niveles {seccion=modulo-2}
 

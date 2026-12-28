@@ -12,7 +12,7 @@ library(sampling)             # inclusionprobabilities() y los algoritmos PPT
 options(scipen = 8)           # cifras grandes sin notacion cientifica
 tiendas <- data.frame(tienda = c("A", "B", "C", "D"),
                       m2 = c(100, 200, 300, 1000),
-                      ventas = c(11, 20, 24, 245))   # miles de USD
+                      ventas = c(11, 20, 24, 245))   # en miles
 t_total <- sum(tiendas$ventas)
 tiendas$psi <- tiendas$m2 / sum(tiendas$m2)          # psi_i prop. al tamano
 tiendas

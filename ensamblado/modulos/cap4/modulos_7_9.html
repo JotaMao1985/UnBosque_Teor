@@ -223,10 +223,14 @@
           <li>El <strong>0,75 es estimado</strong> con las dos muestras concretas: divide $16\,380^2$ entre
             $18\,898^2$, y esos dos números salieron de <em>estas</em> 300 unidades y de <em>aquellas</em> 300.</li>
         </ul>
-        <p style="margin-bottom:0;">Mira el denominador: el MAS verdadero tiene error estándar 23 294 y
-          <code>agsrs</code> lo estima en 18 898, casi un quinto por debajo. No es un fallo de la muestra: a
-          <code>agsrs</code> no le tocó ninguno de los condados gigantes, y sin ellos la población parece menos
-          variable de lo que es —el capítulo 3 encuentra lo mismo en su módulo 12—. <strong>Para comparar diseños se
+        <p>Mira los dos errores estándar. El del MAS verdadero es 23 294 y <code>agsrs</code> lo estima en 18 898,
+          un 19 % por debajo; el del estratificado es 21 124 y <code>agstrat</code> lo estima en 16 380, un 22 % por
+          debajo. No es un fallo de las muestras: en buena parte, es que les faltaron condados gigantes. De los 31 condados gigantes (el 1 % de mayor superficie agrícola)
+          se esperaban unos tres en cada una, y salieron uno en <code>agsrs</code> y dos en <code>agstrat</code>. Con
+          menos gigantes, la población parece menos variable de lo que es —el capítulo 3, en su módulo 12, ve lo que
+          esa falta le hace a la media—. Como el numerador se queda, en proporción, más corto que el denominador, el cociente sale por debajo del
+          exacto.</p>
+        <p style="margin-bottom:0;"><strong>Para comparar diseños se
           cita el exacto</strong>: con él, las 300 entrevistas estratificadas rinden como $300/0{,}8224 = 365$ de un
           MAS, no como 399. El estimado es lo único que hay cuando solo se tiene la muestra, y conviene recordar que
           trae su propio ruido.</p>
@@ -311,7 +315,8 @@
       </div>
 
       <p>Con 380 extracciones sobre 85 296 empresas (el 0,4 %), el estimador queda a un 2 % del total verdadero, con
-        un coeficiente de variación del 2,6 %. Y el motor por dentro no tiene misterio — es la definición aplicada
+        un coeficiente de variación del 2,6 %. Es buena precisión, pero no dice que el PPT gane: para eso hay que
+        comparar con otro diseño y la misma variable, y es lo que hace el ejercicio guiado 4. Y el motor por dentro no tiene misterio — es la definición aplicada
         al estrato Big:</p>
 
       <div class="code-tabs">

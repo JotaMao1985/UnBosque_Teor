@@ -10804,7 +10804,7 @@ Javier, el 27 dic: «Sí, empieza» (diagnóstico) y «Sí, así» (D1–D4 tal 
 
 **Cierra la migración de citas** en el orden acordado: índice de Lohr, caps. 7, 8 y 6, laboratorio πPT y portada. Falta, opcional, refrescar el vault.
 
-### T7.173 — Las diapositivas de los caps. 4, 5 y 6, al día con los capítulos y con la skill (hecha, sin commit, 2026-12-28)
+### T7.173 — Las diapositivas de los caps. 4, 5 y 6, al día con los capítulos y con la skill (hecha y publicada, 2026-12-28)
 
 Javier, el 28 dic: «Comprueba si las diapositivas siguen coincidiendo con los capítulos, y corrígelas teniendo en cuenta la última actualización de la skill».
 
@@ -10817,8 +10817,34 @@ Javier, el 28 dic: «Comprueba si las diapositivas siguen coincidiendo con los c
 
 **Herramienta.** El rótulo del eje Y de un gráfico animado va a distancia fija y pisa las marcas de cuatro cifras. Se esquivó pasando `histogramas_m1.json` a miles de réplicas; la skill no se tocó.
 
-**Pendiente, en los capítulos (no se tocaron).**
+**Publicado.** Commit 54f6c21. `main` `6656bd2..54f6c21` y `gh-pages` `c1f707a..0997fb4`, ambos el 28 dic. Las seis páginas en vivo son idénticas a las del repo.
+
+**Pendiente, en los capítulos (corregido en T7.174).**
 - Los ocho: ninguno atiende `#modulo-N`, así que «Leer en el material» abre siempre el módulo 1.
 - Cap. 4. M8: a `agsrs` sí le tocó 1 de los 31 condados gigantes. Ejercicio 4 (M13): dice que el ingreso sigue de cerca a los empleados (0,77, 0,44 y 0,19) y compara el CV de dos variables distintas. Autoevaluación: la Neyman de `farms92` está marcada como falsa y es la mejor en las dos variables (0,6305 y 0,8992); la retroalimentación insinúa códigos −99 en `farms92`, que no tiene. M5: el factor √3 vale en relación con los demás estratos. M12: «menos de dos centésimas» son 0,026.
 - Cap. 5, M11: «ambos son insesgados», pero el de los 6 estados es una razón y se desvía cerca de un 1 %; «π condicionales en cero» es inexacto.
 - Cap. 6, M5: «no la manera de sortear las π» choca con el efecto del orden de la lista; con Brewer y Sunter «todas las π_kl son positivas» no vale en el ejemplo de las tiendas, con D forzosa.
+
+### T7.174 — Los errores que señalaron las diapositivas, corregidos en los capítulos 3, 4, 5 y 6 (hecha, sin publicar, 2026-12-28)
+
+Javier, el 28 dic: «Sí, empieza» (propuesta, `PLAN_Correcciones_Cap4_5_6.md`, fuera de git) y «Sí, aplícalas» (las 16 y los enlaces).
+
+**Los enlaces.** `capitulo-N.html#modulo-M` abre ya el módulo M, al cargar y al cambiar el `#`. Las demás anclas (`#pie-…`) no cambian de módulo, y un número que no existe se ignora. Lo aplica `ensamblado/retropropaga_ancla_modulo.py` a la plantilla y a las diez páginas; reensamblar da lo mismo byte a byte. Los 35 destinos de las diapositivas existen.
+
+**Capítulo 4.**
+- M8: a `agsrs` le tocó 1 de los 31 condados gigantes, y a `agstrat`, 2 (se esperaban unos 3). El 0,75 queda por debajo del 0,82 porque el numerador se subestima más (22 %) que el denominador (19 %). El cap. 3, M12, repetía el dato.
+- Ejercicio guiado 4: compara ahora la **misma** variable, los ingresos. El PPT pierde: CV de 2,57 % frente a 1,60 % con MAS por nivel; exactos, con los 60/120/200 del M9, 2,68 % y 1,59 %. Cambian enunciado, pista, bloque R19 y solución, y el M9 lo anuncia.
+- Autoevaluación, M4: la opción falsa es quedarse con la Neyman de `acres92`. La de `farms92` estaba marcada como falsa y es buena en las dos variables (0,6305 y 0,8992). M6: `farms92` no tiene ningún −99.
+- M4 y M5: la asignación igual reparte tamaño, no precisión; el factor √c vale en relación con los demás estratos. M12: es la raíz del error cuadrático medio relativo, y la diferencia es de menos de tres centésimas de punto. Ejercicio 6: 30 casos **de la muestra** por celda.
+
+**Capítulo 5**, autoevaluación del M1: la media con 6 estados es una razón, con un sesgo pequeño (+1,2 %, 0,03 ee), y en los dos diseños las π de cada unidad son positivas. **Capítulo 6**, M5: con las tiendas, A, B y C nunca coinciden, así que las π_kl positivas de Brewer y Sunter se afirman solo para los 50 estados; «en miles» sin moneda en el bloque del M1.
+
+**Cifras.** `genera_cap4.R` calcula las nuevas (`neymanFarms`, `ppt.cvPpt`, `ppt.cvStsi`, `ppt.corNivel`); las que ya había no cambian. El sitio pasa a 3 503 cifras contrastadas.
+
+**Diapositivas.** Se retiraron los avisos al docente que advertían de estos errores y se reconstruyeron cuatro (cap. 4, sesiones 1 y 2; cap. 5, sesión 1; cap. 6, sesión 1).
+
+**Verificado.** Un lector independiente recalculó las cifras nuevas: todas correctas. Atendidos sus hallazgos: el rótulo «raíz del ECM relativo» en la lectura del simulador del M12, «en buena parte» para el peso de los gigantes en el 0,75, «casi el mismo centro» en la opción del cap. 5 y tres retoques de redacción. 530 y 177 cifras de los bloques de los caps. 4 y 5 contrastadas, 0 de prosa sin respaldo, citas y referencias sin novedades, navegador a escritorio y 375 px sin errores.
+
+**Sin tocar.** El preparcial del corte 2 (cap. 4, M14) sigue hablando de «30 casos esperados por celda» y se lo atribuye al módulo 10, que dice «de la muestra».
+
+**Ojo.** `verifica_bloques.py` y `verifica_publicado.py` usan una carpeta temporal fija: dos copias a la vez se pisan y dan discrepancias falsas.

@@ -718,7 +718,7 @@
           { texto: 'Los estratos siempre reducen varianza y los conglomerados siempre la aumentan, por definición.', correcta: false,
             retro: 'Casi, pero no por definición: con ICC = 0 el conglomerado empata con el MAS, y con ICC negativa (el sistemático) hasta gana. Lo que decide es dónde vive la heterogeneidad.' },
           { texto: 'Es una convención de notación: matemáticamente son el mismo diseño.', correcta: false,
-            retro: 'Las π lo desmienten: en el estratificado todas las unidades tienen π > 0 en cada muestra posible; en el conglomerado, las unidades de los grupos no sorteados quedan con las π condicionales en cero.' },
+            retro: 'Las muestras posibles lo desmienten: en el estratificado salen unidades de todos los grupos en cada muestra; en el conglomerado, los grupos no sorteados quedan fuera enteros. Las π de cada unidad pueden incluso coincidir; las conjuntas, $\\pi_{kl}$, no.' },
           { texto: 'Los estratos son para poblaciones grandes y los conglomerados para pequeñas.', correcta: false,
             retro: 'El tamaño no es el criterio: el costo y el marco lo son. Se conglomera porque llegar a los grupos es caro o porque no existe lista de unidades finales.' }
         ]
@@ -792,14 +792,14 @@
           return g;
         },
         opciones: [
-          { texto: 'El B (naranja), el disperso: mismo centro, treinta veces más varianza — deff ≈ 30.', correcta: true,
-            retro: 'Correcto. Ambos son insesgados (mismo centro), pero 6 estados enteros dejan que el azar mueva bloques gigantes de condados parecidos: cada réplica se va con su suerte geográfica.' },
+          { texto: 'El B (naranja), el disperso: casi el mismo centro, treinta veces más varianza — deff ≈ 30.', correcta: true,
+            retro: 'Correcto. Los dos quedan centrados casi en la media verdadera, pero 6 estados enteros dejan que el azar mueva bloques gigantes de condados parecidos: cada réplica se va con su suerte geográfica.' },
           { texto: 'El A (verde), porque los conglomerados concentran las réplicas.', correcta: false,
             retro: 'Al revés: concentran las OBSERVACIONES en pocos estados, y eso dispersa las ESTIMACIONES. El histograma angosto es el MAS.' },
           { texto: 'No se distinguen: con el mismo n, todos los diseños insesgados tienen la misma distribución.', correcta: false,
             retro: 'Ese es justo el mito que el par de capítulos 4–5 desmonta: el n no determina la varianza; el diseño sí. Aquí la razón de varianzas es 30 a 1 con el mismo n.' },
           { texto: 'El B, porque tiene el centro desplazado: el conglomerado sesga.', correcta: false,
-            retro: 'Mira la línea de la media verdadera: los dos histogramas están centrados en ella. El conglomerado con pesos correctos dispersa, no sesga.' }
+            retro: 'Mira la línea de la media verdadera: los dos histogramas quedan centrados casi en ella. La media con estados enteros es una razón y tiene un sesgo pequeño, que aquí ni se nota al lado de su dispersión.' }
         ]
       },
       {

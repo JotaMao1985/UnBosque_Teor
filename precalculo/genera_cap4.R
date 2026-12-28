@@ -176,6 +176,14 @@ cat(sprintf("  n_prop = %s | n_neyman = %s\n",
 # La asignación proporcional redondeada coincide con la de agstrat (Lohr)
 stopifnot(all(as.integer(n_prop) == mue_h$nh))
 
+# La Neyman de farms92, medida en las dos variables (autoevaluación del módulo 4)
+S2h_f <- as.numeric(tapply(agpop$farms92, factor(agpop$region, levels = regiones), var))
+V_asig_f <- function(nh) sum(Wh^2 * (1 - nh / pob_h$Nh) * S2h_f / nh)
+n_neyman_f <- reparte(n_total * pob_h$Nh * sqrt(S2h_f) / sum(pob_h$Nh * sqrt(S2h_f)))
+cifras$neymanFarms <- list(
+  nh = n_neyman_f, deffAcres = V_asignacion(n_neyman_f) / V_mas,
+  deffFarms = V_asig_f(n_neyman_f) / ((1 - n_total / N) * var(agpop$farms92) / n_total))
+
 cifras$asignaciones <- list(
   n = n_total, regiones = regiones, nombres = unname(NOMBRES_REGION[regiones]),
   Nh = pob_h$Nh, Sh = pob_h$S, mediaH = pob_h$media, Wh = Wh,
@@ -354,6 +362,17 @@ V_stsi <- sum(sapply(seq_along(niveles_lucy), function(i) {
   length(b)^2 * (1 - mh[i] / length(b)) * var(b) / mh[i]
 }))
 
+# La varianza exacta del PPT y la correlación por nivel (ejercicio guiado 4)
+V_ppt <- sum(sapply(seq_along(niveles_lucy), function(i) {
+  b <- BigLucy[BigLucy$Level == niveles_lucy[i], ]
+  p <- b$Employees / sum(b$Employees)
+  sum(p * (b$Income / p - sum(b$Income))^2) / mh[i]
+}))
+cor_nivel <- sapply(niveles_lucy, function(l) {
+  b <- BigLucy[BigLucy$Level == l, ]
+  cor(b$Income, b$Employees)
+})
+
 # Distribución de las psi_k por estrato, para el simulador de la rueda
 psi_por_estrato <- lapply(niveles_lucy, function(l) {
   x <- BigLucy$Employees[BigLucy$Level == l]
@@ -366,7 +385,10 @@ cifras$ppt <- list(
   tIncome = sum(BigLucy$Income),
   estimacion = t_hh, se = sqrt(sum(v_hh_h)),
   porEstrato = list(t = t_hh_h, se = sqrt(v_hh_h)),
-  seStsi = sqrt(V_stsi),
+  seStsi = sqrt(V_stsi), sePpt = sqrt(V_ppt),
+  cvStsi = 100 * sqrt(V_stsi) / sum(BigLucy$Income),
+  cvPpt = 100 * sqrt(V_ppt) / sum(BigLucy$Income),
+  corNivel = as.list(cor_nivel),
   psiDeciles = psi_por_estrato,
   ratioEmpleados = max(BigLucy$Employees) / min(BigLucy$Employees)
 )

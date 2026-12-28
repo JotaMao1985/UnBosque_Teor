@@ -105,22 +105,25 @@
 
         <div class="ejercicio-guiado">
           <p class="ejercicio-enunciado"><span class="ejercicio-numero">4.</span>Sobre BigLucy y con el mismo
-            $n = 380$, el módulo 9 estimó ingresos con <strong>PPT por empleados</strong> y el ejercicio 3 estimó
-            impuestos con <strong>MAS por estrato</strong>. Compara la calidad de las dos estrategias con el
-            coeficiente de variación estimado y explica la diferencia.</p>
+            $n = 380$, el módulo 9 estimó los ingresos con <strong>PPT por empleados</strong>. Estima ahora los
+            <strong>ingresos</strong> con la muestra del ejercicio 3, que es un <strong>MAS en cada nivel</strong>, y
+            compara los dos coeficientes de variación. ¿Gana el PPT? Explica por qué.</p>
           <details class="ejercicio-pista">
             <summary>Pista</summary>
             <p>$\text{CV} = \text{ee}/\hat{t}$. Los dos objetos ya existen en la sesión: <code>est</code> (módulo 9)
-              y <code>disL</code> (ejercicio 3). La explicación está en qué tan proporcional es cada $y$ al tamaño
-              de la empresa.</p>
+              y <code>disL</code> (ejercicio 3). La explicación está en qué tan proporcionales son los ingresos al número
+              de empleados <em>dentro</em> de cada nivel.</p>
           </details>
           <details class="ejercicio-solucion">
             <summary>Solución</summary>
             <pre><code class="language-r">⟦R19⟧</code></pre>
-            <p>CV del 2,6 % para el PPT contra 4,8 % del estratificado clásico. Los ingresos siguen al número de
-              empleados de cerca, así que los cocientes $y_k/\psi_k$ del PPT casi no varían — la condición exacta
-              bajo la que Hansen–Hurwitz brilla. No son la misma variable, y por eso la comparación es de
-              estrategias, no un experimento controlado; el capítulo 6 la hará en igualdad de condiciones.</p>
+            <p>CV del 2,57 % con PPT y del 1,60 % con MAS por nivel: <strong>el PPT pierde</strong>. La condición de
+              Hansen–Hurwitz no se cumple: dentro de cada nivel, los ingresos siguen poco a los empleados (la
+              correlación es de 0,77 en Big, 0,44 en Medium y 0,19 en Small), y los cocientes $y_k/\psi_k$ varían
+              mucho. Los niveles ya habían separado las empresas por tamaño. Y no es cosa del reparto ni de la suerte
+              de la muestra: con las varianzas exactas y los 60/120/200 del módulo 9, el CV es de 2,68 % con PPT y de
+              1,59 % con MAS.</p>
+            <p>El 4,78 % de los impuestos no sirve para comparar diseños: es otra variable.</p>
           </details>
         </div>
 
@@ -157,7 +160,7 @@
             <summary>Pista</summary>
             <p><code>postStratify</code> necesita un <code>data.frame</code> con los $N_h$ del marco. Para fusionar,
               crea una variable nueva que junte dos regiones y arma el marco correspondiente. La nota del módulo 10
-              da el umbral: unos 30 casos <em>esperados</em> por celda.</p>
+              da el umbral: unos 30 casos de la muestra por celda.</p>
           </details>
           <details class="ejercicio-solucion">
             <summary>Solución</summary>
@@ -168,7 +171,7 @@
               <strong>31 164,74</strong>, <em>peor</em> que sin fusionar. Y ahí está la trampa del ejercicio:
               <strong>no se fusiona para bajar el error estándar, sino porque con cuatro observaciones la
               <em>estimación</em> de la varianza no es de fiar</strong> y la aproximación del módulo 10 pide unos 30
-              esperados por celda. La cifra que se gana fusionando no es la varianza: es el derecho a creérsela.</p>
+              casos de la muestra por celda. La cifra que se gana fusionando no es la varianza: es el derecho a creérsela.</p>
           </details>
         </div>
 

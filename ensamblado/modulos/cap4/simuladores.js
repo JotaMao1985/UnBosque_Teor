@@ -443,8 +443,8 @@
         const distinguible = R.difMedia[i] < -2 * R.difMc[i];
         actualizarLectura(raiz.querySelector('.simulador-lectura'), [
           { etiqueta: 'n_h por estrato:', valor: String(params.nh) + '  (n = ' + (4 * params.nh) + ')' },
-          { etiqueta: 'ECM relativo, combinada:', valor: fmtNum(R.ecmComb[i], 3) + ' %' },
-          { etiqueta: 'ECM relativo, separada:', valor: fmtNum(R.ecmSep[i], 3) + ' %' },
+          { etiqueta: 'raíz del ECM relativo, combinada:', valor: fmtNum(R.ecmComb[i], 3) + ' %' },
+          { etiqueta: 'raíz del ECM relativo, separada:', valor: fmtNum(R.ecmSep[i], 3) + ' %' },
           { etiqueta: 'sesgo, combinada / separada:',
             valor: fmtNum(R.sesgoComb[i], 3) + ' % / ' + fmtNum(R.sesgoSep[i], 3) + ' %' },
           { etiqueta: 'veredicto:',
@@ -740,10 +740,10 @@
           { texto: 'Usar la proporcional, que con deff 0,8224 y 0,9723 no gana en ninguna vara pero no pierde en ninguna.', correcta: true },
           { texto: 'Interpolar con $n_h \\propto N_h S_h^{\\alpha}$: con $\\alpha = 0{,}25$ salen 0,6919 y 0,9237, mejor que la proporcional en las dos a la vez.', correcta: true },
           { texto: 'Poner un mínimo por estrato y repartir el resto proporcionalmente.', correcta: true },
-          { texto: 'Calcular la Neyman de <code>farms92</code> y quedarse con ella, que para esa variable es la óptima.', correcta: false }
+          { texto: 'Quedarse con la Neyman de <code>acres92</code>: si es óptima para una variable, lo es para toda la encuesta.', correcta: false }
         ],
-        retroAcierto: 'Las tres salidas razonables son compromisos: renuncian a ser óptimas para una variable a cambio de no ser malas para ninguna. La Neyman de <code>farms92</code> es el mismo error con la camiseta cambiada — sería óptima para <code>farms92</code> y mala para <code>acres92</code>, que es exactamente el problema del enunciado.',
-        retroFallo: 'La falsa es la de quedarse con la Neyman de <code>farms92</code>: cambiar de variable favorita no resuelve nada, solo elige otra víctima. Las otras tres son las dos familias de compromiso del módulo, y la de la potencia llega a ganarle a la proporcional en las dos varas a la vez.'
+        retroAcierto: 'Las tres salidas de la lista son compromisos: renuncian a ser óptimas para una variable a cambio de no ser malas para ninguna. Hay una cuarta que no está en la lista: medir también la Neyman de <code>farms92</code>. Con estos datos resulta buena en las dos variables: deff 0,6305 en <code>acres92</code> y 0,8992 en <code>farms92</code>. Eso no se sabe de antemano: hay que medirlo.',
+        retroFallo: 'La falsa es la de quedarse con la Neyman de <code>acres92</code>: una asignación es óptima para la variable con la que se calculó, y aquí deja a <code>farms92</code> peor que un MAS. Las otras tres son las dos familias de compromiso del módulo, y la de la potencia llega a ganarle a la proporcional en las dos varas a la vez.'
       },
       {
         tipo: 'opcion',
@@ -773,7 +773,7 @@
           { texto: 'Como la separada aprovecha más información, su error cuadrático medio será menor sean cuales sean los $n_h$.', correcta: false }
         ],
         retroAcierto: 'Las tres verdaderas son la regla del módulo: hacen falta los $t_{xh}$, <em>y</em> $n_h$ holgados, <em>y</em> razones que de verdad cambien entre estratos. Aquí son los $n_h$ los que no alcanzan. La del error cuadrático medio menor «sean cuales sean los $n_h$» es la trampa: más información no es automáticamente menos error cuando esa información se usa con estimadores sesgados.',
-        retroFallo: 'La falsa es la que promete menor error cuadrático medio sean cuales sean los $n_h$. La simulación del módulo la desmiente con datos: con 3 por estrato el error cuadrático medio de la separada es 7,195 % contra 3,734 % de la combinada. Aprovechar más información y hacerlo mejor no son lo mismo.'
+        retroFallo: 'La falsa es la que promete menor error cuadrático medio sean cuales sean los $n_h$. La simulación del módulo la desmiente con datos: con 3 por estrato la raíz del error cuadrático medio relativo de la separada es 7,195 % contra 3,734 % de la combinada. Aprovechar más información y hacerlo mejor no son lo mismo.'
       },
       {
         tipo: 'numerica',
@@ -821,7 +821,7 @@
         pregunta: 'Con costos desiguales, el costo $c_h$ entra en la asignación óptima como $1/\\sqrt{c_h}$, no como $1/c_h$. ¿Qué significa en la práctica?',
         pista: 'Duplicar el costo de un estrato, ¿cuánto reduce su muestra óptima?',
         opciones: [
-          { texto: 'Que encarecer un estrato lo castiga menos que proporcionalmente: al duplicar su costo, su muestra óptima solo cae un factor $\\sqrt{2} \\approx 1{,}41$.', correcta: true,
+          { texto: 'Que encarecer un estrato lo castiga menos que proporcionalmente: al duplicar su costo, su muestra óptima, en relación con la de los demás, solo cae un factor $\\sqrt{2} \\approx 1{,}41$.', correcta: true,
             retro: 'Correcto. La varianza gana por unidades pero paga por pesos: el equilibrio de Lagrange reparte el castigo entre todos los estratos, y el caro conserva más muestra de lo que el instinto contable sugiere.' },
           { texto: 'Que conviene eliminar del diseño los estratos caros.', correcta: false,
             retro: 'Un estrato con $n_h = 0$ deja su parte de la población sin representar: eso sí sesga. El óptimo recorta al caro, no lo elimina — en el ejemplo, el Oeste pasa de 107 a 73, no a 0.' },
@@ -844,7 +844,7 @@
           { texto: 'Porque los cuartiles dejan estratos de igual tamaño, y eso anula la estratificación.', correcta: false,
             retro: 'Los cuartiles de acres87 también dejan estratos de igual tamaño y su deff es 0,54, el mejor de la tabla. El tamaño de los estratos no es el problema.' },
           { texto: 'Porque farms92 tiene códigos −99.', correcta: false,
-            retro: 'Los faltantes disfrazados son un problema real (la nota del módulo lo documenta), pero no explican una ganancia nula: acres87 también los tiene y es la campeona de la tabla.' }
+            retro: '<code>farms92</code> no tiene ningún −99: su mínimo es 0. Y aunque los tuviera, no explicarían una ganancia nula: <code>acres87</code> sí los tiene (la nota del módulo lo documenta) y es la campeona de la tabla.' }
         ]
       },
       {

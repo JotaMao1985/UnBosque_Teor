@@ -5269,10 +5269,23 @@ ic[1] &lt;= mu &amp; mu &lt;= ic[2]       # ¿lo contiene? en 1 de cada 20 muest
     const moduleNav = document.getElementById('module-nav');
     const scrollToTopBtn = document.getElementById('scrollToTopBtn');
 
+    // Un enlace puede llevar a un módulo: «capitulo-N.html#modulo-4», como los
+    // «Leer en el material» de las diapositivas. Devuelve 0 si la dirección no
+    // nombra un módulo que exista; las demás anclas (#pie-…) no casan.
+    function moduloDeLaDireccion() {
+      const m = /^#modulo-(\d+)$/.exec(window.location.hash);
+      return m && document.getElementById(`module-${Number(m[1])}`) ? Number(m[1]) : 0;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderNavigation();
-      loadModule(1);
+      loadModule(moduloDeLaDireccion() || 1);
       setupEventListeners();
+    });
+
+    window.addEventListener('hashchange', () => {
+      const id = moduloDeLaDireccion();
+      if (id) loadModule(id);
     });
 
     // ================================================================

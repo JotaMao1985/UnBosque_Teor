@@ -35,7 +35,7 @@
           <li><strong>Proporcional:</strong> $n_h = n \, W_h$. La muestra es una maqueta de la población, los pesos
             salen todos iguales (<em>autoponderada</em>) y, con estratos grandes, casi nunca lo hace peor que el
             MAS; el módulo 7 da la condición exacta en que pierde.</li>
-          <li><strong>Igual:</strong> $n_h = n/H$. Reparte precisión por igual entre los estratos: es la elección
+          <li><strong>Igual:</strong> $n_h = n/H$. Da el mismo tamaño de muestra a todos los estratos: es la elección
             cuando el objetivo son las <em>comparaciones entre</em> estratos, no el agregado nacional.</li>
           <li><strong>Neyman:</strong> $n_h \propto N_h S_{y,h}$. Minimiza la varianza del agregado: manda
             entrevistas donde hay más unidades <em>y</em> más dispersión.</li>
@@ -158,7 +158,7 @@
         por delante; con <code>farms92</code> se invierte: <strong>la proporcional es la única que sigue por debajo
         de 1</strong> (<strong>0,9723</strong>), mientras que la igual sube a <strong>1,1540</strong> y la Neyman
         de <code>acres92</code> a <strong>1,1190</strong>. Es decir: <strong>la asignación óptima para una variable
-        deja la otra peor que un MAS del mismo tamaño</strong>. Y no por poco.</p>
+        puede dejar la otra peor que un MAS del mismo tamaño</strong>. Y aquí, no por poco.</p>
 
       <p>Esto le da su sentido a la proporcional, que hasta aquí parecía la opción tímida. No gana en ninguna vara,
         pero <strong>no pierde en ninguna</strong>: es la única que no necesita saber qué se va a medir, porque no
@@ -246,7 +246,7 @@
         n_h \;\propto\; \frac{N_h S_{y,h}}{\sqrt{c_h}}$$
         <p style="margin-bottom:0;">La misma cuenta de Lagrange del módulo 4 con la restricción nueva. El costo entra
           con <strong>raíz cuadrada</strong>: que el Oeste cueste el triple no divide su muestra entre tres, sino
-          entre $\sqrt{3} \approx 1{,}7$. Neyman es el caso particular $c_h$ constante.</p>
+          entre $\sqrt{3} \approx 1{,}7$, <strong>en relación con la de los demás estratos</strong>. Neyman es el caso particular $c_h$ constante.</p>
       </div>
 
       <div class="code-tabs">

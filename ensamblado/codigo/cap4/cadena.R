@@ -755,19 +755,23 @@ sum(BigLucy$Taxes)
 #> [1] 1008426
 
 cat("\n###BLOQUE-R19###\n")
-# EJERCICIO 4. Mismo n = 380 sobre BigLucy, dos estrategias dentro de los
-# estratos: MAS (ejercicio 3) o PPT por empleados (modulo 9, para Income).
-# Comparar la calidad relativa con el coeficiente de variacion estimado.
-cv_stsi <- SE(svytotal(~Taxes, disL)) / coef(svytotal(~Taxes, disL))
-cv_ppt  <- est["Standard Error", "Population", "Income"] /
-           est["Estimation", "Population", "Income"]
-round(100 * c(cv_stsi_Taxes = as.numeric(cv_stsi), cv_ppt_Income = cv_ppt), 2)
-#> cv_stsi_Taxes cv_ppt_Income
-#>          4.78          2.57
+# EJERCICIO 4. Mismo n = 380 sobre BigLucy y la misma variable, Income, con
+# dos estrategias dentro de los estratos: MAS (la muestra del ejercicio 3) o
+# PPT por empleados (modulo 9). Se comparan los CV estimados.
+cv_mas <- function(f) as.numeric(SE(svytotal(f, disL)) / coef(svytotal(f, disL)))
+cv_ppt <- est["Standard Error", "Population", "Income"] /
+          est["Estimation", "Population", "Income"]
+round(100 * c(ppt_Income = cv_ppt, mas_Income = cv_mas(~Income),
+              mas_Taxes = cv_mas(~Taxes)), 2)
+#> ppt_Income mas_Income  mas_Taxes
+#>       2.57       1.60       4.78
 
-# No son la misma variable, pero la leccion si es la misma: cuando el tamano
-# de la unidad manda en la variable de interes, meter ese tamano en el diseno
-# (PPT) o en los estratos (niveles de BigLucy) compra precision.
+# Por que pierde el PPT: dentro de cada nivel, los ingresos siguen poco a los
+# empleados, y los cocientes y/psi varian mucho.
+round(sapply(split(BigLucy, BigLucy$Level),
+             function(b) cor(b$Income, b$Employees)), 2)
+#>    Big Medium  Small
+#>   0.77   0.44   0.19
 
 cat("\n###BLOQUE-R20###\n")
 # EJERCICIO 5. Neyman necesita las S_h de la poblacion y nadie las tiene. En
@@ -809,7 +813,7 @@ round(rbind(mas  = c(media = coef(svymean(~acres92, d40)), ee = SE(svymean(~acre
 #> post      323336.2 30052.12
 
 # Fusionar la celda chica con su vecina, que es lo que se hace cuando no
-# llega a los 30 esperados por celda del modulo 10:
+# llega a los 30 de la muestra por celda del modulo 10:
 s40$reg2 <- ifelse(s40$region %in% c("NE", "NC"), "NE+NC", s40$region)
 marco2  <- data.frame(reg2 = c("NE+NC", "S", "W"),
                       Freq = c(sum(Nh[c("NE", "NC")]), Nh["S"], Nh["W"]))

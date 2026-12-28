@@ -101,7 +101,7 @@ La **3**: la partición explica solo el 1,37 % de la variabilidad de `acres92` 
 :::
 
 ???
-Pregunta de la autoevaluación del módulo 13 (módulo 6), con las opciones reordenadas. Las medias de `acres92` por cuartil (226 181, 316 004, 323 880 y 361 340) no coinciden: lo pequeño es lo que separan frente a la dispersión de dentro. La opción 4 es falsa de todos modos: `farms92` no tiene ningún −99 (su mínimo es 0), aunque la retroalimentación del capítulo lo insinúa. Matiz del material: esa misma partición es la mejor de las cuatro si lo que se estima es el número de granjas (lo muestra «Con farms92 como vara…», tres diapositivas más adelante).
+Pregunta de la autoevaluación del módulo 13 (módulo 6), con las opciones reordenadas. Las medias de `acres92` por cuartil (226 181, 316 004, 323 880 y 361 340) no coinciden: lo pequeño es lo que separan frente a la dispersión de dentro. La opción 4 es falsa de todos modos: `farms92` no tiene ningún −99 (su mínimo es 0). Matiz del material: esa misma partición es la mejor de las cuatro si lo que se estima es el número de granjas (lo muestra «Con farms92 como vara…», tres diapositivas más adelante).
 
 **Transición:** las cuatro particiones, en una gráfica.
 
@@ -359,7 +359,7 @@ Para comparar diseños se cita el **exacto**. El estimado es lo único que hay c
 :::
 
 ???
-Son el mismo diseño (la asignación de `agstrat`, 103/21/135/41, es la proporcional) y la misma cantidad, pero no los mismos datos. Cuentas: 16 380 / 21 124 = 0,775 y 18 898 / 23 294 = 0,811; 0,8224 × (0,775 / 0,811)² = 0,7512. «Gigantes» = los 31 mayores de `agpop` (módulo 5): en `agsrs` está 1 (Hudspeth County, TX) y en `agstrat` 2; un MAS de 300 esperaría 31 × 300 / 3 078 ≈ 3 (verificado con R). **Aviso para el docente:** el módulo 8 dice que a `agsrs` «no le tocó ninguno» y explica la diferencia solo por el denominador, que la movería en la dirección contraria. Además, el deff viaja mal entre variables: el 0,75 vale para `acres92`, y para otra variable el de esta misma muestra es otro (el capítulo 7 lo usa como diagnóstico).
+Son el mismo diseño (la asignación de `agstrat`, 103/21/135/41, es la proporcional) y la misma cantidad, pero no los mismos datos. Cuentas: 16 380 / 21 124 = 0,775 y 18 898 / 23 294 = 0,811; 0,8224 × (0,775 / 0,811)² = 0,7512. «Gigantes» = los 31 mayores de `agpop` (módulo 5): en `agsrs` está 1 (Hudspeth County, TX) y en `agstrat` 2; un MAS de 300 esperaría 31 × 300 / 3 078 ≈ 3 (verificado con R). El deff viaja mal entre variables: el 0,75 vale para `acres92`, y para otra variable el de esta misma muestra es otro (el capítulo 7 lo usa como diagnóstico).
 
 **Fuente:** advertencia «Este 0,75 no es el 0,82…» del módulo 8 (300 / 0,8224 = 365; ee verdaderos del MAS 23 294 y de la proporcional 21 124, del bloque de las tres asignaciones del módulo 4).
 
@@ -438,7 +438,7 @@ Aquí no se cumple la condición: `Income` sigue poco a los empleados, los cocie
 ???
 **Qué ilustra:** que la condición de la definición es la que manda: el PPT solo gana si \(y\) sigue de cerca a \(x\) dentro de cada estrato. **De dónde sale:** cálculo de verificación con R 4.4 sobre `BigLucy` (22-oct-2026), con los mismos \(m_h\) = 60/120/200. Error estándar verdadero del total con Hansen–Hurwitz, \(\sqrt{\sum_h \frac{1}{m_h}\sum_{k \in U_h} \psi_k (y_k/\psi_k - t_h)^2}\): 980 501. Con un MAS sin reemplazo de los mismos tamaños en cada nivel: 582 346 (es `ppt.seStsi` del precálculo; su fpc es despreciable, a lo sumo un 2 %). Por nivel, la varianza del PPT es 1,0, 3,1 y 2,8 veces la del MAS: en Big quedan empatados, y la pérdida viene de Medium y Small. La fila DEFF de la salida apunta en la misma dirección (1,46, 2,58 y 2,41), aunque `E.STPPS` la estima con la varianza sin ponderar de la muestra PPT; el 0,33 de «Population» compara con un MAS sin estratos.
 
-**Por qué importa:** la solución del ejercicio guiado 4 (módulo 13) da a entender lo contrario: dice que los ingresos siguen de cerca al número de empleados y concluye que el PPT gana, porque compara el CV de `Income` (PPT) con el de `Taxes` (MAS), dos variables distintas. **Aviso para el docente:** hasta que se corrija el capítulo, decirlo en clase.
+**Por qué importa:** el CV de 2,57 % parece mérito del PPT hasta que se compara con otro diseño y la misma variable. Es lo que pide el ejercicio guiado 4 (módulo 13): con las muestras del capítulo, 2,57 % con PPT frente a 1,60 % con MAS en cada nivel.
 
 **Transición:** una pregunta sobre cómo pesa cada empresa.
 
@@ -815,7 +815,7 @@ Volver a la votación del principio y dar la cifra. Después, una frase por viñ
 ### Ejercicio 3
 BigLucy con MAS en cada nivel: el total de impuestos y su intervalo.
 ### Ejercicio 4
-PPT contra MAS por estrato, comparados por su coeficiente de variación.
+Los ingresos, con PPT y con MAS en cada nivel: ¿gana el PPT?
 ### Ejercicio 6
 Postestratificar un MAS de 40 y fusionar la celda chica.
 ### Ejercicio 8
@@ -827,6 +827,6 @@ Y de la autoevaluación, la que no hicimos en clase: qué hace la postestratific
 ???
 **Ejercicio 8, contexto:** una lectora sorteó 60 de los 655 libros nominados hasta 2020 al premio Edgar de los Mystery Writers of America, en 12 estratos (época, tipo de nominación y si ganó), con 4 o 6 libros por estrato (`mysteries.csv`; Lohr, 2022, ejercicio 3.13). La pregunta de diseño es la misma de «40 estratos de unas 4 unidades: ¿usarías la separada?».
 
-**Aviso para el docente sobre el ejercicio 4:** concluye que el PPT gana, pero compara el CV de `Income` (PPT) con el de `Taxes` (MAS), dos variables distintas. Con la misma variable, el PPT pierde (diapositiva «En BigLucy, el total sale peor con PPT por empleados…»). Sobre el ejercicio 3: los niveles de BigLucy se definen por los impuestos declarados, justo la variable que el ejercicio estima.
+**Ejercicio 4:** compara los dos diseños con la misma variable, y el PPT pierde (2,57 % frente a 1,60 % de CV), como en la diapositiva «En BigLucy, el total sale peor con PPT por empleados…». Sobre el ejercicio 3: los niveles de BigLucy se definen por los impuestos declarados, justo la variable que el ejercicio estima.
 
 Las soluciones están en el módulo 13 con el código real del capítulo: pedir que las intenten antes de abrir la pista. Las otras siete preguntas de la autoevaluación de los módulos 6 a 12 ya se hicieron en clase.
