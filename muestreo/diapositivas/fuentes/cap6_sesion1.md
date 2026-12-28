@@ -2,6 +2,7 @@
 modulo: ../../capitulo-6-probabilidades-desiguales.html
 salida: ../capitulo-6-probabilidades-desiguales_sesion1.html
 agenda: si
+duracion: 90
 etiqueta: Capítulo 6 · Sesión 1 de 2 · Semana 12
 subtitulo: Sesión 1 — por qué PPT, Hansen–Hurwitz, cómo se sortea, Horvitz–Thompson sin reemplazo y el diseño πPT
 objetivo: Estimar con probabilidades desiguales, con y sin reemplazo, y anticipar antes de muestrear si el diseño proporcional al tamaño le gana al MAS.
@@ -11,6 +12,17 @@ temas: Por qué PPT, Hansen–Hurwitz, Acumulativo y Lahiri, Horvitz–Thompson,
 <!--
   Capítulo 6, sesión 1 de 2 (semana 12 del sílabo): módulos 1 a 5, para 90 min de exposición.
   La sesión 2 (semana 13) cubre los módulos 6 a 10. El módulo 11 es cantera de preguntas.
+
+  El arco:
+  · La pregunta de la clase: cuatro tiendas y una sola visita para estimar las ventas del pueblo; ¿las
+    sorteas todas por igual?
+  · Lo que hace falta: qué se gana al sortear por tamaño (módulo 1), cómo se repite el sorteo (2) y con
+    qué receta (3), qué pasa si no se repiten unidades (4) y cuándo el tamaño es buena guía (5).
+  · La respuesta, en el cierre: no; con probabilidades proporcionales al área, si las ventas acompañan
+    al área. Que las dos crezcan juntas no basta.
+
+  Cotejo con el capítulo vigente y paso a la versión de la skill con gancho, dato y plena:
+  2026-12-28 (T7.173).
 
   Convenciones pedidas por Javier (2026-11-02), las mismas del cap. 5:
   - Cada diapositiva con cifras lleva su fuente visible al pie (<small>Fuente: …</small>); los nombres
@@ -29,12 +41,16 @@ temas: Por qué PPT, Hansen–Hurwitz, Acumulativo y Lahiri, Horvitz–Thompson,
   las publicadas, que verifica_bloques.py contrasta con la ejecución.
 -->
 
-# ¿Por qué probabilidades desiguales? {seccion=modulo-1}
+## Cuatro tiendas y una sola visita para estimar sus ventas. ¿Las sorteas por igual? {.gancho etiqueta="La pregunta de hoy"}
 
-> Cuatro tiendas y una sola visita: con el sorteo de siempre, la estimación del total puede salir 44 o 980; con el proporcional al área, entre 128 y 392.
+Solo se conoce el área de cada tienda, y una es diez veces mayor que la más pequeña.
+
+<small>Fuente: cap. 6, módulo 1; Lohr (2022, §6.1).</small>
 
 ???
-Minuto 0. Abrir con la pregunta: si una tienda hace el 82 % de las ventas del pueblo, ¿tiene sentido darle la misma probabilidad de salir que a la más pequeña? Las cifras del gancho llegan con el gráfico de la diapositiva 7.
+Minuto 0. Pedir que cada uno escriba qué probabilidad le daría a la tienda grande y a la pequeña, y por qué; preguntar en voz alta si sortear por igual es «más justo». No corregir: el gráfico del módulo 1 enseña qué pasa con cada sorteo, y el cierre vuelve a lo que escribieron.
+
+**Transición:** antes, cómo se leen las láminas.
 
 ## Cada cifra trae su fuente y cada frase dice qué es
 
@@ -49,14 +65,21 @@ Un juicio o una regla práctica del autor. Va en una caja ámbar con ese título
 
 Al pie, la **fuente**. Las cifras elegidas a mano y las poblaciones inventadas van en una caja «Ejemplo ilustrativo». Definiciones y fórmulas: teoría, sin marca.
 
-<small>Lohr, S. L. (2022). *Sampling: Design and Analysis* (3.ª ed.). CRC Press. · Gutiérrez, H. A. *Estrategias de muestreo*, cap. 4 (en línea). · Material: capítulo 6, *Probabilidades desiguales*.</small>
+<small>Lohr, S. L. (2022). *Sampling: Design and Analysis* (3.ª ed.). CRC Press. · Gutiérrez, H. A. (2016). *Estrategias de muestreo*, cap. 4. · Material: capítulo 6, *Probabilidades desiguales*.</small>
 
 ???
-Explicar la convención una sola vez; es la misma del capítulo 5. Las cifras son las que publica el capítulo, cuyo código vuelve a ejecutar el verificador del material. Las citas a Lohr y a Gutiérrez son las que da el capítulo. Los bloques de código del capítulo forman una sola sesión de R: para correr el de una diapositiva hay que ejecutar antes los anteriores (el del módulo 1 carga `survey` y `sampling`), y el pie de cada código dice qué objetos toma de ellos.
+Explicar la convención una sola vez; es la misma del capítulo 5. Las cifras son las que publica el capítulo, cuyo código vuelve a ejecutar el verificador del material. Las citas a Lohr (2022) y a Gutiérrez (2016) son las que da el capítulo. Los bloques de código del capítulo forman una sola sesión de R: para correr el de una diapositiva hay que ejecutar antes los anteriores (el del módulo 1 carga `survey` y `sampling`), y el pie de cada código dice qué objetos toma de ellos.
+
+# ¿Por qué probabilidades desiguales? {seccion=modulo-1}
+
+> Una tienda hace el 82 % de las ventas del pueblo. ¿Tiene sentido que salga tan a menudo como la más pequeña?
+
+???
+Minuto 4. Dejar que respondan antes de enseñar la tabla.
 
 ## Cuando las unidades son muy distintas, sortearlas por igual desperdicia lo que ya se sabe {columnas=1:1}
 
-| Tienda | Área \(x_i\) (m²) | Ventas \(t_i\) (miles de USD) |
+| Tienda | Área \(x_i\) (m²) | Ventas \(t_i\) (en miles) |
 |---|---|---|
 | A | 100 | 11 |
 | B | 200 | 20 |
@@ -70,7 +93,7 @@ Explicar la convención una sola vez; es la misma del capítulo 5. Las cifras so
 - Se quiere el total de ventas del mes. El área es la **medida de tamaño**: se conoce para todo el marco antes de muestrear; las ventas, solo de la tienda que salga
 - **PPT:** cada unidad sale con probabilidad proporcional a su tamaño, \(\psi_i = x_i/t_x\), con \(t_x = \sum x_i = 1600\)
 
-<small>Fuente: cap. 6, módulo 1 (y su nota «La medida de tamaño»); Lohr 3.ª ed., §6.1 y Tabla 6.1.</small>
+<small>Fuente: cap. 6, módulo 1 (y su nota «La medida de tamaño»); Lohr (2022, §6.1; tabla 6.1).</small>
 
 ???
 Lohr presenta en §6.1 este pueblo de cuatro supermercados: se quiere el total de ventas del último mes visitando una sola tienda. En el ejemplo se conocen las ventas de las cuatro solo para poder calcular todo lo que el sorteo podría dar; en una encuesta real solo se verían las de la tienda que saliera. 82 % es 245/300. Al final del capítulo 5 pasaba lo mismo: Texas con 254 condados y Delaware con 3.
@@ -90,20 +113,16 @@ En un sorteo de **una extracción**, \(\psi_i\) es la probabilidad de que salga 
 ???
 Preguntar qué estimación da D: 245/0,625 = 392. Con una sola extracción, \(\psi_i\) es la \(\pi_i\) del capítulo 2 y \(1/\psi_i\) es el peso de siempre; con varias extracciones dejan de coincidir, y eso es el módulo 4. Transición: ¿qué tal estima este sorteo comparado con el de probabilidades iguales?
 
-## Los dos sorteos son insesgados; el proporcional tiene 10,8 veces menos varianza {columnas=3:2}
+## Los dos sorteos son insesgados; el proporcional tiene 10,8 veces menos varianza {.plena}
 
-![Lo que estima cada tienda si sale: primero con ψ proporcional al área, después con ψ = 1/4](recursos/cap6/m1_tiendas.json){alto=400}
+![Lo que estima cada tienda si sale: primero con ψ proporcional al área, después con ψ = 1/4](recursos/cap6/m1_tiendas.json){alto=430}
 
-|||
-
-- <mark>Dato</mark> \(E(\hat{t}) = 300\) con los dos sorteos
-- <mark>Dato</mark> \(V = 14\,248\) con \(\psi \propto\) área; \(154\,488\) con \(\psi = 1/4\)
-- <kbd>Lectura</kbd> elegir las \(\psi\) no toca el sesgo: decide la varianza
+<mark>Dato</mark> \(V = 14\,248\) con \(\psi \propto\) área; \(154\,488\) con \(\psi = 1/4\). <kbd>Lectura</kbd> elegir las \(\psi\) no toca el sesgo: decide la varianza.
 
 <small>Fuente: cap. 6, módulo 1, bloque «Las cuatro tiendas: dos sorteos enumerados exactos».</small>
 
 ???
-Dos pasos: primero las barras del sorteo proporcional, todas cerca de la línea de 300; después las del sorteo uniforme, de 44 a 980. Insesgado con cualquier ψ positiva: \(E = \sum_i \psi_i\,t_i/\psi_i = \sum_i t_i\), cada \(\psi_i\) se cancela con la que divide. La varianza es la suma de \(\psi_i(t_i/\psi_i - 300)^2\): 961 + 2450 + 5547 + 5290 = 14 248. La razón 154 488/14 248 es 10,8. Las barras son `tiendas.estPpt` y `estIgual` de `cap6_datos.json`, el precálculo del capítulo, redibujadas. Si hay tiempo, abrir el simulador del módulo 1.
+Dos pasos: primero las barras del sorteo proporcional, todas cerca de la línea de 300; después las del sorteo uniforme, de 44 a 980. Volver a lo que escribieron al empezar: ¿quién sorteó por igual? Los dos dan 300 en promedio. Insesgado con cualquier ψ positiva: \(E = \sum_i \psi_i\,t_i/\psi_i = \sum_i t_i\), cada \(\psi_i\) se cancela con la que divide. La varianza es la suma de \(\psi_i(t_i/\psi_i - 300)^2\): 961 + 2450 + 5547 + 5290 = 14 248. La razón 154 488/14 248 es 10,8. Las barras son `tiendas.estPpt` y `estIgual` de `cap6_datos.json`, el precálculo del capítulo, redibujadas. Si hay tiempo, abrir el simulador del módulo 1.
 
 ## ¿De dónde sale exactamente la ganancia de 10,8? {.pregunta}
 
@@ -124,7 +143,7 @@ La 1: 176, 160, 128 y 392, frente a 44, 80, 96 y 980. La 2 confunde observar má
 
 ## La varianza es pequeña cuando \(t_i/\psi_i\) cambia poco de una unidad a otra {.idea etiqueta="Idea clave · la idea central del capítulo"}
 
-Eso ocurre cuando la probabilidad de cada unidad acompaña a su valor. Sin reemplazo, desde el módulo 4, la misma idea se escribe con \(y_k/\pi_k\).
+Eso ocurre cuando la probabilidad de cada unidad es casi proporcional a su valor. Sin reemplazo, desde el módulo 4, la misma idea se escribe con \(y_k/\pi_k\).
 
 ???
 Toda la sesión vuelve a esta frase: el Hansen–Hurwitz, el πPT, el criterio de Raj y, en la sesión 2, el elefante. Aquí ocurre porque las ventas crecen con el área.
@@ -144,10 +163,10 @@ El material dice que esta regla acompaña todo el capítulo. La medida de tamañ
 
 # El estimador de Hansen–Hurwitz {seccion=modulo-2}
 
-> Repetir el sorteo n veces, con reemplazo, y promediar: la varianza se divide entre n y se estima con la cuenta de siempre.
+> Con una sola tienda, la estimación depende mucho de cuál salga. ¿Cómo se reduce esa suerte sin perder lo ganado con las \(\psi\)?
 
 ???
-Minuto 19. Pregunta de arranque: con una tienda la estimación depende mucho de cuál salga; ¿cómo se reduce esa variación sin perder lo ganado con las ψ?
+Minuto 21. La respuesta natural: repetir el sorteo n veces, con reemplazo, y promediar.
 
 ## Hansen–Hurwitz (HH) promedia \(n\) estimaciones independientes, una por extracción
 
@@ -159,7 +178,7 @@ $$V(\hat{t}_{HH}) = \frac{1}{n}\sum_{i=1}^{N} \psi_i\left(\frac{t_i}{\psi_i} - t
 - \(V\) recorre todo el marco: sirve para el cálculo exacto
 - \(\widehat{V}\) es \(s^2/n\) con los \(z_j\): las extracciones son independientes
 
-<small>Fuente: cap. 6, módulo 2 (fórmula); Lohr 3.ª ed., §6.2; Gutiérrez, Resultado 4.2.4.</small>
+<small>Fuente: cap. 6, módulo 2 (fórmula); Lohr (2022, §6.2); Gutiérrez (2016, §4.2.2).</small>
 
 ???
 Hansen y Hurwitz lo propusieron en 1943. El índice \(j\) recorre las extracciones (si una tienda sale dos veces, aparece dos veces); el índice \(i\), las unidades del marco. Se escribe \(t_i\) porque, cuando la unidad es una UPM, su valor es un total: hace el papel de la \(y_k\) del capítulo 2. Con varias extracciones, \(\psi_i\) sigue siendo la probabilidad de salir en cada una, pero ya no la de estar en la muestra.
@@ -226,10 +245,10 @@ Con las tiendas, \(V(n = 1) = 14\,248\), y la varianza del HH es \(V(n = 1)/n\).
 
 # Cómo se sortea: acumulativo y Lahiri {seccion=modulo-3}
 
-> Para sortear con probabilidades desiguales hace falta un algoritmo: una receta que convierta uniformes en unidades con las \(\psi\) pedidas.
+> El computador solo sabe dar números uniformes. ¿Con qué receta salen unidades con las \(\psi\) pedidas?
 
 ???
-Minuto 30. El bloque del módulo 2 sorteó con `sample(..., prob = psi)` sin decir cómo; esta sección abre esa caja.
+Minuto 32. El bloque del módulo 2 sorteó con `sample(..., prob = psi)` sin decir cómo; esta sección abre esa caja.
 
 ## El acumulativo: cada unidad ocupa un tramo tan largo como su tamaño {columnas=3:2}
 
@@ -245,10 +264,10 @@ Minuto 30. El bloque del módulo 2 sorteó con `sample(..., prob = psi)` sin dec
 
 **Costo:** recorrer el marco entero antes del primer sorteo.
 
-<small>Fuente: cap. 6, módulo 3 (método acumulativo, Hansen, Hurwitz y Madow, 1953); Lohr 3.ª ed., §6.2.1; Gutiérrez, §4.2.1.</small>
+<small>Fuente: cap. 6, módulo 3 (método acumulativo); Lohr (2022, §6.2.1; ejemplo 6.2); Gutiérrez (2016, §4.2.1.1).</small>
 
 ???
-A mano, del material: \(u = 224{,}2\) cae en B y \(u = 1117{,}9\) en D; en los cinco sorteos del bloque, D sale tres veces, porque es con reemplazo. Con 100 000 sorteos, las frecuencias del bloque (0,0627, 0,1248, 0,1873 y 0,6252) clavan las ψ. La foto es el simulador en su estado inicial; en vivo se puede mover \(u\).
+El capítulo atribuye el método a Hansen, Hurwitz y Madow (1953). A mano, del material: \(u = 224{,}2\) cae en B y \(u = 1117{,}9\) en D; en los cinco sorteos del bloque, D sale tres veces, porque es con reemplazo. Con 100 000 sorteos, las frecuencias del bloque (0,0627, 0,1248, 0,1873 y 0,6252) clavan las ψ. La foto es el simulador en su estado inicial; en vivo se puede mover \(u\).
 
 ## Lahiri: se acepta la candidata con probabilidad \(x_i/x_{\max}\)
 
@@ -262,7 +281,7 @@ A mano, del material: \(u = 224{,}2\) cae en B y \(u = 1117{,}9\) en D; en los c
 - Entre las aceptadas, D sale \(0{,}25/0{,}4 = 0{,}625\) de las veces: su \(\psi_D\)
 - **Costo:** \(1/0{,}4 = 2{,}5\) intentos por selección; <mark>Dato</mark> el bloque mide 2,51
 
-<small>Fuente: cap. 6, módulo 3 (método de Lahiri, 1951, y su bloque); Lohr 3.ª ed., §6.2.1; Gutiérrez, §4.2.1.</small>
+<small>Fuente: cap. 6, módulo 3 (método de Lahiri, 1951, y su bloque); Lohr (2022, §6.2.1; ejemplo 6.3); Gutiérrez (2016, §4.2.1.2).</small>
 
 ???
 Por qué funciona: en cada intento una tienda sale si es la candidata (1/4) y se acepta (\(x_i/1000\)); el producto es proporcional al área. No hay que acumular nada: basta poder consultar el tamaño de cualquier unidad por su número. Es el muestreo por rechazo (*rejection sampling*) que usan también los generadores de números aleatorios. En la práctica, `sample()` de R sortea por el acumulativo con pocas unidades y, con más de 200, por el método del alias de Walker.
@@ -286,10 +305,10 @@ La 3: el acumulativo exige sumar todo el marco antes del primer sorteo. Los dos 
 
 # Sin reemplazo: Horvitz–Thompson otra vez {seccion=modulo-4}
 
-> Quitar el reemplazo no pide teoría nueva: el HT del capítulo 2 vale igual. Pero quitarlo no basta para ganar.
+> La misma tienda puede salir dos veces, y la segunda no informa nada nuevo. ¿Basta con quitar el reemplazo para ganar?
 
 ???
-Minuto 38. Con reemplazo la misma tienda puede salir dos veces, y la segunda vez no informa nada nuevo. Lo natural es sortear dos tiendas distintas.
+Minuto 40. Lo natural es sortear dos tiendas distintas. No pide teoría nueva: el HT del capítulo 2 vale igual. Dejar abierta la pregunta del divisor.
 
 ## El HT del capítulo 2 sirve con cualquier diseño con \(\pi_k > 0\)
 
@@ -300,7 +319,7 @@ $$\hat{t}_\pi = \sum_{k \in s} \frac{y_k}{\pi_k}, \qquad E(\hat{t}_\pi) = \sum_{
 - El MAS es el caso \(\pi_k = n/N\); nada obliga a que sean iguales
 - Desde aquí: valor \(y_k\) e índice \(k\), como en el capítulo 2
 
-<small>Fuente: cap. 6, módulo 4 (fórmula); Lohr 3.ª ed., §6.4; Gutiérrez, §4.3.</small>
+<small>Fuente: cap. 6, módulo 4 (fórmula); Lohr (2022, §6.4); Gutiérrez (2016, §4.3).</small>
 
 ???
 La letra \(i\) queda para las extracciones con reemplazo, junto a \(\psi_i\), y para las clases del módulo 9. Lo que separa los dos mundos no es la letra del índice: es \(\psi\) frente a \(\pi\).
@@ -359,8 +378,8 @@ La 4: uno menos la probabilidad de que D no salga en ninguna. La 1 es el número
 | Suman | 1 | \(n\), con tamaño fijo |
 | Peso de cada dato | \(1/(n\,\psi_i)\) | \(1/\pi_k\) |
 
-- <mark>Dato</mark> \(\pi \approx n\,\psi\) solo si \(\psi\) es pequeña. A: \(n\psi = 0{,}125\) y \(\pi = 0{,}121\); D: \(n\psi = 1{,}25\) y \(\pi = 0{,}859\)
-- Esa aproximación permite analizar un diseño sin reemplazo como si fuera con reemplazo (sesión 2)
+- <mark>Dato</mark> con reemplazo y \(n = 2\), estar en la muestra tiene probabilidad \(1 - (1 - \psi_i)^2\): 0,121 en A, casi \(n\psi = 0{,}125\); 0,859 en D, lejos de \(n\psi = 1{,}25\)
+- La aproximación \(\pi \approx n\,\psi\), buena si \(\psi\) es pequeña, permite analizar un diseño sin reemplazo como si fuera con reemplazo (sesión 2)
 
 <small>Fuente: cap. 6, módulo 4 (definición, tabla y bloque «psi frente a pi con las cuatro tiendas»).</small>
 
@@ -369,7 +388,7 @@ El material afirma que confundirlas es el error más común del capítulo: es un
 
 ## En estas tiendas, la varianza baja cuando el diseño deja fuera a D con menos probabilidad
 
-| Diseño, \(n = 2\) | Prob. sin D | \(V\) de las muestras sin D | \(V\) |
+| Diseño, \(n = 2\) | Prob. sin D | Parte de \(V\) sin D | \(V\) |
 |---|---|---|---|
 | \(p(s) \propto x_k + x_l\) | 0,25 | 75 % | 15 026 |
 | Hansen–Hurwitz, con reemplazo | 0,14 | 47 % | 7124 |
@@ -378,17 +397,17 @@ El material afirma que confundirlas es el error más común del capítulo: es un
 
 <kbd>Lectura</kbd> Sin reemplazo no es automáticamente mejor: con las mismas tiendas, un diseño sin reemplazo queda por encima del HH y otro por debajo.
 
-<small>Fuente: cap. 6, módulo 4, bloque «El diseño de Lohr, extracción a extracción» y su tabla; Lohr 3.ª ed., ejs. 6.8 y 6.9.</small>
+<small>Fuente: cap. 6, módulo 4, bloque «El diseño de Lohr, extracción a extracción» y su tabla; Lohr (2022, ejemplos 6.8 y 6.9; tabla 6.6).</small>
 
 ???
-Una muestra sin D da un HT muy por debajo de 300 (entre 77 y 176 en los tres diseños), y la varianza baja a medida que esas muestras se vuelven raras. El diseño de Lohr sortea la primera tienda con ψ y la segunda entre las que quedan con \(\psi_l/(1 - \psi_k)\); Lohr lo atribuye a Yates y Grundy (1953). Sus \(\pi\): 0,19, 0,37, 0,54 y 0,90. El HH tiene además un precio propio: puede sacar D dos veces y estimar 392, y esa sola muestra aporta el 46 % de su varianza. Transición: la fila del πPT, con varianza 53, es el gancho del módulo 5.
+La tercera columna es la parte de la varianza que aportan las muestras sin D. Una muestra sin D da un HT muy por debajo de 300 (entre 77 y 176 en los tres diseños), y la varianza baja a medida que esas muestras se vuelven raras. El diseño de Lohr sortea la primera tienda con ψ y la segunda entre las que quedan con \(\psi_l/(1 - \psi_k)\); Lohr lo atribuye a Yates y Grundy (1953, citado en Lohr, 2022, §6.4.2). Sus \(\pi\): 0,19, 0,37, 0,54 y 0,90. El HH tiene además un precio propio: puede sacar D dos veces y estimar 392, y esa sola muestra aporta el 46 % de su varianza. Transición: la fila del πPT, con varianza 53, es el gancho del módulo 5.
 
 # El diseño πPT y cuándo gana {seccion=modulo-5}
 
-> Se piden las \(\pi\) directamente, proporcionales al tamaño. Si \(y\) acompaña a \(x\), la varianza se anula; si no, el diseño puede perder contra el MAS.
+> ¿Y si se piden las \(\pi\) directamente, proporcionales al tamaño? ¿Gana siempre?
 
 ???
-Minuto 53. En el módulo 4 el diseño venía dado y de él salían las \(\pi\); aquí se invierte el camino: se eligen las \(\pi\) y se busca un sorteo que las respete.
+Minuto 54. En el módulo 4 el diseño venía dado y de él salían las \(\pi\); aquí se invierte el camino: se eligen las \(\pi\) y se busca un sorteo que las respete.
 
 ## πPT: \(\pi_k = n\,x_k/t_x\), y la unidad que pase de 1 entra siempre
 
@@ -401,10 +420,10 @@ Si \(n\,x_k/t_x > 1\), la unidad entra en todas las muestras: \(\pi_k = 1\), y n
 - <mark>Dato</mark> tiendas, \(n = 2\): D forzosa; \(\pi_A = 1/6\), \(\pi_B = 1/3\), \(\pi_C = 1/2\)
 - <mark>Dato</mark> tres muestras posibles, {A, D}, {B, D} y {C, D}, con HT de 311, 305 y 293: \(V = 53\)
 
-<small>Fuente: cap. 6, módulo 5, bloque «El piPT con las cuatro tiendas»; Gutiérrez, §4.3 (ej. 4.3.1); Lohr 3.ª ed., §6.4.</small>
+<small>Fuente: cap. 6, módulo 5, bloque «El piPT con las cuatro tiendas»; Gutiérrez (2016, §4.3); Lohr (2022, §6.4).</small>
 
 ???
-Si \(y_k\) fuera proporcional a \(x_k\), todos los cocientes \(y_k/\pi_k\) serían iguales y la varianza sería cero: la idea central llevada al extremo. En las tiendas, la \(\pi\) cruda de D sería 1,25; con D forzosa, el otro cupo se reparte sobre 600 m². Los cocientes de A, B y C son 66, 60 y 48, y el de D no cambia nunca. 53, frente a 7124 del HH y 15 026 y 4384 de los diseños del módulo 4. Es el estrato que se censa entero del capítulo 4. Gutiérrez lo llama πPT; Lohr, *pps* sin reemplazo.
+Si \(y_k\) fuera proporcional a \(x_k\), todos los cocientes \(y_k/\pi_k\) serían iguales y la varianza sería cero: la idea central llevada al extremo. En las tiendas, la \(\pi\) cruda de D sería 1,25; con D forzosa, el otro cupo se reparte sobre 600 m². Los cocientes de A, B y C son 66, 60 y 48, y el de D no cambia nunca. 53, frente a 7124 del HH y 15 026 y 4384 de los diseños del módulo 4. Es el estrato que se censa entero del capítulo 4. Gutiérrez (2016, §4.3) lo llama πPT; Lohr (2022, §6.4) lo trata dentro del muestreo con probabilidades desiguales sin reemplazo.
 
 ## statepps: 51 estados, \(n = 10\), y California entra siempre {columnas=2:1}
 
@@ -425,7 +444,7 @@ statepps$state[pi_st >= 1 - 1e-12]
 - **Los datos:** los 50 estados y el Distrito de Columbia; tamaño \(x\) = población de 2019; interés: `counties` (3143 en total) y `waterarea`, la superficie de agua
 - <mark>Dato</mark> la \(\pi\) cruda de California es 1,2038: queda forzosa, y los 9 cupos restantes se reparten entre los otros 50
 
-<small>Fuente: cap. 6, módulo 5, bloque «Las pi del diseño y la inclusión forzosa» (recortado); statepps.csv (Lohr 3.ª ed.). `inclusionprobabilities` es del paquete `sampling`.</small>
+<small>Fuente: cap. 6, módulo 5, bloque «Las pi del diseño y la inclusión forzosa» (recortado); statepps.csv. `inclusionprobabilities` es del paquete `sampling`.</small>
 
 ???
 Proyectar. `inclusionprobabilities` calcula \(n\,x_k/t_x\), trunca en 1 y reparte el sobrante, sin avisar: por eso el bloque imprime antes la \(\pi\) cruda. Como los totales verdaderos se conocen, se puede medir cuánto se equivoca cada diseño. Se quitó la línea que comprueba que las \(\pi\) suman 10.
@@ -439,27 +458,27 @@ Proyectar. `inclusionprobabilities` calcula \(n\,x_k/t_x\), trunca en 1 y repart
 :::
 
 - <mark>Dato</mark> con la lista alfabética, 830 de las 1225 parejas de estados no forzosos nunca salen juntas: su probabilidad conjunta \(\pi_{kl}\) es 0
-- Brewer sortea las mismas \(\pi\) con todas las \(\pi_{kl} > 0\); Sunter, el tercer algoritmo del módulo, vuelve en el ejercicio 5
+- Brewer y Sunter, los otros dos algoritmos del módulo, dejan todas las \(\pi_{kl} > 0\)
 
-<small>Fuente: cap. 6, módulo 5 (algoritmos y bloque «El mismo piPT con distintos algoritmos»); Gutiérrez, §4.4.</small>
+<small>Fuente: cap. 6, módulo 5 (algoritmos y bloque «El mismo piPT con distintos algoritmos»); para Brewer y Sunter, Gutiérrez (2016, §4.4).</small>
 
 ???
-Sistemático, con las tiendas: \(u = 0{,}4\) cae en B y \(u + 1 = 1{,}4\) en D. Funciona porque cada tramo mide \(\pi_k \le 1\) y contiene a lo sumo un punto. Sus dos defectos: la varianza depende del orden de la lista, y sin \(\pi_{kl} > 0\) no hay estimador insesgado de la varianza (sesión 2). Las 1225 parejas son las de los 50 estados no forzosos; 828 con la lista por población. Los otros dos algoritmos, de palabra. **Brewer** (\(n = 2\)): la primera unidad con probabilidad proporcional a \(x_k(t_x - x_k)/(t_x - 2x_k)\); la segunda, entre las restantes, proporcional a \(x_k\); `UPbrewer` lo extiende a cualquier \(n\). **Sunter**: se recorre la lista de mayor a menor \(\pi\), y cada unidad entra con su umbral, \(\pi_k(n - e_k)/(n - A_k)\), donde \(e_k\) es cuántas van elegidas y \(A_k\) la suma de las \(\pi\) anteriores; con las tiendas sale {C, D} con 1/2, {B, D} con 1/3 y {A, D} con 1/6. Reproduce las \(\pi\) pedidas mientras ningún umbral pase de 1; si alguno se pasa, la unidad entra seguro y las \(\pi\) de las más pequeñas se apartan un poco de las pedidas (Gutiérrez, Resultado 4.4.3, da las \(\pi\) que resultan). Tillé, máxima entropía y la escisión están en el «Para profundizar» del módulo 5: no se exponen.
+Sistemático, con las tiendas: \(u = 0{,}4\) cae en B y \(u + 1 = 1{,}4\) en D. Funciona porque cada tramo mide \(\pi_k \le 1\) y contiene a lo sumo un punto. Sus dos defectos: la varianza depende del orden de la lista, y sin \(\pi_{kl} > 0\) no hay estimador insesgado de la varianza (sesión 2). Las 1225 parejas son las de los 50 estados no forzosos; 828 con la lista por población. Los otros dos algoritmos, de palabra. **Brewer** (\(n = 2\)): la primera unidad con probabilidad proporcional a \(x_k(t_x - x_k)/(t_x - 2x_k)\); la segunda, entre las restantes, proporcional a \(x_k\); `UPbrewer` lo extiende a cualquier \(n\). **Sunter**: se recorre la lista de mayor a menor \(\pi\), y cada unidad entra con su umbral, \(\pi_k(n - e_k)/(n - A_k)\), donde \(e_k\) es cuántas van elegidas y \(A_k\) la suma de las \(\pi\) anteriores; con las tiendas sale {C, D} con 1/2, {B, D} con 1/3 y {A, D} con 1/6. Tiene un límite: pide la lista ordenada de mayor a menor, y las \(\pi\) que induce no son exactamente proporcionales a \(x\), porque las unidades más pequeñas terminan con una misma \(\pi\) (Gutiérrez, 2016, §4.4.1); en los estados el desvío es inapreciable. Vuelve en el ejercicio 5. Gutiérrez no trata el πPT sistemático. Para verlo en vivo, el laboratorio πPT del material (`laboratorio-ppt.html`), pestaña 1. Tillé, máxima entropía y la escisión están en el «Para profundizar» del módulo 5: no se exponen.
 
 ## Antes de muestrear, el criterio de Raj dice si el PPT gana
 
 $$V_{MRAS} - V_{PPT} = \frac{N^2}{n}\,\mathrm{Cov}\!\left(x,\ \frac{y^2}{x}\right)$$
 
 - **MRAS:** MAS con reemplazo; **PPT:** con reemplazo y \(\psi_i = x_i/t_x\)
-- Cuenta el **signo** de la covarianza de la población (divisor \(N\)). Pide \(y\) de todo el marco: en la práctica, de un censo anterior o de una variable parecida
+- Cuenta el **signo** de la covarianza de la población (divisor \(N\)), así que pide conocer \(y\) en todo el marco
 - <mark>Dato</mark> tiendas, \(n = 2\): \(\dfrac{16}{2} \times 8765 = 70\,120 = 77\,244 - 7124\); gana el PPT
 
-<small>Fuente: cap. 6, módulo 5 (fórmula y bloque «El criterio de Raj sobre los estados»); Gutiérrez, Resultado 4.2.7, y su lectura geométrica, citando a Lehtonen y Pahkinen.</small>
+<small>Fuente: cap. 6, módulo 5 (fórmula y bloque «El criterio de Raj sobre los estados»); Gutiérrez (2016, §4.2.3).</small>
 
 ???
-Con \(n = 2\), el PPT es el HH de las tiendas. Los \(y^2/x\) de las tiendas son 1,21, 2, 1,92 y 60: D, la más grande, tiene también el mayor. El criterio es exacto con reemplazo y orientativo para el πPT. Lo del censo anterior no lo dice el capítulo, que aplica el criterio a los estados porque se conocen todos sus valores; es la respuesta a la pregunta obvia de cómo se usa antes de muestrear. Transición: con los estados y los condados, ¿qué esperan?
+Con \(n = 2\), el PPT es el HH de las tiendas. Los \(y^2/x\) de las tiendas son 1,21, 2, 1,92 y 60: D, la más grande, tiene también el mayor. Lo demostró Raj en 1954 (Gutiérrez, 2016, §4.2.3). Es exacto con reemplazo; la lectura geométrica que sigue, la recta que pasa cerca del origen, es solo una guía (Gutiérrez cita a Lehtonen y Pahkinen), y los dos son orientativos para el πPT. Si preguntan cómo se usa antes de muestrear: con los datos de un censo anterior o de una variable parecida. Eso no lo dice el capítulo, que aplica el criterio a los estados porque se conocen todos sus valores. Transición: con los estados y los condados, ¿qué esperan?
 
-## Con 10 extracciones, ¿qué conviene para el total de condados? {.pregunta}
+## Con 10 extracciones con reemplazo, ¿qué conviene para el total de condados? {.pregunta}
 
 La correlación entre la población de los estados y sus condados es 0,46, positiva.
 
@@ -506,46 +525,41 @@ La recta predice 43 condados para un estado sin habitantes. Con `pop2019`, la pr
 ???
 Tres pasos: la lista alfabética, la ordenada y Brewer. Las barras son `disenosCounties` de `cap6_datos.json`, redibujadas; la de Brewer sale de 4000 réplicas. Las 10 000 réplicas del simulador del módulo 5 dan 1,25 para la lista alfabética; la diferencia con 1,26 es el error de simular. Ordenar por población reparte la muestra entre estados chicos, medianos y grandes, como el sistemático del capítulo 2 (módulo 9).
 
-## Con el agua de los estados, un solo estado basta para que el πPT pierda {columnas=1:1}
+## del agua del país está en Alaska, que casi nunca sale en la muestra {.dato cifra="36 %"}
 
-| Variable de interés | Correlación con la población | deff del πPT sistemático |
-|---|---|---|
-| `counties` | 0,46 | 1,26 |
-| `waterarea` | 0,045 | 9 |
+<mark>Dato</mark> con `waterarea`, el deff del πPT sube a 9: \(\pi_{\text{Alaska}} = 0{,}023\), porque tiene poca población.
 
-|||
-
-- <mark>Dato</mark> Alaska tiene poca población, así que \(\pi = 0{,}023\), y el 36 % del agua del país
-- <mark>Dato</mark> con `waterarea`, el deff es 9 en cualquier orden de la lista
-- <kbd>Lectura</kbd> \(y\) grande con \(\pi\) pequeña: el módulo 8, en la sesión 2, explica el mecanismo
+<kbd>Lectura</kbd> \(y\) grande con \(\pi\) pequeña: un solo estado basta para que el πPT pierda.
 
 <small>Fuente: cap. 6, módulo 5 (simulador «¿Cuándo gana el πPT?» y «Un estado puede arruinarlo todo») y entrada del módulo 8; statepps.csv.</small>
 
 ???
-Fija el caso que la sesión 2 retoma con el elefante y que la pregunta 6 de la autoevaluación da por visto: sus histogramas son los del simulador del módulo 5 con `waterarea`. Si hay tiempo, abrir ese simulador y elegir `waterarea`: la barra suelta a la derecha del πPT son las réplicas en que sale Alaska, unas 230 de 10 000. El deff de `counties` es el del sistemático con la lista alfabética.
+La correlación de `waterarea` con la población es 0,045 (la de `counties`, 0,46), y el deff es 9 en cualquier orden de la lista; el de `counties` era 1,26. El módulo 8, en la sesión 2, explica el mecanismo. Fija el caso que la sesión 2 retoma con el elefante y que la pregunta 6 de la autoevaluación da por visto: sus histogramas son los del simulador del módulo 5 con `waterarea`. Si hay tiempo, abrir ese simulador y elegir `waterarea`: la barra suelta a la derecha del πPT son las réplicas en que sale Alaska, unas 230 de 10 000. El deff de `counties` es el del sistemático con la lista alfabética.
 
 ## Correlación no es proporcionalidad {.idea etiqueta="Idea clave · lectura del material"}
 
-Lo que decide si el πPT gana es que \(y\) sea casi proporcional a \(x\). Ni la correlación ni cambiar de algoritmo lo arreglan; ordenar la lista ayuda, porque estratifica.
+Lo que decide si el πPT gana es que \(y\) sea casi proporcional a \(x\). Si no lo es, no basta con que estén correlacionadas ni con cambiar de algoritmo; ordenar la lista ayuda, porque estratifica.
 
 ???
 El material lo dice en «Diez mil réplicas lo confirman» (módulo 5): «Cambiar de algoritmo no lo arregla». Retomar la idea central: proporcional significa que los cocientes \(y_k/\pi_k\) cambian poco.
 
 # Cierre de la sesión 1 {seccion=modulo-11}
 
+> Cuatro tiendas y una sola visita. ¿Las sorteas por igual?
+
 ???
 Minuto 85.
 
-## Lo que te llevas hoy {.cierre}
+## Lo que te llevas hoy: por igual no, si el tamaño acompaña {.cierre}
 
-- Dividir entre la probabilidad de salir, conocida y positiva, deja **insesgado** el sorteo; la varianza la decide si \(y/\pi\) cambia poco
+- **¿Las sorteas por igual?** No: por área, la estimación va de 128 a 392; por igual, de 44 a 980. Las dos son **insesgadas**
+- La varianza es pequeña si \(y/\pi\) cambia poco. **Correlación no basta:** Raj mira el signo de \(\mathrm{Cov}(x, y^2/x)\)
 - Con reemplazo, **Hansen–Hurwitz** y \(\widehat{V} = s_z^2/n\); sin reemplazo, el **HT** del capítulo 2
 - \(\psi\) es de una extracción y suma 1; \(\pi\) es de estar en la muestra y suma \(n\)
 - Sin reemplazo no es automáticamente mejor: importa qué muestras deja salir el diseño
-- **Correlación no basta:** Raj mira el signo de \(\mathrm{Cov}(x, y^2/x)\)
 
 ???
-Retomar el gancho: 44 o 980 con el sorteo uniforme, entre 128 y 392 con el proporcional. La sesión 2 sigue con Poisson, cómo estimar la varianza del HT, el elefante, las dos etapas y la ciencia de datos.
+Volver a las probabilidades que escribieron al empezar y a la pregunta de si sortear por igual es «más justo»: los dos sorteos son insesgados, y uno acierta mucho más. La sesión 2 sigue con Poisson, cómo estimar la varianza del HT, el elefante, las dos etapas y la ciencia de datos.
 
 ## Para la semana 13
 
@@ -553,10 +567,10 @@ Retomar el gancho: 44 o 980 con el sorteo uniforme, entre 128 y 392 con el propo
 1. **Autoevaluación** — rehaz sin mirar las siete primeras; la 5 y la 6 no se vieron en clase
 2. **Ejercicio guiado 1** — Hansen–Hurwitz con statepps: ¿qué diseño «parece» mejor?
 3. **Ejercicio guiado 2** — sortear 5 clases con el método acumulativo
-4. **Lectura** — módulos 6 y 7: Poisson y cómo estimar la varianza
+4. **Lectura** — módulos 6 y 7; para jugar con el πPT, el **laboratorio πPT**
 :::
 
-<small>Fuente: cap. 6, módulo 11 (autoevaluación y ejercicios guiados).</small>
+<small>Fuente: cap. 6, módulo 11 (autoevaluación y ejercicios guiados) y módulo 5 (enlace al laboratorio πPT).</small>
 
 ???
-El ejercicio 1 tiene una trampa instructiva: en esa realización el PPT «parece» mejor por su ee estimado, y la varianza exacta dice lo contrario. Vale la pena anunciarla sin resolverla. Su pista manda al bloque del módulo 10, que se ve en la sesión 2; las dos varianzas exactas que pide, 963 006 y 557 287, ya salieron hoy con la recta de Raj.
+El laboratorio está enlazado al final de los módulos 5 y 7 del capítulo. El ejercicio 1 tiene una trampa instructiva: en esa realización el PPT «parece» mejor por su ee estimado, y la varianza exacta dice lo contrario. Vale la pena anunciarla sin resolverla. Su pista manda al bloque del módulo 10, que se ve en la sesión 2; las dos varianzas exactas que pide, 963 006 y 557 287, ya salieron hoy con la recta de Raj.

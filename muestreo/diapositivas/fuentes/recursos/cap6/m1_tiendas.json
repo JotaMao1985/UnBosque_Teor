@@ -12,7 +12,7 @@
   ]
  },
  "y": {
-  "titulo": "estimación (miles de USD)",
+  "titulo": "estimación (en miles)",
   "min": 0,
   "max": 1050,
   "marcas": [
