@@ -10776,3 +10776,30 @@ Errores y matices que estaban publicados:
 **Publicado.** `main` `58ddf9a..bf6cf9e` y `gh-pages` `4bcb9a9..a55579d` (esta vez con Co-Authored-By), ambos el 27 dic. La página en vivo es idéntica a la ensamblada (5c6aeb54cfa53bee).
 
 **Pendiente:** la portada (`sitio/muestreo/index.html`: 1 cita sin marcar y 4 defectos de pie). Se edita en `sitio/` y `genera_referencias.py` todavía no la cubre; `SUELTAS` ya le reserva `portada.yml`. Falta, opcional, refrescar el vault.
+
+### T7.172 — Las citas de la portada, al sistema verificado (hecha y publicada, 2026-12-27)
+
+Javier, el 27 dic: «Sí, empieza» (diagnóstico) y «Sí, así» (D1–D4 tal como se recomendaron). Plan y bitácora en `PLAN_Portada_Citas.md`, fuera de git.
+
+**Diagnóstico.** El auditor veía 1 cita sin marcar y 4 defectos de pie, pero no las 8 etiquetas «Lohr cap. N» de las tarjetas. `lee_locs` se salta «cap.» dentro de una línea porque en la prosa casi siempre es el capítulo del curso. La portada raíz tenía las cifras viejas: 88 módulos y 65 simuladores.
+
+**Herramientas.**
+- `genera_referencias.py` reescribe en su sitio las páginas que no se ensamblan. `PAGINAS_SUELTAS` lleva la portada, y su pie se activa con los marcadores `<!--PIE-REFERENCIAS:…-->` puestos a mano. `--pie portada` explica eso y termina en error.
+- `prueba_citas.py` gana el caso 4d: idempotencia, una página vieja detectada sin tocarla, y la cita retocada a mano, que cazan `--comprobar` y L7. Son 80 en total.
+- `bibliografia/README.md` lo documenta.
+
+**Migración.**
+- Las 9 etiquetas de las tarjetas son citas generadas (`portada-01`…`09`), con `data-afirma` y su registro en `contraste/portada.yml`.
+- El héroe nombra a Lohr y a Gutiérrez con citas narrativas. Las lecturas de consulta (Särndal et al., Cochran, Lumley y el paquete survey) son citas de lectura, sin localizador.
+- El pie de seis obras sale del generador.
+- Un lector FU respaldó las 9 atribuciones. Señaló que Lohr define el error total de encuesta en el cap. 16 (p. 558), así que `portada-01` pasa a «cap. 1; cap. 16», y otro lector lo releyó. Hay 27 pasajes nuevos, 631 en el registro global.
+- La línea base de citas queda vacía en todo el curso.
+- En `uso_fuentes.json`, Lohr (2022) pasa de 182 a 192 citas; siguen 46 obras y 41 en uso.
+
+**Arreglo hallado en el navegador.** Cada tarjeta es un enlace entero: el `::after` del título la cubre con `z-index: 1`. Por eso un clic en la cita abría el capítulo. Ahora `.tarjeta cite.cita a` lleva `position: relative; z-index: 2` (el patrón de `.tarjeta-extra`), subrayado de puntos y foco visible. Las citas llevan al pie y el resto de la tarjeta sigue abriendo el capítulo, a 1280 y a 375 px.
+
+**D4, cifras de la raíz.** `sitio/index.html` dice ahora «8 capítulos · 94 módulos · 76 simuladores». `cuenta_sitio.py` coteja esa tarjeta (`TARJETA_RAIZ_RE`) contra los ocho capítulos, y antes de corregirla caía con rc 1.
+
+**Publicado.** Commits 2eac594 (citas) y eca573c (cifras de la raíz). `main` `d514368..eca573c` y `gh-pages` `a55579d..c1f707a`, con Co-Authored-By, ambos el 27 dic. Las dos páginas en vivo son idénticas a las del repo: portada 23f32dbc27886b0f, raíz 5c32d16b743a8e4b.
+
+**Cierra la migración de citas** en el orden acordado: índice de Lohr, caps. 7, 8 y 6, laboratorio πPT y portada. Falta, opcional, refrescar el vault.
