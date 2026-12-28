@@ -212,7 +212,7 @@ se_hh = 980501
 guarda("m9_biglucy.json", {
     "tipo": "animado", "titulo": "Error estándar verdadero del total de Income en BigLucy (m_{h} = 60/120/200)",
     "x": {"categorias": ["MAS en cada nivel", "PPT por empleados (STPPS)"]},
-    "y": {"titulo": "miles", "min": 0, "max": 1200, "marcas": [0, 400, 800, 1200]},
+    "y": {"titulo": "error estándar del total (miles)", "min": 0, "max": 1200, "marcas": [0, 400, 800, 1200]},
     "etapas": [
         [{"tipo": "barra", "x": "MAS en cada nivel", "y": round(ppt["seStsi"] / 1000, 3), "texto": miles(ppt["seStsi"]),
           "serie": 1, "ancho": 0.45}],

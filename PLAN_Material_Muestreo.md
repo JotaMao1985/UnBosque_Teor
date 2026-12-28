@@ -10803,3 +10803,22 @@ Javier, el 27 dic: «Sí, empieza» (diagnóstico) y «Sí, así» (D1–D4 tal 
 **Publicado.** Commits 2eac594 (citas) y eca573c (cifras de la raíz). `main` `d514368..eca573c` y `gh-pages` `a55579d..c1f707a`, con Co-Authored-By, ambos el 27 dic. Las dos páginas en vivo son idénticas a las del repo: portada 23f32dbc27886b0f, raíz 5c32d16b743a8e4b.
 
 **Cierra la migración de citas** en el orden acordado: índice de Lohr, caps. 7, 8 y 6, laboratorio πPT y portada. Falta, opcional, refrescar el vault.
+
+### T7.173 — Las diapositivas de los caps. 4, 5 y 6, al día con los capítulos y con la skill (hecha, sin commit, 2026-12-28)
+
+Javier, el 28 dic: «Comprueba si las diapositivas siguen coincidiendo con los capítulos, y corrígelas teniendo en cuenta la última actualización de la skill».
+
+**Cotejo.** Ninguna cifra proyectada había cambiado en los capítulos. Lo desfasado eran las citas (seguían como «3.ª ed.» o «Resultado 4.x»), varios matices que los capítulos ganaron en la migración y algunas remisiones.
+- Citas en la forma del curso («Lohr (2022, §…)»). Todos los localizadores de Lohr y Gutiérrez existen en `bibliografia/indices/`.
+- Matices recuperados. Cap. 6: la aproximación con reemplazo «suele ser» conservadora, y no está garantizado; el criterio de Raj es exacto con reemplazo y la recta solo orienta; Sunter no da π exactamente proporcionales; las ventas de las tiendas van «en miles», sin moneda (`genera_diapositivas_cap6.py` y `m1_tiendas.json`). Cap. 4: el gráfico de BigLucy dice ya qué mide su eje.
+- Tres lectores independientes, uno por capítulo, señalaron 27 puntos: se atendieron los 27, casi todos anteriores a esta revisión.
+
+**Skill actual.** Cada sesión abre con una pregunta (`.gancho`), la responde en el cierre, lleva `duracion: 90`, una cifra (`.dato`), una figura plena (`.plena`) y divisores que preguntan. Entre 31 % y 39 % de énfasis, cero avisos de `construir.py` y todo cabe en `revisar.py`. Diapositivas: 44, 46, 41, 36, 39 y 43.
+
+**Herramienta.** El rótulo del eje Y de un gráfico animado va a distancia fija y pisa las marcas de cuatro cifras. Se esquivó pasando `histogramas_m1.json` a miles de réplicas; la skill no se tocó.
+
+**Pendiente, en los capítulos (no se tocaron).**
+- Los ocho: ninguno atiende `#modulo-N`, así que «Leer en el material» abre siempre el módulo 1.
+- Cap. 4. M8: a `agsrs` sí le tocó 1 de los 31 condados gigantes. Ejercicio 4 (M13): dice que el ingreso sigue de cerca a los empleados (0,77, 0,44 y 0,19) y compara el CV de dos variables distintas. Autoevaluación: la Neyman de `farms92` está marcada como falsa y es la mejor en las dos variables (0,6305 y 0,8992); la retroalimentación insinúa códigos −99 en `farms92`, que no tiene. M5: el factor √3 vale en relación con los demás estratos. M12: «menos de dos centésimas» son 0,026.
+- Cap. 5, M11: «ambos son insesgados», pero el de los 6 estados es una razón y se desvía cerca de un 1 %; «π condicionales en cero» es inexacto.
+- Cap. 6, M5: «no la manera de sortear las π» choca con el efecto del orden de la lista; con Brewer y Sunter «todas las π_kl son positivas» no vale en el ejemplo de las tiendas, con D forzosa.

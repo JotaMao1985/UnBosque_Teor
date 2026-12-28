@@ -2,6 +2,7 @@
 modulo: ../../capitulo-5-conglomerados.html
 salida: ../capitulo-5-conglomerados_sesion1.html
 agenda: si
+duracion: 90
 etiqueta: Capítulo 5 · Sesión 1 de 2 · Semana 10
 subtitulo: Sesión 1 — por qué conglomerar, la notación, una etapa, la ICC y los tamaños desiguales
 objetivo: Medir cuánta información se pierde al muestrear grupos enteros, y estimar bien con conglomerados de una etapa, de igual o de distinto tamaño.
@@ -11,6 +12,17 @@ temas: Por qué conglomerar, Notación de dos niveles, Una etapa, ICC y deff, Ta
 <!--
   Capítulo 5, sesión 1 de 2 (semana 10 del sílabo): módulos 1 a 5, para 90 min de exposición.
   La sesión 2 (semana 11) cubre los módulos 6 a 10.
+
+  El arco:
+  · La pregunta de la clase: seis estados enteros o 369 condados sueltos, casi los mismos datos; ¿da igual?
+  · Lo que hace falta: qué se sortea al conglomerar (módulo 1), con qué letras se escribe (2), cómo se
+    estima cuando se sortean grupos enteros (3), cuánto cuesta el parecido de los vecinos (4) y qué
+    cambia si los grupos son de distinto tamaño (5).
+  · La respuesta, en el cierre: no da igual; el precio es 1 + (M − 1)ρ, y aquí deja los ~370 condados
+    en unos 12. Se paga porque llegar a los grupos es caro o porque no hay lista de unidades.
+
+  Cotejo con el capítulo vigente y paso a la versión de la skill con gancho, dato y plena:
+  2026-12-28 (T7.173).
 
   Convenciones pedidas por Javier (2026-10-22):
   - Cada diapositiva con cifras lleva su fuente visible al pie (<small>Fuente: …</small>).
@@ -29,12 +41,14 @@ temas: Por qué conglomerar, Notación de dos niveles, Una etapa, ICC y deff, Ta
   informe de la tarea T7.96 del PLAN.
 -->
 
-# ¿Por qué conglomerar? {seccion=modulo-1}
+## Seis estados enteros o 369 condados sueltos: casi los mismos datos. ¿Da igual? {.gancho etiqueta="La pregunta de hoy"}
 
-> Seis estados enteros o 369 condados sueltos: casi los mismos datos, y un error estándar 5,5 veces mayor.
+Se quiere la media de acres por condado en EE. UU.
 
 ???
-Abrir con la pregunta del costo, no con la definición: ¿por qué alguien aceptaría un diseño que informa menos? La respuesta llega en la diapositiva 7. Las cifras del gancho salen de la diapositiva 9.
+Un minuto. Votación a mano alzada: «da igual», «mejor los estados», «mejor los sueltos»; a los dos últimos, pedirles cuántas veces mayor creen que es el error estándar del que pierde, y anotar dos o tres apuestas. No responder: la cifra llega con los histogramas del módulo 1, el porqué en el módulo 4, y el cierre vuelve a las apuestas.
+
+**Transición:** antes, cómo se leen las láminas.
 
 ## Cada cifra trae su fuente y cada frase dice qué es
 
@@ -47,12 +61,19 @@ Lo que el material o Lohr concluyen de esa cifra: una interpretación.
 Un juicio o una regla práctica del autor. Va en una caja ámbar con ese título: es defendible, pero no se mide.
 :::
 
-Al pie va la **fuente**: el módulo del capítulo, el ejemplo de Lohr y el archivo de datos. Los ejemplos con cifras elegidas, no medidas, van en una caja «Ejemplo ilustrativo». Definiciones y fórmulas: teoría.
+Al pie va la **fuente**: el módulo del capítulo, el ejemplo de Lohr y el archivo de datos. Los ejemplos con cifras elegidas, no medidas, van en una caja «Ejemplo ilustrativo». Definiciones y fórmulas: teoría, sin marca.
 
 <small>Lohr, S. L. (2022). *Sampling: Design and Analysis* (3.ª ed.). CRC Press. · Material: capítulo 5, *Muestreo por conglomerados*.</small>
 
 ???
 Explicar la convención una sola vez. Todas las cifras de estas diapositivas se contrastaron dos veces: con el verificador del material (que vuelve a ejecutar el código del capítulo) y con un recálculo independiente en R desde los CSV de Lohr. Los números de ejemplo de Lohr son los de la 3.ª edición, los mismos que cita el capítulo desde su corrección del 22 de octubre.
+
+# ¿Por qué conglomerar? {seccion=modulo-1}
+
+> Quien conglomera sabe que informa menos con los mismos datos. ¿Por qué lo hace casi todo el mundo?
+
+???
+Abrir con la pregunta del costo, no con la definición. La respuesta llega en «Se conglomera porque llegar a los grupos es caro…».
 
 ## Estratificar y conglomerar parten igual; cambia qué se sortea
 
@@ -69,10 +90,10 @@ Explicar la convención una sola vez. Todas las cifras de estas diapositivas se 
 
 <kbd>Lectura</kbd> La misma partición de la población juega a favor o en contra según qué nivel se sortee.
 
-<small>Fuente: cap. 5, módulo 1, y la retroalimentación de su pregunta 1 (módulo 11); Lohr 3.ª ed., §5.2.2.</small>
+<small>Fuente: cap. 5, módulo 1, y la retroalimentación de su pregunta 1 (módulo 11); Lohr (2022, §5.2.2).</small>
 
 ???
-Lohr §5.2.2 lo dice en términos de ANOVA: en el estratificado importa la varianza dentro de los estratos; en el conglomerado, la varianza entre conglomerados. Preguntar antes de seguir: si los grupos fueran muy distintos entre sí, ¿qué diseño sufre?
+Lohr (2022, §5.2.2) lo dice en términos de ANOVA: en el estratificado importa la varianza dentro de los estratos; en el conglomerado, la varianza entre conglomerados. Preguntar antes de seguir: si los grupos fueran muy distintos entre sí, ¿qué diseño sufre?
 
 ## Una etapa: se sortean conglomerados y se censan por dentro
 
@@ -87,10 +108,10 @@ La población está dividida en \(N\) **conglomerados** o unidades primarias de 
 En este capítulo \(N\) y \(n\) cuentan **conglomerados**. En los capítulos 2 a 4 contaban unidades.
 :::
 
-<small>Fuente: cap. 5, módulo 1 (definición); Lohr 3.ª ed., §5.1, usa la misma convención.</small>
+<small>Fuente: cap. 5, módulo 1 (definición); Lohr (2022, §5.1) usa la misma convención.</small>
 
 ???
-El azar actúa solo en el primer paso: un conglomerado elegido entra completo y uno no elegido queda fuera. Lohr llama \(M_0\) a lo que el material llama \(K\), y Gutiérrez escribe \(N_I\) para el número de conglomerados.
+El azar actúa solo en el primer paso: un conglomerado elegido entra completo y uno no elegido queda fuera. Lohr llama \(M_0\) a lo que el material llama \(K\). Gutiérrez (2016, §6.1) separa las dos cuentas con otro símbolo: \(N_I\) para los conglomerados y \(N\) para el total de unidades.
 
 ## Se conglomera porque llegar a los grupos es caro, o porque no hay lista de unidades
 
@@ -102,7 +123,7 @@ Entrevistar 400 hogares dispersos por el país exige **400 desplazamientos**; 40
 - **La otra razón:** a veces solo existe la lista de los grupos, no la de las unidades
 - **El precio:** cada entrevista informa menos, porque los vecinos se parecen. Hoy lo medimos
 
-<small>Fuente: cap. 5, módulo 1, y la retroalimentación de la pregunta 1 (módulo 11); Lohr 3.ª ed., introducción del cap. 5 («Why use cluster samples?») y §5.2.</small>
+<small>Fuente: cap. 5, módulo 1, y la retroalimentación de la pregunta 1 (módulo 11); Lohr (2022, cap. 5, introducción; §5.2).</small>
 
 ???
 Lohr abre su capítulo 5 con las dos razones: construir la lista de unidades puede ser imposible o carísimo, y la población puede estar dispersa o venir en grupos naturales. En §5.2: el diseño de una etapa se usa cuando muestrear las unidades cuesta poco frente a llegar al conglomerado; su ejemplo es el aula, donde repartir el cuestionario a todos casi no cuesta más. Las cifras de los hogares son una ilustración del material, no un dato de ninguna encuesta.
@@ -128,58 +149,66 @@ round(c(MSW = MSW, S2 = var(agpop$acres92),
 
 |||
 
-- **De dónde sale:** Censo Agrícola de EE. UU.; `acres92` es la superficie en granjas en 1992 (Lohr, ej. 2.6)
+- **De dónde sale:** Censo Agrícola de EE. UU.; `acres92` es la superficie agrícola en 1992: los acres dedicados a fincas
 - <mark>Dato</mark> de 3 a 254 condados por estado; \(R_a^2 = 0{,}475\)
 - <kbd>Lectura</kbd> los condados de un mismo estado se parecen, y casi la mitad de la estructura vive *entre* estados
 
-<small>Fuente: cap. 5, módulo 1; agpop.csv; Lohr 3.ª ed., ej. 2.6.</small>
+<small>Fuente: cap. 5, módulo 1; agpop.csv; Lohr (2022, ejemplo 2.6).</small>
 
 ???
 Es la población del curso desde el capítulo 2, reagrupada: un estado es un conglomerado natural. \(R_a^2\) se define en el módulo 4; aquí basta adelantar que cerca de 0 conglomerar sale casi gratis y cerca de 1 sale carísimo. El bloque completo, con los `library()`, está en el módulo 1.
 
-## Con ~370 condados en promedio, seis estados enteros dan 30 veces más varianza {columnas=3:2}
+## Seis estados enteros dispersan la estimación mucho más que los condados sueltos {.plena}
 
-![Media estimada de acres92 en 10 000 réplicas de cada diseño: primero el MAS, después los 6 estados enteros](recursos/cap5/histogramas_m1.json){alto=380}
+![Media estimada de acres92 en 10 000 réplicas de cada diseño: primero el MAS, después los 6 estados enteros](recursos/cap5/histogramas_m1.json){alto=430}
 
-|||
+<mark>Dato</mark> error estándar **5,5 veces** mayor. <kbd>Lectura</kbd> los dos se centran casi en la media verdadera.
 
-- <mark>Dato</mark> deff ≈ 30,4: ee **5,5 veces** mayor; las ~370 observaciones valen lo que **unas 12** de un MAS
-- <kbd>Lectura</kbd> los dos se centran casi en la media verdadera: el conglomerado **dispersa** y apenas sesga
+<small>Fuente: cap. 5, módulo 1 (simulador «Seis estados enteros contra 369 condados sueltos»); 10 000 réplicas, semilla 2026.</small>
 
-::: revelar
+???
+Dos pasos: primero el histograma del MAS, angosto; después el de los 6 estados, que se desparrama. Es el mismo histograma del simulador del módulo 1, redibujado desde sus datos. 30,4 es la razón de varianzas de las réplicas; su raíz, 5,5, es la razón de errores estándar; y 371/30,4 ≈ 12. Los ~370 son un promedio: el diseño por estados observa de 95 a 797 condados según la réplica (cap5_datos.json). El estimador de los 6 estados es la razón (acres observados entre condados observados): sesga alrededor de un 1 %, unas 0,03 ee (cálculo de la auditoría). El eje está en miles de acres: 200 son doscientos mil. El material concluye que por eso ninguna encuesta seria usa una sola etapa con conglomerados grandes: se combinan etapas (módulo 6), estratos (módulo 9) y submuestreo. Si hay tiempo, abrir el simulador del módulo 1 y aislar cada diseño con el deslizador.
+
+**Transición:** volver a las apuestas del principio. Si 5,5 parece mucho, la cifra siguiente lo dice en condados.
+
+## condados sueltos informan lo mismo que los ~370 de seis estados enteros {.dato cifra="≈ 12"}
+
+\(\text{deff} \approx 30{,}4\), y \(371/30{,}4 \approx 12\).
+
 ::: warn Opinión del material
 Es el peor caso del material: conglomerados geográficos grandes y una variable muy territorial.
 :::
-:::
 
-<small>Fuente: cap. 5, módulo 1 (simulador «Seis estados enteros contra 369 condados sueltos»); precálculo genera_cap5.R, semilla 2026, 10 000 réplicas (histogramas de cap5_datos.json, redibujados).</small>
+<small>Fuente: cap. 5, módulo 1 (simulador «Seis estados enteros contra 369 condados sueltos»); precálculo genera_cap5.R.</small>
 
 ???
-Dos pasos: primero el histograma del MAS, angosto; después el de los 6 estados, que se desparrama. Es el mismo histograma del simulador del módulo 1, redibujado desde sus datos. 30,4 es la razón de varianzas de las réplicas; su raíz, 5,5, es la razón de errores estándar; y 371/30,4 ≈ 12. Los ~370 son un promedio: el diseño por estados observa de 95 a 797 condados según la réplica (cap5_datos.json). El estimador de los 6 estados es la razón (acres observados entre condados observados): sesga alrededor de un 1 %, unas 0,03 ee (cálculo de la auditoría); el material lo llama insesgado. El eje de la foto usa coma de miles (200,000 son doscientos mil acres): es el formato del simulador del material. El material concluye que por eso ninguna encuesta seria usa una sola etapa con conglomerados grandes: se combinan etapas (módulo 6), estratos (módulo 9) y submuestreo. Si hay tiempo, abrir el simulador del módulo 1 y aislar cada diseño con el deslizador.
+Es la respuesta corta a la pregunta del principio: no da igual. Dejar la cifra unos segundos en pantalla. Falta explicar de dónde sale un castigo de ese tamaño: lo hace el módulo 4.
+
+**Transición:** si sale tan caro, ¿por qué no se eligen mejor los conglomerados?
 
 ## El conglomerado no se elige: se hereda {.idea etiqueta="Idea clave · lectura del material"}
 
 Los estratos se diseñan; los conglomerados los impone el mundo —manzanas, escuelas, hospitales, nidadas— y suelen ser homogéneos justo en el sentido que perjudica.
 
 ???
-La regla del capítulo 4 se invierte entera: el estratificado quería estratos distintos entre sí; el conglomerado querría que cada conglomerado fuera una miniatura de la población. Lohr §5.2.2 da la misma razón: los elementos de un conglomerado comparten entorno (pozos de una misma zona, vecinos de un mismo barrio).
+La regla del capítulo 4 se invierte entera: el estratificado quería estratos distintos entre sí; el conglomerado querría que cada conglomerado fuera una miniatura de la población. Lohr (2022, §5.2.2) da la misma razón: los elementos de un conglomerado comparten entorno (pozos de una misma zona, vecinos de un mismo barrio).
 
 ## Estratos frente a conglomerados: ¿cuál es la diferencia de fondo? {.pregunta}
 
-El capítulo 4 quería estratos bien distintos; este sufre cuando los conglomerados son homogéneos por dentro. ¿Cuál es la formulación correcta de esa inversión?
+¿Cuál es la formulación correcta?
 
 - Los estratos siempre reducen la varianza y los conglomerados siempre la aumentan
-- En estratos el azar corre dentro de los grupos; en conglomerados corre entre ellos, y la diferencia entre grupos se vuelve varianza
-- Es una convención de notación: matemáticamente son el mismo diseño
+- En estratos el azar corre dentro de los grupos; en conglomerados, entre ellos, y la diferencia entre grupos se vuelve varianza
+- Es una convención de notación: son el mismo diseño
 
 ::: respuesta
-La segunda. La primera falla por «siempre»: si los grupos no se parecen por dentro más que al azar, el conglomerado empata con el MAS. La tercera la desmienten las muestras posibles: el estratificado trae siempre unidades de todos los grupos; el conglomerado deja fuera grupos enteros.
+La segunda. La primera falla por «siempre»: con grupos que no se parecen por dentro, el conglomerado empata con el MAS. La tercera, por las muestras posibles: el conglomerado deja fuera grupos enteros.
 :::
 
 <small>Fuente: cap. 5, módulo 11, pregunta 1 de la autoevaluación (tres de sus cuatro opciones, sin letras: el material las baraja).</small>
 
 ???
-Pedir que la escriban antes de revelar. La retroalimentación del material para la tercera opción habla de «π condicionales en cero»; no es exacto: las π de primer orden son positivas en los dos diseños (n/N en el conglomerado); cambian las muestras posibles y las \(\pi_{kl}\). La cuarta opción del material («estratos para poblaciones grandes, conglomerados para pequeñas») se puede decir en voz alta: el criterio es el costo y el marco, no el tamaño.
+Pedir que la escriban antes de revelar. El enunciado del material recuerda la inversión: el capítulo 4 quería estratos bien distintos entre sí, y este sufre cuando los conglomerados son homogéneos por dentro. La retroalimentación del material para la tercera opción habla de «π condicionales en cero»; no es exacto: las π de primer orden son positivas en los dos diseños (n/N en el conglomerado); cambian las muestras posibles y las \(\pi_{kl}\). La cuarta opción del material («estratos para poblaciones grandes, conglomerados para pequeñas») se puede decir en voz alta: el criterio es el costo y el marco, no el tamaño.
 
 # La notación de dos niveles {seccion=modulo-2}
 
@@ -197,12 +226,12 @@ El material dice que la mitad de los errores con conglomerados son de notación 
 4. **El estudiante** — su probabilidad es el producto de las dos
 :::
 
-**De dónde sale:** Lohr 3.ª ed., ej. 5.7. Los datos son **ficticios**, con resúmenes parecidos a los de estudios educativos reales (Lohr). Es el laboratorio de dos etapas del capítulo.
+**De dónde sale:** Lohr (2022, ejemplo 5.7). Los datos son **ficticios**, con resúmenes parecidos a los de estudios educativos reales (Lohr). Es el laboratorio de dos etapas del capítulo.
 
-<small>Fuente: cap. 5, módulo 2 (diagrama «El diseño de schools»); schools.csv; Lohr 3.ª ed., ej. 5.7.</small>
+<small>Fuente: cap. 5, módulo 2 (diagrama «El diseño de schools»); schools.csv; Lohr (2022, ejemplo 5.7).</small>
 
 ???
-Que los datos son ficticios lo dice Lohr al presentarlos (ej. 5.7); el capítulo no lo menciona.
+Que los datos son ficticios lo dice Lohr al presentarlos (2022, ejemplo 5.7); el capítulo no lo menciona.
 
 ## Dos niveles de unidades, dos familias de símbolos
 
@@ -218,7 +247,7 @@ Que los datos son ficticios lo dice Lohr al presentarlos (ej. 5.7); el capítulo
 Antes de usar una fórmula: ¿esta letra cuenta **grupos** o **unidades**?
 :::
 
-<small>Fuente: cap. 5, módulo 2; Lohr 3.ª ed., §5.1 (tablas 5.1 y 5.2).</small>
+<small>Fuente: cap. 5, módulo 2; Lohr (2022, §5.1; tablas 5.1 y 5.2).</small>
 
 ???
 Que \(K\) no se conoce lo dice el módulo 6: solo se conocen los \(M_i\) de las escuelas sorteadas. Para estimar totales no hace falta; para la media, sí. Lohr lo llama \(M_0\).
@@ -229,7 +258,7 @@ $$\pi_k = \underbrace{\frac{n}{N}}_{\text{sale su conglomerado}} \times \underbr
 
 El estimador es el de Horvitz–Thompson del capítulo 2, \(\hat{t}_\pi = \sum_{k \in s} y_k/\pi_k\). Con una etapa, \(m_i = M_i\) y el segundo factor vale 1.
 
-<small>Fuente: cap. 5, módulo 2; Lohr 3.ª ed., ec. (5.22).</small>
+<small>Fuente: cap. 5, módulo 2; Lohr (2022, ec. 5.22).</small>
 
 ???
 Es la novedad estructural del capítulo: por primera vez en el curso, π es un producto de etapas. En el capítulo 7 las encuestas reales apilarán tres o cuatro factores.
@@ -275,11 +304,11 @@ Recortado del bloque del módulo 2 (sin los comentarios ni el conteo de escuelas
 
 # Una etapa, igual tamaño {seccion=modulo-3}
 
-> Si el azar sorteó suites, la unidad de muestreo es la suite: se trabaja con sus totales.
+> Veinte notas de cinco suites: ¿son veinte datos o cinco?
 
 ## gpa: 5 suites de 4 estudiantes, sorteadas entre 100
 
-- **De dónde sale:** Lohr 3.ª ed., ej. 5.2. Un estudiante quiere el promedio académico (GPA) de su residencia, que tiene 100 suites de cuatro; sortea 5 y pregunta a todos sus ocupantes
+- **De dónde sale:** Lohr (2022, ejemplo 5.2). Un estudiante quiere el promedio académico (GPA) de su residencia, que tiene 100 suites de cuatro; sortea 5 y pregunta a todos sus ocupantes
 - **Qué ilustra:** el caso más limpio, con conglomerados iguales y censados por dentro
 
 | Suite | 1 | 2 | 3 | 4 | 5 |
@@ -288,7 +317,7 @@ Recortado del bloque del módulo 2 (sin los comentarios ni el conteo de escuelas
 
 <mark>Dato</mark> los cinco totales. <kbd>Lectura</kbd> son todo lo que necesita el estimador.
 
-<small>Fuente: cap. 5, módulo 3; gpa.csv; Lohr 3.ª ed., ej. 5.2 (los mismos totales).</small>
+<small>Fuente: cap. 5, módulo 3; gpa.csv; Lohr (2022, §5.2.1; ejemplo 5.2), con los mismos totales.</small>
 
 ???
 Lohr lo subraya al cerrar el ejemplo: de la tabla solo se usa la fila de totales; las notas individuales cuentan solo por su aporte al total de su suite.
@@ -299,7 +328,7 @@ $$\hat{\bar{y}} = \frac{\sum_{i \in s} t_i}{nM}, \qquad \widehat{V}(\hat{\bar{y}
 
 \(s_t^2\) es la varianza muestral de los cinco totales. Toda la varianza se juzga **entre** conglomerados: dentro se censa, así que dentro no hay azar.
 
-<small>Fuente: cap. 5, módulo 3; Lohr 3.ª ed., ecs. (5.4) a (5.6).</small>
+<small>Fuente: cap. 5, módulo 3; Lohr (2022, ecs. 5.4 a 5.6).</small>
 
 ???
 \(s_t^2\) es la varianza muestral de los cinco totales. Lohr añade un detalle que el material no trata: el intervalo usa una \(t\) con \(n - 1 = 4\) grados de libertad, porque la muestra son 5 suites, no 20 estudiantes; con eso le sale [2,37; 3,28].
@@ -321,12 +350,12 @@ round(c(media = ybar_cl, ee = sqrt(V_cl)), 4)
 - <mark>Dato</mark> media **2,826** y ee **0,1637**
 - <mark>Dato</mark> son las cifras que publica Lohr: 2,826 y 0,164
 
-<small>Fuente: cap. 5, módulo 3 (bloque «El estimador de suites a mano»); Lohr 3.ª ed., ej. 5.2.</small>
+<small>Fuente: cap. 5, módulo 3 (bloque «El estimador de suites a mano»); Lohr (2022, ejemplo 5.2).</small>
 
 ???
 El material trae el mismo cálculo en Python con pandas (pestaña Python del módulo 3). Recortado: se quitó la impresión de los totales, que ya están en la diapositiva anterior.
 
-## El error real es un 46 % mayor que el que declara el MAS imaginario {columnas=3:2}
+## El error real es un 46 % mayor que el que declara el MAS imaginario {columnas=3:2}
 
 ```r survey y el espejismo del MAS imaginario {resaltar=6,8}
 gpa$fpc <- 100
@@ -373,11 +402,11 @@ La cuarta opción del material («porque las unidades individuales no se observa
 
 # La correlación intraclase {seccion=modulo-4}
 
-> El módulo 3 midió el castigo; este explica su tamaño con un solo número.
+> El castigo fue de 1,46 en las suites y de 5,5 en los estados. ¿Qué número explica la diferencia?
 
 ## Paso 1: la ICC compara la varianza de dentro con la total
 
-::: definicion La ICC estimada por ANOVA (la \(R_a^2\) de Lohr)
+::: definicion La ICC, estimada con la \(R_a^2\) de Lohr
 $$\rho \;\approx\; R_a^2 = 1 - \frac{\text{MSW}}{S^2}, \qquad \text{MSW} = \frac{\text{SSW}}{K - N}$$
 :::
 
@@ -385,10 +414,10 @@ $$\rho \;\approx\; R_a^2 = 1 - \frac{\text{MSW}}{S^2}, \qquad \text{MSW} = \frac
 - Si no se parecen más que dos unidades al azar, \(\text{MSW} \approx S^2\) y \(R_a^2 \to 0\)
 - Puede ser negativa en grupos armados adrede para ser diversos, como el sistemático del capítulo 2
 
-<small>Fuente: cap. 5, módulo 4 (paso 1); Lohr 3.ª ed., ec. (5.13) y §5.2.2.</small>
+<small>Fuente: cap. 5, módulo 4 (paso 1); Lohr (2022, §5.2.2; ec. 5.13).</small>
 
 ???
-\(S^2\) es la varianza de todas las unidades sin mirar los grupos; SSW es la suma de cuadrados dentro del capítulo 4, módulo 7. Con una muestra se calcula sobre los \(n\) conglomerados observados. Lohr §5.2.2 confirma lo de la ICC negativa: rara en conglomerados naturales, posible en sistemáticos o artificiales.
+\(S^2\) es la varianza de todas las unidades sin mirar los grupos; SSW es la suma de cuadrados dentro, la del capítulo 4, módulo 7. La \(R_a^2\) es una medida de homogeneidad que en muchas poblaciones queda cerca de la ICC; por eso aquí hace de estimación de \(\rho\). Con una muestra se calcula sobre los \(n\) conglomerados observados, y hereda el sesgo de la varianza muestral como estimador de \(S^2\) (Lohr, 2022, ejemplo 5.4). Lohr (2022, §5.2.2) confirma lo de la ICC negativa: rara en conglomerados naturales, posible en sistemáticos o artificiales.
 
 ## Pasos 2 y 3: la ICC se traduce en costo y en observaciones
 
@@ -400,14 +429,14 @@ El «1» es el MAS. Cada unidad tiene \(\bar{M} - 1\) compañeros de grupo, y ca
 Aulas de 25 con \(\rho = 0{,}05\): deff = 2,2, y 1 000 estudiantes informan como unos 450.
 :::
 
-<small>Fuente: cap. 5, módulo 4 (pasos 2 y 3); Lohr 3.ª ed., ec. (5.12): la aproximación vale cuando N es grande.</small>
+<small>Fuente: cap. 5, módulo 4 (pasos 2 y 3); Lohr (2022, ec. 5.12), para conglomerados iguales y N grande.</small>
 
 ???
-1 + 24 × 0,05 = 2,2 y 1 000/2,2 ≈ 455. El material atribuye la fórmula a Kish (*Survey Sampling*, §5.4); esa sección no se pudo contrastar [SIN VERIFICAR], pero Lohr 3.ª la deriva en la ec. (5.12), que es lo que se cita aquí. \(n_{\text{ef}}\) se escribe con «unidades observadas» porque en este capítulo \(n\) cuenta conglomerados.
+1 + 24 × 0,05 = 2,2 y 1 000/2,2 ≈ 455. Con conglomerados de igual tamaño y \(N\) grande es la aproximación a la que llega Lohr (2022, ec. 5.12); con tamaños distintos, \(\bar{M}\) hace las veces de \(M\). El nombre de *efecto de diseño* se lo puso Kish (1965, citado en Lohr, 2022, p. 286). \(n_{\text{ef}}\) se escribe con «unidades observadas» porque en este capítulo \(n\) cuenta conglomerados.
 
 ## ¿Cuánto vale el deff en aulas de 25 con ρ ≈ 0,04? {.pregunta}
 
-Con aulas de \(\bar{M} = 25\) estudiantes y \(\rho \approx 0{,}04\), ¿cuánto vale el deff de Kish? Dos decimales.
+Con aulas de \(\bar{M} = 25\) estudiantes y \(\rho \approx 0{,}04\), ¿cuánto vale el deff aproximado? Dos decimales.
 
 ::: respuesta 1,96
 \(1 + (25 - 1)(0{,}04) = 1{,}96\). La diapositiva siguiente lo calcula con las aulas de algebra (\(\bar{M} = 24{,}92\), \(\rho = 0{,}0396\)): 1,95. La autoevaluación acepta las dos.
@@ -437,10 +466,10 @@ round(c(K = K, icc = icc, Mbar = Mbar,
 
 |||
 
-- **De dónde sale:** Lohr 3.ª ed., ej. 5.6: MAS de 12 de las 187 clases de álgebra de una ciudad, con una prueba sobre funciones. Datos **hipotéticos** (Lohr)
-- <mark>Dato</mark> \(R_a^2 = 0{,}0396\) y \(\bar{M} = 24{,}92\): deff de Kish **1,95**
+- **De dónde sale:** Lohr (2022, ejemplo 5.6): MAS de 12 de las 187 clases de álgebra de una ciudad, con una prueba sobre funciones. Datos **hipotéticos** (Lohr)
+- <mark>Dato</mark> \(R_a^2 = 0{,}0396\) y \(\bar{M} = 24{,}92\): deff aproximado, **1,95**
 
-<small>Fuente: cap. 5, módulo 4 (bloque «La ICC de algebra por ANOVA»); algebra.csv; Lohr 3.ª ed., ej. 5.6.</small>
+<small>Fuente: cap. 5, módulo 4 (bloque «La ICC de algebra por ANOVA»); algebra.csv; Lohr (2022, ejemplo 5.6).</small>
 
 ???
 Las dos líneas largas del bloque se partieron en dos para que quepan; el código es el del material. Que los datos son hipotéticos lo dice Lohr al presentarlos. Lohr no calcula la ICC de algebra: esa cuenta es del material.
@@ -454,7 +483,7 @@ Las dos líneas largas del bloque se partieron en dos para que quepan; el códig
 <small>Fuente: cap. 5, módulos 3 y 4; precálculo cap5_datos.json (ρ de gpa 0,301 y de algebra 0,0396).</small>
 
 ???
-Dos pasos: la recta de gpa y la de algebra. El módulo 3 compara con los datos (1,46 y 1,50 en error estándar) y explica la distancia: ρ se estimó con la varianza de los estudiantes de la muestra, que con pocos conglomerados se queda corta. Con el estimador de Lohr (ej. 5.4), en gpa \(\hat{\rho} = 0{,}337\), y la fórmula y el dato coinciden: 2,01 y 2,02. En algebra, Kish pasa de 1,95 a 2,02 (módulo 4); lo que falta hasta 2,245 son los tamaños desiguales y el ruido de 12 aulas.
+Dos pasos: la recta de gpa y la de algebra. El módulo 3 compara con los datos (1,46 y 1,50 en error estándar) y explica la distancia: ρ se estimó con la varianza de los estudiantes de la muestra, que está sesgada como estimador de \(S^2\) (Lohr, 2022, ejemplo 5.4): en las suites se queda corta. Con el estimador que propone Lohr, en gpa \(\hat{\rho} = 0{,}337\) y la fórmula da un deff de 2,01, frente al 2,02 que mide el propio Lohr con esa corrección: casi coinciden. Ese 2,02 es un deff, no un factor de error estándar, y no es el cuadrado de 1,46. En algebra, la fórmula pasa de 1,95 a 2,02 (módulo 4); lo que falta hasta 2,245 son los tamaños desiguales y el ruido de 12 aulas.
 
 ## Con el diseño declarado, survey mide un deff de 2,25 {columnas=3:2}
 
@@ -472,12 +501,12 @@ svymean(~score, dis_alg, deff = TRUE)
 
 - <mark>Dato</mark> media 62,57 y ee 1,49, como en Lohr; deff **2,245**
 - <mark>Dato</mark> los 299 estudiantes rinden como **entre 133 y 153** de un MAS (299/2,245 y 299/1,948)
-- <kbd>Lectura</kbd> 1,95 frente a 2,25: aulas de 17 a 34 estudiantes, solo 12 aulas, y una ρ estimada con la varianza muestral, que con pocos grupos se queda corta
+- <kbd>Lectura</kbd> 1,95 frente a 2,25: aulas de 17 a 34 estudiantes, solo 12 aulas, y una ρ estimada con la varianza muestral, que está sesgada
 
-<small>Fuente: cap. 5, módulo 4 (bloque «algebra con survey y su deff»); Lohr 3.ª ed., ej. 5.6.</small>
+<small>Fuente: cap. 5, módulo 4 (bloque «algebra con survey y su deff»); Lohr (2022, ejemplo 5.6).</small>
 
 ???
-`deff = TRUE` compara contra un MAS sin reemplazo del mismo tamaño en la misma población: los dos lados llevan su fpc. El material lo comprueba a mano en el mismo bloque (ee del MAS 0,9955). La fórmula de Kish supone conglomerados iguales, y estos no lo son. Con el \(\hat{S}^2\) de Lohr en lugar de la varianza muestral, \(R_a^2 = 0{,}0427\) y Kish da 2,02 (lo dice el módulo 4).
+`deff = TRUE` compara contra un MAS sin reemplazo del mismo tamaño en la misma población: los dos lados llevan su fpc. El material lo comprueba a mano en el mismo bloque (ee del MAS 0,9955). La aproximación supone conglomerados iguales, y estos no lo son. Con el \(\hat{S}^2\) de Lohr en lugar de la varianza muestral, \(R_a^2 = 0{,}0427\) y la fórmula da 2,02 (lo dice el módulo 4).
 
 # Tamaños desiguales {seccion=modulo-5}
 
@@ -485,16 +514,16 @@ svymean(~score, dis_alg, deff = TRUE)
 
 ## coots: 184 nidadas de 5 a 13 huevos, y 2 medidos en cada una
 
-- **De dónde sale:** Arnold (1991), tamaño y volumen de huevos de focha americana en Minnedosa, Manitoba (Canadá); Lohr 3.ª ed., ej. 5.8
+- **De dónde sale:** un estudio del tamaño de los huevos de focha americana en Minnedosa, Manitoba (Canadá)
 - **Qué ilustra:** conglomerados de tamaño desigual, \(M_i\) de 5 a 13
 - Hay dos poblaciones posibles, la de los **huevos** y la de las **nidadas**, y cada una tiene su media
 
 <mark>Dato</mark> 184 nidadas, 368 huevos medidos.
 
-<small>Fuente: cap. 5, módulo 5; coots.csv; Lohr 3.ª ed., ej. 5.8.</small>
+<small>Fuente: cap. 5, módulo 5; coots.csv; Lohr (2022, ejemplo 5.8); Arnold (1991, citado en Lohr, 2022, p. 190).</small>
 
 ???
-Lohr presenta este ejemplo en §5.3 (dos etapas), porque de cada nidada solo se midieron 2 huevos; en la 1.ª edición (Duxbury, 1999) era el ej. 5.6. Los tamaños desiguales como tales están en §5.2.3.
+Lohr presenta este ejemplo en §5.3 (dos etapas), porque de cada nidada solo se midieron 2 huevos. Los tamaños desiguales como tales están en §5.2.3.
 
 ## Cada nidada pesa lo que pesa en la población de huevos
 
@@ -502,10 +531,10 @@ $$\hat{\bar{y}}_r = \frac{\sum_{i \in s} \hat{t}_i}{\sum_{i \in s} M_i}, \qquad 
 
 De cada nidada se miden 2 huevos, así que su total se estima: \(\hat{t}_i = M_i \bar{y}_i\). Es el estimador de razón del capítulo 3 con \(x_i = M_i\), con denominador aleatorio. La varianza usa los residuos \(e_i\), sin fpc ni término de la segunda etapa: el número de nidadas no se conoce y es grande.
 
-<small>Fuente: cap. 5, módulo 5; Lohr 3.ª ed., ecs. (5.30) y (5.33), y ej. 5.8.</small>
+<small>Fuente: cap. 5, módulo 5; Lohr (2022, ecs. 5.30 y 5.33; ejemplo 5.8).</small>
 
 ???
-Lohr §5.2.3 explica por qué la razón suele ganarle al estimador insesgado cuando los \(M_i\) varían: su varianza depende de cuánto varían las medias por unidad, no de cuánto varían los totales. El caso extremo es el ejemplo 5.9 de Lohr, el «perrito de seis patas».
+Lohr (2022, §5.2.3) explica por qué la razón suele ganarle al estimador insesgado cuando los \(M_i\) varían: su varianza depende de cuánto varían las medias por unidad, no de cuánto varían los totales. El caso extremo es el ejemplo 5.9 de Lohr, el «perrito de seis patas».
 
 ## La media ingenua no estima peor el mismo número: estima otro {columnas=3:2}
 
@@ -529,45 +558,47 @@ round(c(media_por_huevo_medido = mean(coots$volume)), 4)
 
 |||
 
-- <mark>Dato</mark> razón **2,49** (ee 0,061), como en Lohr; ingenua **2,33**: la razón es un 6,7 % mayor
+- <mark>Dato</mark> razón **2,49** (ee 0,061), como en Lohr; ingenua **2,33**: la razón es un 6,7 % mayor
 - <kbd>Lectura</kbd> el volumen crece con la nidada, y la ingenua subrepresenta a las grandes
 - <kbd>Lectura</kbd> la razón responde por el **huevo típico**; la ingenua, por el de la **nidada típica**
 
-<small>Fuente: cap. 5, módulo 5 (bloque «La razón de coots a mano»); Lohr 3.ª ed., ej. 5.8.</small>
+<small>Fuente: cap. 5, módulo 5 (bloque «La razón de coots a mano»); Lohr (2022, ejemplo 5.8).</small>
 
 ???
-`csize/2` es el peso relativo: cada huevo medido habla por la mitad de su nidada. El material deja una nota de auditoría: la nidada 88 trae `csize` distinto en sus dos huevos (9 y 11), y el material pondera cada huevo con el suyo. Es convención del material: Lohr suma los pesos como si los dos huevos fueran de una nidada de 9 y después usa el otro tamaño para \(\bar{M}\). La diferencia relativa es de 8 × 10⁻⁵, invisible a dos decimales. Con `survey` (`id = ~clutch, weights = ~w`) sale lo mismo.
+`csize/2` es el peso relativo: cada huevo medido habla por la mitad de su nidada. El material deja una nota de auditoría: la nidada 88 trae `csize` distinto en sus dos huevos (9 y 11), y el material pondera cada huevo con el suyo. Es convención del material. Las cifras que imprime Lohr en el ejemplo 5.8 (2022, pp. 190–191) salen de dar tamaño 9 a los dos huevos al sumar los pesos y de contar la nidada como de 10, la media de 9 y 11, al calcular \(\bar{M}\); el libro no comenta la inconsistencia, y tampoco se decide cuando vuelve sobre los datos en el ejemplo 9.8. La diferencia relativa es de 8 × 10⁻⁵, invisible a dos decimales. Con `survey` (`id = ~clutch, weights = ~w`) sale lo mismo.
 
 ## Sobre las nidadas de coots, ¿qué es cierto? {.pregunta}
 
 Razón 2,49; media ingenua 2,33. Marca todo lo que sea cierto:
 
-1. La razón estima el volumen del huevo típico; la ingenua, el del huevo de la nidada típica
-2. La brecha entre las dos no se cierra al aumentar el número de nidadas
-3. Con más nidadas, la media ingenua converge a la razón
-4. Si el volumen no dependiera del tamaño de la nidada, las dos casi coincidirían
+1. La razón responde por el huevo típico; la ingenua, por el de la nidada típica
+2. La brecha entre las dos no se cierra con más nidadas
+3. Con más nidadas, la ingenua converge a la razón
+4. Si el volumen no dependiera del tamaño de la nidada, casi coincidirían
 
 ::: respuesta 1, 2 y 4
-La 3 es falsa: un parámetro equivocado no se arregla con más datos. La 4 la comprobarás en el ejercicio guiado 2, con la **longitud** del huevo, que apenas depende de la nidada.
+La 3 es falsa: un parámetro equivocado no se arregla con más datos. La 4 se comprueba en el ejercicio guiado 2, con la **longitud** del huevo.
 :::
 
 <small>Fuente: cap. 5, módulo 11, pregunta 5 de la autoevaluación (allí las opciones salen barajadas).</small>
 
 ???
-La 2 es lo que muestra el simulador del módulo 5: la brecha no se cierra al crecer \(n\). Es el «\(n\) grande no salva» del capítulo 1, en versión conglomerados.
+La longitud apenas depende del tamaño de la nidada: por eso sirve para comprobar la 4. La 2 es lo que muestra el simulador del módulo 5: la brecha no se cierra al crecer \(n\). Es el «\(n\) grande no salva» del capítulo 1, en versión conglomerados.
 
 # Cierre de la sesión 1 {seccion=modulo-11}
 
-## Lo que te llevas hoy {.cierre}
+> ¿Da igual medir seis estados enteros que 369 condados sueltos? Ya hay con qué responder.
 
+## Lo que te llevas hoy: no da igual, y el precio tiene fórmula {.cierre}
+
+- **¿Seis estados o condados sueltos?** No da igual: los ~370 valen como 12. Se paga cuando llegar a los grupos es caro o no hay otra lista
 - El conglomerado es la unidad de muestreo: se estima con sus **totales**, y la varianza vive **entre** grupos
-- \(N\) y \(n\) cuentan grupos, y \(\pi\) es un **producto** de etapas
 - Ignorar los conglomerados **estrecha** el intervalo: publica una precisión que no existe
-- La ICC y \(\bar{M}\) fijan el precio: \(\text{deff} \approx 1 + (\bar{M} - 1)\rho\)
+- El precio lo fijan la ICC y \(\bar{M}\): \(\text{deff} \approx 1 + (\bar{M} - 1)\rho\)
 - Con tamaños desiguales, la razón responde por el **huevo típico**; la media ingenua, por otra pregunta
 
 ???
-Retomar el gancho: los 6 estados enteros eran el peor caso. La sesión 2 muestra cómo se doma ese número: dos etapas, cuántos conglomerados y estratos.
+Volver a la votación y a las apuestas del principio: los 6 estados enteros eran el peor caso. Recordar también que \(N\) y \(n\) cuentan grupos y que \(\pi\) es un producto de etapas. La sesión 2 muestra cómo se doma ese número: dos etapas, cuántos conglomerados y estratos.
 
 ## Para la semana 11
 
@@ -581,4 +612,4 @@ Retomar el gancho: los 6 estados enteros eran el peor caso. La sesión 2 muestra
 <small>Fuente: cap. 5, módulo 11 (autoevaluación y ejercicios guiados).</small>
 
 ???
-Aviso para el docente sobre el ejercicio 1: construye los intervalos con ±1,96 ([59,65; 65,49]). Lohr (ej. 5.6) usa una \(t\) con 11 grados de libertad (2,20) y obtiene [59,29; 65,85]. La razón de anchos que pide el ejercicio, 1,50, no cambia: el multiplicador se cancela.
+Aviso para el docente sobre el ejercicio 1: construye los intervalos con ±1,96 ([59,65; 65,49]). Lohr (2022, ejemplo 5.6) usa una \(t\) con 11 grados de libertad (2,20) y obtiene [59,29; 65,85]. La razón de anchos que pide el ejercicio, 1,50, no cambia: el multiplicador se cancela.

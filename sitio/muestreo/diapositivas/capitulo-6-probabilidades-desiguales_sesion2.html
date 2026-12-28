@@ -127,7 +127,7 @@
         :root[data-tema="ucompensar"] .idea .etq-idea,
         :root[data-tema="ucompensar"] .ra-caja .etq { color: rgba(var(--primary-rgb), 0.85); }
         :root[data-tema="ucompensar"] .pie { color: #566B7F; }
-        :root[data-tema="ucompensar"] .cierre .pie { color: rgba(255, 255, 255, 0.62); }
+        :root[data-tema="ucompensar"] .cierre .pie, :root[data-tema="ucompensar"] .gancho .pie { color: rgba(255, 255, 255, 0.62); }
         :root[data-tema="ucompensar"] .item-seccion.hecha { color: rgba(255, 255, 255, 0.6); }
         :root[data-tema="ucompensar"] .item-seccion.actual,
         :root[data-tema="ucompensar"] #indice .item-seccion.actual,
@@ -140,7 +140,10 @@
         :root[data-tema="ucompensar"] .codigo.con-foco .linea.foco { background: rgba(var(--secondary-rgb), 0.10); }
         :root[data-tema="ucompensar"] .diapo.idea { background: linear-gradient(135deg, rgba(105, 30, 122, 0.06), rgba(244, 98, 1, 0.08)), #fff; }
         :root[data-tema="ucompensar"] .portada h1,
-        :root[data-tema="ucompensar"] .principal h2 { font-weight: 700; }
+        :root[data-tema="ucompensar"] .principal h2,
+        :root[data-tema="ucompensar"] .idea h2,
+        :root[data-tema="ucompensar"] .gancho h2 { font-weight: 700; }
+        :root[data-tema="ucompensar"] .dato .cifra, :root[data-tema="ucompensar"] .numero-grande { font-weight: 900; }
         :root[data-tema="ucompensar"] .cierre .cuerpo h3 { color: var(--gold); }
         :root[data-tema="ucompensar"] .caja.warn { border-color: #B84A00; background: #FFF7ED; }
         :root[data-tema="ucompensar"] .caja.warn .caja-etiqueta { background: #B84A00; }
@@ -151,7 +154,7 @@
         :root[data-tema="ucompensar"] .codigo.con-foco .linea { opacity: 0.85; }
         :root[data-tema="ucompensar"] .codigo.con-foco .linea.foco { opacity: 1; }
         :root[data-tema="ucompensar"] .pie .num { color: #566B7F; }
-        :root[data-tema="ucompensar"] .cierre .pie .num { color: rgba(255, 255, 255, 0.7); }
+        :root[data-tema="ucompensar"] .cierre .pie .num, :root[data-tema="ucompensar"] .gancho .pie .num { color: rgba(255, 255, 255, 0.7); }
         :root[data-tema="ucompensar"] .lateral .capitulo span { color: var(--gold); }
         :root[data-tema="ucompensar"] td mjx-container:not([display="true"]) { font-size: 125%; }
 
@@ -353,10 +356,16 @@
 
         .cuerpo mark { background: rgba(253, 185, 19, 0.35); color: inherit; padding: 0 0.15em; border-radius: 3px; }
 
+        /* Lo accesorio, de verdad pequeño: una aclaración no compite con la idea. */
+        .cuerpo small { font-size: 0.74em; color: var(--gris); }
+
+        /* La frase que remata la diapositiva: una banda, no un párrafo más. */
         .cita {
             margin: 0.4em 0 0.8em;
-            padding: 0.1em 0 0.1em 0.9em;
+            padding: 0.1em 0 0.1em 0.9em;   /* las medidas de antes: la banda no le quita ancho ni alto al texto */
             border-left: 4px solid var(--secondary);
+            border-radius: 0 12px 12px 0;
+            background: linear-gradient(90deg, rgba(var(--secondary-rgb), 0.09) 0%, rgba(var(--secondary-rgb), 0.02) 70%, transparent 100%);
             color: var(--primary);
             font-weight: 600;
             font-size: 1.08em;
@@ -366,12 +375,15 @@
         .cita p { margin: 0 0 0.3em; }
 
         /* --- Tablas: las de `prose-lp` -------------------------------- */
+        /* Proyectada, la rejilla completa pesa más que las cifras: solo filetes
+           horizontales y cabecera con el color del curso. Las medidas (cuerpo,
+           relleno) son las de antes: ninguna tabla que cabía deja de caber. */
         .cuerpo table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.82em;
             margin: 0.2em 0 0.8em;
-            background: #fff;
+            background: transparent;
         }
 
         .cuerpo th {
@@ -379,15 +391,20 @@
             color: var(--navy);
             text-align: left;
             padding: 0.5em 0.75em;
-            border: 1px solid var(--borde);
+            border: 0;
+            border-bottom: 2px solid var(--primary);
             font-weight: 700;
         }
 
         .cuerpo td {
             padding: 0.5em 0.75em;
-            border: 1px solid var(--borde);
+            border: 0;
+            border-bottom: 1px solid var(--borde);
             vertical-align: top;
         }
+
+        .cuerpo tbody tr:last-child td { border-bottom: 0; }
+        .cierre .cuerpo td { border-bottom-color: rgba(255, 255, 255, 0.14); }
 
         /* --- Columnas -------------------------------------------------- */
         .columnas {
@@ -484,7 +501,9 @@
             border-top: 4px solid var(--primary);
             padding: 0.8em 1em 0.7em;
             font-size: 0.86em;
-            transition: all 0.3s ease;
+            /* Solo lo que cambia al pasar el ratón: con `all` se animaba también el
+               tamaño de letra, y el ajuste medía la tarjeta antes de que creciera. */
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
         }
 
         .tarjeta:nth-child(even) { border-top-color: var(--secondary); }
@@ -679,11 +698,21 @@
             font-size: 11.5px;
             color: var(--gris-claro);
             letter-spacing: 0.02em;
+            z-index: 3;
         }
 
         .pie .num { font-weight: 700; color: var(--gris); font-variant-numeric: tabular-nums; }
         .pie .sello { display: inline-flex; align-items: center; gap: 10px; }
-        .pie .sello::before { content: ''; width: 22px; height: 3px; border-radius: 3px; background: var(--grad); }
+        .pie .sello::before { content: ''; width: 22px; height: 3px; border-radius: 3px; background: var(--grad); flex-shrink: 0; }
+
+        /* La cita bibliográfica (`fuente=`) vive aquí, no en el cuerpo: se puede
+           leer de cerca y no le quita sitio ni peso a lo que se proyecta. */
+        .pie.con-fuente { align-items: flex-end; gap: 28px; }
+        .pie .fuente { color: var(--gris); font-size: 12.5px; line-height: 1.35; letter-spacing: 0; max-width: 1010px; align-items: flex-start; }
+        .pie .fuente::before { margin-top: 7px; }
+        .pie .fuente code { font-size: 0.92em; }
+        .pie.con-fuente .num { white-space: nowrap; }
+        .cierre .pie .fuente, .gancho .pie .fuente { color: rgba(255, 255, 255, 0.62); }
 
         /* ============================================================
            PORTADA
@@ -814,6 +843,26 @@
         .principal .gancho { margin-top: 26px; font-size: 22px; line-height: 1.45; color: var(--primary); font-weight: 600; border-left: 3px solid var(--secondary); padding-left: 16px; }
         .principal .gancho p { margin: 0 0 0.3em; }
 
+        /* El divisor es un cambio de acto, no un índice: la barra lateral cede
+           ancho y el título de la sección manda en la lámina. */
+        .seccion .lateral { width: 340px; padding-right: 22px; }
+        .seccion .principal {
+            padding-left: 84px;
+            background:
+                radial-gradient(620px 440px at 100% 0%, rgba(var(--secondary-rgb), 0.11), transparent 70%),
+                radial-gradient(520px 380px at 0% 100%, rgba(var(--primary-rgb), 0.06), transparent 70%);
+        }
+        .seccion .parte { font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--secondary-texto); margin-bottom: 14px; }
+        .seccion .numero-grande { font-size: 156px; margin-bottom: 14px; }
+        .seccion .principal h2 { font-size: 54px; line-height: 1.06; max-width: 760px; }
+        .seccion .principal .gancho { font-size: 25px; line-height: 1.4; margin-top: 30px; border-left-width: 5px; padding-left: 20px; max-width: 740px; }
+        .seccion .enlace-material { left: 84px; }
+        .diapo.activa.seccion .numero-grande { animation: entrarNumero 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        @keyframes entrarNumero {
+            from { opacity: 0; transform: translateY(26px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .enlace-material {
             position: absolute;
             left: 72px;
@@ -850,8 +899,76 @@
         .idea .marco { justify-content: center; padding: 60px 110px 70px; }
         .idea .etq-idea { display: flex; align-items: center; gap: 12px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 700; color: rgba(var(--primary-rgb), 0.62); margin-bottom: 26px; }
         .idea .etq-idea .punto { width: 38px; height: 38px; border-radius: 999px; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.25); }
-        .idea h2 { margin: 0; font-size: 46px; line-height: 1.2; font-weight: 700; color: var(--primary); border-left: 6px solid var(--secondary); padding-left: 30px; letter-spacing: -0.01em; }
-        .idea .cuerpo { flex: 0 1 auto; margin-top: 28px; padding-left: 36px; color: #475569; font-size: calc(24px * var(--k)); }
+        .idea h2 { margin: 0; font-size: 50px; line-height: 1.16; font-weight: 800; color: var(--primary); border-left: 8px solid var(--secondary); padding-left: 30px; letter-spacing: -0.015em; }
+        .idea .cuerpo { flex: 0 1 auto; margin-top: 30px; padding-left: 38px; color: #475569; font-size: calc(25px * var(--k)); }
+        /* Que la regla que se llevan se reconozca desde el fondo del aula y en
+           la hoja de contactos: una banda del degradado a todo lo alto y un
+           brillo del color secundario en la esquina. */
+        .diapo.idea::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--grad); z-index: 1; }
+        .diapo.idea::after { content: ''; position: absolute; inset: 0; background: radial-gradient(680px 460px at 100% 100%, rgba(var(--secondary-rgb), 0.16), transparent 70%); pointer-events: none; }
+        .idea .marco, .pregunta .marco { z-index: 2; }
+
+        /* --- Pregunta: un lavado del color claro, para que se note el cambio -- */
+        .diapo.pregunta { background: linear-gradient(180deg, var(--lila) 0%, #fff 62%); }
+
+        /* --- Gancho: el problema o la pregunta que abre, a lámina completa -- */
+        .diapo.gancho { background: var(--grad-navy); color: #fff; }
+        .gancho .brillo {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(720px 460px at 100% 0%, rgba(var(--secondary-rgb), 0.30), transparent 70%),
+                radial-gradient(520px 420px at 0% 100%, rgba(var(--primary-rgb), 0.55), transparent 70%);
+            pointer-events: none;
+        }
+        .gancho .marco { justify-content: center; padding: 60px 110px 76px; }
+        .gancho .etq-gancho { display: flex; align-items: center; gap: 12px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; color: var(--gold); margin-bottom: 28px; }
+        .gancho .etq-gancho .punto { width: 38px; height: 38px; border-radius: 999px; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+        .gancho h2 { margin: 0; font-size: 56px; line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #fff; max-width: 1000px; }
+        .gancho .cuerpo { flex: 0 1 auto; margin-top: 30px; color: rgba(255, 255, 255, 0.82); font-size: calc(26px * var(--k)); max-width: 940px; }
+        .gancho .cuerpo strong { color: #fff; }
+        .gancho .cuerpo li::marker { color: var(--gold); }
+        .gancho .cuerpo code:not(pre code) { background: rgba(255, 255, 255, 0.12); color: #fff; }
+        .gancho .cuerpo .cita { color: #fff; background: rgba(255, 255, 255, 0.07); }
+        .gancho .caja { color: var(--texto); }
+        .gancho .pie { color: rgba(255, 255, 255, 0.45); }
+        .gancho .pie .num { color: rgba(255, 255, 255, 0.7); }
+
+        /* --- Dato: una cifra que se lee desde la última fila --------------- */
+        .diapo.dato { background: linear-gradient(135deg, #fff 0%, #fff 55%, rgba(var(--secondary-rgb), 0.07) 100%); }
+        .dato .marco { justify-content: center; padding: 56px 110px 72px; }
+        .dato .antetitulo { margin-bottom: 6px; }
+        .dato .cifra {
+            width: fit-content;
+            max-width: 100%;
+            padding-right: 0.04em;
+            font-size: var(--cifra, 170px);
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 18px;
+        }
+        .dato h2 { margin: 0; font-size: 40px; line-height: 1.18; font-weight: 700; color: var(--tinta); letter-spacing: -0.01em; max-width: 980px; }
+        .dato .cuerpo { flex: 0 1 auto; margin-top: 20px; color: #475569; font-size: calc(24px * var(--k)); max-width: 940px; }
+        .diapo.activa.dato .cifra { animation: entrarNumero 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+        /* --- Plena: la figura manda; el título, arriba y compacto ---------- */
+        .plena .marco { padding: 26px 48px 52px; }
+        .plena .cabecera { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; gap: 0; }
+        .plena .ficha-icono { display: none; }
+        .plena .antetitulo { font-size: 11.5px; margin-bottom: 2px; }
+        .plena .cabecera h2 { font-size: 28px; }
+        .plena .figura { --alto: 520px; margin-bottom: 0.2em; }
+        .plena .cuerpo { font-size: calc(21px * var(--k)); }
+        .plena .cuerpo > p, .plena .cuerpo > .cita { text-align: center; }
+        .plena .cuerpo > .cita { border-left: 0; border-radius: 12px; background: rgba(var(--secondary-rgb), 0.07); }
+        .plena .pie { left: 48px; right: 48px; }
 
         .chip-ejercicio {
             display: inline-flex;
@@ -915,6 +1032,13 @@
         ============================================================ */
         #progreso { position: fixed; top: 0; left: 0; right: 0; height: 6px; background: rgba(226, 232, 240, 0.7); z-index: 20; }
         #progreso > div { height: 100%; background: var(--grad); transition: width 0.5s ease; width: 0; }
+        /* Una muesca donde empieza cada sección: cuánto falta se ve por actos. */
+        #progreso .muesca { position: absolute; top: 0; width: 2px; height: 100%; background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.18); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .diapo.activa > .marco, .diapo.activa.seccion .numero-grande, .diapo.activa.dato .cifra { animation: none; }
+            .paso { transition: none; }
+        }
 
         .btn-redondo {
             position: fixed;
@@ -1060,7 +1184,7 @@
 
         body.revision #controles, body.revision #btn-menu { display: none; }
         body.revision .paso { transition: none; }
-        body.revision .diapo.activa > .marco { animation: none; }
+        body.revision .diapo.activa > .marco, body.revision .diapo.activa .numero-grande, body.revision .diapo.activa .cifra { animation: none; }
 
         /* Revisión: diapositivas que no caben */
         .aviso-revision {
@@ -1090,6 +1214,9 @@
         #panel-presentador .barra { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: rgba(255, 255, 255, 0.7); }
         #panel-presentador .reloj { font-size: 30px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
         #panel-presentador .reloj small { font-size: 13px; color: var(--gold); font-weight: 600; margin-left: 8px; letter-spacing: 0.1em; text-transform: uppercase; }
+        #panel-presentador .ritmo { margin-left: 12px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); }
+        #panel-presentador .ritmo:empty { display: none; }
+        #panel-presentador .ritmo.atras { background: var(--gold); color: #1E293B; }
         #panel-presentador .hueco { border-radius: 10px; }
         #panel-presentador .derecha { display: flex; flex-direction: column; gap: 14px; min-height: 0; pointer-events: auto; }
         #panel-presentador .etq { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
@@ -1211,9 +1338,18 @@
             <h2 style="margin-bottom:34px">Lo que vamos a construir hoy</h2>
             <div class="ra-caja"><div class="etq">Objetivo de la sesión</div><div class="ra">Muestrear con Poisson, estimar la varianza del HT con y sin probabilidades conjuntas, evitar el elefante al diseñar y reconocer el PPT en las encuestas de hogares y en la ciencia de datos.</div></div>
             <div class="chips"><span>Poisson</span><span>Varianza del HT</span><span>El elefante</span><span>Dos etapas</span><span>Importancia y active learning</span></div>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">2 / 41</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">2 / 43</span></div>
         </div>
     </div>
+</section>
+<section class="diapo gancho">
+    <div class="brillo"></div>
+    <div class="marco">
+        <div class="etq-gancho"><span class="punto"><i aria-hidden="true" class="fas fa-question"></i></span>La pregunta de hoy</div>
+        <h2>Pesas un elefante para estimar los 50 del circo. Tu estimador es insesgado: ¿te fías?</h2>
+        <div class="cuerpo"><p>El mediano sale con probabilidad 99/100; cada uno de los otros, con 1/4900.</p></div>
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 8; el ejemplo es de Basu (1971), contado por Lohr (2022, §6.7).</span></span><span class="num">3 / 43</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1225,11 +1361,12 @@
             <div class="lista-secciones"><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>El diseño de Poisson</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar la varianza del HT</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuándo el HT se comporta mal</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>PPT en dos etapas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Importancia y active learning</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre del capítulo 6</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 1 de 6</div>
             <div class="numero-grande">01</div>
             <h2>El diseño de Poisson</h2>
-            <div class="gancho"><p>Una moneda distinta para cada unidad: el diseño más fácil de sortear y de analizar, a cambio de no saber cuántas unidades saldrán.</p></div>
+            <div class="gancho"><p>¿Cómo se sortea una muestra de transacciones que todavía no han ocurrido?</p></div>
             <a class="enlace-material" href="../capitulo-6-probabilidades-desiguales.html#modulo-6" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: El diseño de Poisson <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">3 / 41</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">4 / 43</span></div>
         </div>
     </div>
 </section>
@@ -1245,12 +1382,12 @@
 <li>\(\psi\): una extracción, suma 1; \(\pi\): estar en la muestra, suma \(n\)</li>
 <li>\(\pi_{kl}\): probabilidad de que \(k\) y \(l\) salgan juntas; \(\Delta_{kl} = \pi_{kl} - \pi_k\pi_l\) (capítulo 2)</li>
 <li>πPT: \(\pi_k = n\,x_k/t_x\), con inclusión forzosa si pasa de 1</li>
-<li><strong>Correlación no es proporcionalidad:</strong> con counties el πPT pierde; con waterarea, por un solo estado</li>
+<li><strong>Correlación no es proporcionalidad:</strong> con counties, el πPT con la lista alfabética pierde; con waterarea también, por un solo estado</li>
 </ul>
 <p>Las mismas marcas: <mark>Dato</mark>, <kbd>Lectura</kbd> y «Opinión del material».</p></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">4 / 41</span></div>
+    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">5 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1269,11 +1406,10 @@
 <ul>
 <li>Sirve para marcos que <strong>llegan</strong>: transacciones auditadas al ocurrir, paquetes de una red</li>
 <li>Es el Bernoulli del capítulo 2 con una moneda distinta para cada unidad</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 6 (algoritmo); Gutiérrez, §4.1.</small></p></div>
+</ul></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">5 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 6 (algoritmo); Gutiérrez (2016, §4.1; §4.1.1).</span></span><span class="num">6 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1288,12 +1424,11 @@
 <ul>
 <li><mark>Dato</mark> estados: \(E(n_s) = 10\), desviación 2,41</li>
 <li><mark>Dato</mark> \(P(9 \le n_s \le 11) = 0{,}466\)</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 6, bloque «Poisson sobre statepps con varianza exacta» (las dos pestañas) y su simulador.</small></p></div>
+</ul></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">6 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 6, bloque «Poisson sobre statepps con varianza exacta» (las dos pestañas) y su simulador.</span></span><span class="num">7 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1306,11 +1441,10 @@
 <ul>
 <li>Con monedas independientes, \(\pi_{kl} = \pi_k\pi_l\): de la doble suma solo queda la diagonal</li>
 <li>\(E(n_s) = \sum \pi_k\) y \(V(n_s) = \sum \pi_k(1 - \pi_k)\)</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 6 (fórmula); Gutiérrez, §4.1.</small></p></div>
+</ul></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">7 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 6 (fórmula); Gutiérrez (2016, §4.1).</span></span><span class="num">8 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1337,12 +1471,11 @@ c(V_exacta = sum((1 - pi_st) * statepps$counties^2 / pi_st),
 <li><mark>Dato</mark> HT de 1896 condados, frente a un total de 3143</li>
 <li><mark>Dato</mark> varianza exacta 1 604 349: error estándar de 1267</li>
 <li><kbd>Lectura</kbd> lejos, pero dentro de lo esperable con este diseño</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 6, bloque «Poisson sobre statepps con varianza exacta» (pestaña R, sin las dos monedas). Usa <code>statepps</code> y <code>pi_st</code>, del módulo 5.</small></p></div>
+</ul></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">8 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 6, bloque «Poisson sobre statepps con varianza exacta» (pestaña R, sin las dos monedas). Usa <code>statepps</code> y <code>pi_st</code>, del módulo 5.</span></span><span class="num">9 / 43</span></div>
 </section>
 <section class="diapo pregunta">
     
@@ -1357,11 +1490,10 @@ c(V_exacta = sum((1 - pi_st) * statepps$counties^2 / pi_st),
 <li>Es cero, porque los cocientes \(y_k/\pi_k\) son todos iguales</li>
 <li>No se puede calcular: Poisson no tiene \(\pi_{kl}\)</li>
 </ol>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>La 1. Los cocientes sí son iguales, como dice la 2, pero el HT los suma sobre la muestra, y el número de sumandos es aleatorio. La 3 falla: Poisson sí tiene \(\pi_{kl}\), las más simples, \(\pi_k\pi_l\).</p></div></div></div>
-<p><small>Fuente: cap. 6, módulo 11, pregunta 9 de la autoevaluación.</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>La 1. Los cocientes sí son iguales, como dice la 2, pero el HT los suma sobre la muestra, y el número de sumandos es aleatorio. La 3 falla: Poisson sí tiene \(\pi_{kl}\), las más simples, \(\pi_k\pi_l\).</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">9 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 11, pregunta 9 de la autoevaluación.</span></span><span class="num">10 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1375,11 +1507,10 @@ c(V_exacta = sum((1 - pi_st) * statepps$counties^2 / pi_st),
 <li><mark>Dato</mark> con \(y\) = población: 10 estados aciertan; 15 se pasan un 49 %; 8 se quedan en el 80,5 %</li>
 <li><strong>Remedio</strong>, con \(\pi \propto x\): la razón del capítulo 3, \(t_x\,\hat{t}_{y,\pi}/\hat{t}_{x,\pi}\), cancela la fracción \(n_s/n\)</li>
 <li><mark>Dato</mark> counties, 20 000 muestras simuladas: el error cuadrático medio (ECM) baja de 1 574 244 a 773 791</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 6, bloque «Poisson con pi proporcional a y, y la corrección de razón»; Gutiérrez, §4.1.3.</small></p></div>
+</ul></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">10 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 6, bloque «Poisson con pi proporcional a y, y la corrección de razón»; Gutiérrez (2016, §4.1.3).</span></span><span class="num">11 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1397,11 +1528,10 @@ c(V_exacta = sum((1 - pi_st) * statepps$counties^2 / pi_st),
 <tr><td>Hansen–Hurwitz, \(\psi \propto\) población</td><td>963 006</td><td>2,11</td></tr>
 <tr><td>Poisson, el HT</td><td>1 604 349</td><td>3,51</td></tr>
 </tbody></table>
-<p>Total de condados. <strong>deff:</strong> la varianza entre la del MAS sin reemplazo. Todas exactas, salvo el ECM de la razón (20 000 muestras simuladas).</p>
-<p><small>Fuente: cap. 6, módulo 6, tabla «Diez diseños para el mismo total, con el mismo n» (siete de sus diez filas).</small></p></div>
+<p>Total de condados. <strong>deff:</strong> la varianza entre la del MAS sin reemplazo. Todas exactas, salvo el ECM de la razón (20 000 muestras simuladas).</p></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">11 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 6, tabla «Diez diseños para el mismo total, con el mismo n» (siete de sus diez filas).</span></span><span class="num">12 / 43</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1413,11 +1543,12 @@ c(V_exacta = sum((1 - pi_st) * statepps$counties^2 / pi_st),
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El diseño de Poisson</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar la varianza del HT</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuándo el HT se comporta mal</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>PPT en dos etapas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Importancia y active learning</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre del capítulo 6</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 2 de 6</div>
             <div class="numero-grande">02</div>
             <h2>Estimar la varianza del HT</h2>
-            <div class="gancho"><p>Estimar el total pide las \(\pi\); estimar su varianza pide además las \(\pi_{kl}\), las probabilidades de que cada par salga junto.</p></div>
+            <div class="gancho"><p>Las varianzas exactas piden conocer toda la población. Con una sola muestra en la mano, ¿cómo se estiman?</p></div>
             <a class="enlace-material" href="../capitulo-6-probabilidades-desiguales.html#modulo-7" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: Estimar la varianza del HT <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">12 / 41</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">13 / 43</span></div>
         </div>
     </div>
 </section>
@@ -1433,11 +1564,10 @@ c(V_exacta = sum((1 - pi_st) * statepps$counties^2 / pi_st),
 <ul>
 <li>La primera es la <strong>forma HT</strong>; la segunda, la de <strong>Sen–Yates–Grundy</strong> (SYG), solo para tamaño fijo</li>
 <li>Con tamaño fijo, \(\pi_{kl}\) suele ser menor que \(\pi_k\pi_l\): si entra \(k\), quedan menos cupos para \(l\)</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 7 (fórmula); Gutiérrez, Resultado 4.3.1; Lohr 3.ª ed., §6.4.1.</small></p></div>
+</ul></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">13 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 7 (fórmula); Gutiérrez (2016, §4.3); Lohr (2022, §6.4.1; ecs. 6.22 y 6.23).</span></span><span class="num">14 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1450,13 +1580,12 @@ c(V_exacta = sum((1 - pi_st) * statepps$counties^2 / pi_st),
 <div class="col"><figure class="figura"><div class="lienzo"><img src="data:image/png;base64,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" alt="El simulador del módulo 7 en su estado inicial: el aporte de cada par de tiendas a la varianza SYG, con CD resaltado"></div><figcaption>El simulador del módulo 7 en su estado inicial: el aporte de cada par de tiendas a la varianza SYG, con CD resaltado</figcaption></figure></div>
 <div class="col"><ul>
 <li><mark>Dato</mark> la forma SYG reproduce la varianza exacta del diseño del módulo 4: 15 026</li>
-<li><kbd>Lectura</kbd> no porque su primer factor sea grande, sino porque \(y_D/\pi_D\) queda lejos de los demás cocientes</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 7, bloque «La matriz pi_kl del diseño pequeño y el SYG» y su simulador.</small></p></div>
+<li><kbd>Lectura</kbd> esos pares pesan tanto porque \(y_D/\pi_D\) queda lejos de los demás cocientes, no porque su primer factor sea grande</li>
+</ul></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">14 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 7, bloque «La matriz pi_kl del diseño pequeño y el SYG» y su simulador.</span></span><span class="num">15 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1473,11 +1602,10 @@ c(V_exacta = sum((1 - pi_st) * statepps$counties^2 / pi_st),
 <li>Cada par de la muestra se divide entre \(\pi_{kl}\): es el HT aplicado a los pares</li>
 <li><mark>Dato</mark> promediadas con \(p(s)\), las dos dan 15 026: son insesgadas</li>
 <li>SYG no puede salir negativa si \(\pi_k\pi_l \ge \pi_{kl}\) en todos los pares (condición de Yates–Grundy)</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 7, bloque «Los dos estimadores de la varianza en las seis muestras».</small></p></div>
+</ul></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">15 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 7, bloque «Los dos estimadores de la varianza en las seis muestras».</span></span><span class="num">16 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1498,15 +1626,14 @@ svytotal(~acres92, dis_ht)
 #&gt;             total       SE
 #&gt; acres92 936291173 70466698</code></pre></div></div>
 <div class="col"><ul>
-<li><strong>Los datos:</strong> 15 condados sorteados con \(\pi \propto\) acres de 1987, con la matriz 15 × 15 de \(\pi_{kl}\); se estiman los acres de 1992: 936 millones</li>
+<li><strong>Los datos:</strong> 15 condados sorteados con \(\pi \propto\) acres agrícolas de 1987, con la matriz 15 × 15 de \(\pi_{kl}\); se estiman los acres de 1992: 936 millones</li>
 <li><mark>Dato</mark> error estándar con SYG: 11,7 millones de acres; con la forma HT: 70,5 millones</li>
 <li><mark>Dato</mark> con la aproximación con reemplazo, sin ninguna \(\pi_{kl}\): 12,3 millones</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 7, bloques «agpps: forma HT y forma SYG a mano» y «survey con ppsmat reproduce ambos»; Lohr 3.ª ed., ej. 6.10. Usa <code>agpps</code> y <code>Pmat</code>, de los bloques anteriores del módulo 7.</small></p></div>
+</ul></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">16 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 7, bloques «agpps: forma HT y forma SYG a mano» y «survey con ppsmat reproduce ambos»; Lohr (2022, ejemplo 6.10). Usa <code>agpps</code> y <code>Pmat</code>, de los bloques anteriores del módulo 7.</span></span><span class="num">17 / 43</span></div>
 </section>
 <section class="diapo pregunta">
     
@@ -1520,11 +1647,10 @@ svytotal(~acres92, dis_ht)
 <li>SYG subestima: el verdadero es el de la forma HT, que usa todos los términos</li>
 <li>La forma HT suma términos de signos opuestos que casi se cancelan; SYG suma solo positivos</li>
 </ol>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>La 3. <code>survey</code> reproduce las dos cifras: no hay error de programación, son dos estimadores distintos de la misma varianza. La forma HT ni siquiera se anula cuando todos los \(y_k/\pi_k\) son iguales, y SYG sí: el ejercicio 3 lo comprueba.</p></div></div></div>
-<p><small>Fuente: cap. 6, módulo 11, pregunta 10 de la autoevaluación.</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>La 3. <code>survey</code> reproduce las dos cifras: no hay error de programación, son dos estimadores distintos de la misma varianza. La forma HT ni siquiera se anula cuando todos los \(y_k/\pi_k\) son iguales, y SYG sí (ejercicio 3).</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">17 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 11, pregunta 10 de la autoevaluación.</span></span><span class="num">18 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1536,13 +1662,12 @@ svytotal(~acres92, dis_ht)
         <div class="cuerpo"><p>$$\psi_k = \frac{\pi_k}{n}, \qquad z_k = \frac{y_k}{\psi_k} = \frac{n\,y_k}{\pi_k}, \qquad \widehat{V} = \frac{s_z^2}{n}$$</p>
 <ul>
 <li>Es el Hansen–Hurwitz de la sesión 1, con \(\pi \approx n\,\psi\); las unidades forzosas quedan fuera</li>
-<li><strong>Conservadora</strong> cuando el sorteo sin reemplazo es más eficiente, lo habitual: sobrestima, y el exceso crece con \(n/N\)</li>
+<li><strong>Suele ser conservadora</strong>: sobrestima cuando sortear sin reemplazo es más eficiente que con reemplazo. Con probabilidades desiguales no está garantizado</li>
 <li><mark>Dato</mark> en los estados (\(n/N = 0{,}2\)), su esperanza es 1,53 veces la varianza verdadera del sistemático</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 7 (aproximación con reemplazo); Lohr 3.ª ed., ec. 6.24.</small></p></div>
+</ul></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">18 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 7 (aproximación con reemplazo); Lohr (2022, ec. 6.24).</span></span><span class="num">19 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1556,11 +1681,10 @@ svytotal(~acres92, dis_ht)
 <tr><td>Tamaño aleatorio, como Poisson</td><td>Forma HT (en Poisson, la del módulo 6)</td></tr>
 <tr><td>\(\pi_{kl}\) desconocidas, el caso habitual</td><td>Aproximación con reemplazo</td></tr>
 </tbody></table>
-<p><kbd>Lectura</kbd> Las encuestas reales casi nunca conocen sus \(\pi_{kl}\): la sección de dos etapas muestra cómo se apoyan en la aproximación con reemplazo.</p>
-<p><small>Fuente: cap. 6, módulo 7 (tabla «En resumen»).</small></p></div>
+<p><kbd>Lectura</kbd> Las encuestas reales casi nunca conocen sus \(\pi_{kl}\): la sección de dos etapas muestra cómo se apoyan en la aproximación con reemplazo.</p></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">19 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 7 (tabla «En resumen»).</span></span><span class="num">20 / 43</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1572,11 +1696,12 @@ svytotal(~acres92, dis_ht)
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El diseño de Poisson</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar la varianza del HT</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuándo el HT se comporta mal</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>PPT en dos etapas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Importancia y active learning</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre del capítulo 6</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 3 de 6</div>
             <div class="numero-grande">03</div>
             <h2>Cuándo el HT se comporta mal</h2>
-            <div class="gancho"><p>Insesgado no quiere decir útil: una unidad con un valor enorme y una \(\pi\) pequeña basta para arruinar el estimador.</p></div>
+            <div class="gancho"><p>Vuelve el circo: insesgado, y absurdo con cualquier muestra. ¿Qué falla?</p></div>
             <a class="enlace-material" href="../capitulo-6-probabilidades-desiguales.html#modulo-8" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: Cuándo el HT se comporta mal <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">20 / 41</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">21 / 43</span></div>
         </div>
     </div>
 </section>
@@ -1589,12 +1714,11 @@ svytotal(~acres92, dis_ht)
         </div>
         <div class="cuerpo"><p>$$V(\hat{t}_\pi) = \sum_{k \in U}\left(\frac{1}{\pi_k} - 1\right) y_k^2$$</p>
 <p>Con tamaño fijo la fórmula es otra, pero el mecanismo es el mismo.</p>
-<div class="caja ejemplo"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-flask"></i>Ejemplo ilustrativo (Basu, 1971; una sola extracción)</span><div class="caja-cuerpo"><p>Un circo pesa uno de sus 50 elefantes: el mediano sale con probabilidad 99/100 y cada uno de los otros, con 1/4900. Si sale el mediano, el HT da 100/99 de su peso; si sale otro, 4900 veces el suyo.</p></div></div>
-<p><kbd>Lectura</kbd> Insesgado, y absurdo con cualquier muestra.</p>
-<p><small>Fuente: cap. 6, módulo 8; Lohr 3.ª ed., §6.7.</small></p></div>
+<div class="caja ejemplo"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-flask"></i>Ejemplo ilustrativo (el circo de Basu, 1971; una sola extracción)</span><div class="caja-cuerpo"><p>El mediano sale con probabilidad 99/100 y cada uno de los otros 49, con 1/4900. Si sale el mediano, el HT da 100/99 de su peso; si sale otro, 4900 veces el suyo.</p></div></div>
+<p><kbd>Lectura</kbd> Insesgado, y absurdo con cualquier muestra.</p></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">21 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 8; Lohr (2022, §6.7).</span></span><span class="num">22 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1608,49 +1732,49 @@ svytotal(~acres92, dis_ht)
 <li><mark>Dato</mark> el 93,5 % de las veces no sale, y el HT ve, más o menos, el resto: 1936</li>
 <li><mark>Dato</mark> cuando sale, su término \(y/\pi\) vale 135 366, más de doce veces el total</li>
 <li><kbd>Lectura</kbd> en promedio da el total, pero casi nunca se acerca a él</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 8, bloque «La curva de la varianza explosiva» (semilla 2026).</small></p></div>
+</ul></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">22 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 8, bloque «La curva de la varianza explosiva» (semilla 2026).</span></span><span class="num">23 / 43</span></div>
+</section>
+<section class="diapo dato">
+    <div class="marco">
+        <div class="antetitulo">Cuándo el HT se comporta mal</div>
+        <div class="cifra" style="--cifra:140px">99,95 %</div>
+        <h2>de la varianza la pone un solo negocio de los veinte</h2>
+        <div class="cuerpo"><p>Es el elefante de la población simulada: \(\pi = 0{,}0649\) y el 82 % de las ventas.</p></div>
+    </div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 8, bloque «La curva de la varianza explosiva» (semilla 2026), con la varianza de Poisson.</span></span><span class="num">24 / 43</span></div>
 </section>
 <section class="diapo pregunta">
     
     <div class="marco">
         <div class="cabecera">
             <div class="ficha-icono"><i aria-hidden="true" class="fas fa-book-open"></i></div>
-            <div><div><span class="chip-ejercicio" style="background:var(--primary)"><i aria-hidden="true" class="fas fa-circle-question"></i>Pregunta para la clase</span></div><h2>El elefante pone el 99,95 % de la varianza: ¿por qué?</h2></div>
+            <div><div><span class="chip-ejercicio" style="background:var(--primary)"><i aria-hidden="true" class="fas fa-circle-question"></i>Pregunta para la clase</span></div><h2>¿Por qué un solo negocio pone casi toda la varianza?</h2></div>
         </div>
         <div class="cuerpo"><ol>
 <li>Porque su \(y\) es el 82 % del total: cualquier diseño sufriría igual</li>
 <li>Por la combinación de \(y\) grande y \(\pi\) pequeña</li>
 <li>Porque su \(\pi\) es pequeña: con cualquier \(y\), daría el mismo aporte</li>
 </ol>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>La 2. Con \(\pi = 1\) su aporte sería cero, porque \(1/\pi - 1\) se anula: no es solo su \(y\) (la 1). Con un \(y\) pequeño, sería pequeño aunque \(\pi\) lo fuera: no es solo su \(\pi\) (la 3). Y la \(\pi\) la elige el diseñador.</p></div></div></div>
-<p><small>Fuente: cap. 6, módulo 11, pregunta 11 de la autoevaluación.</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>La 2. Con \(\pi = 1\) su aporte sería cero, porque \(1/\pi - 1\) se anula: no es solo su \(y\) (la 1). Con un \(y\) pequeño, sería pequeño aunque \(\pi\) lo fuera: no es solo su \(\pi\) (la 3). Y la \(\pi\) la elige el diseñador.</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">23 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 11, pregunta 11 de la autoevaluación.</span></span><span class="num">25 / 43</span></div>
 </section>
-<section class="diapo ">
+<section class="diapo plena">
     
     <div class="marco">
         <div class="cabecera">
             <div class="ficha-icono"><i aria-hidden="true" class="fas fa-book-open"></i></div>
             <div><div class="antetitulo">Cuándo el HT se comporta mal</div><h2>Subir la \(\pi\) del elefante hunde la varianza; con \(\pi = 1\), su término vale cero</h2></div>
         </div>
-        <div class="cuerpo"><div class="columnas centradas" style="grid-template-columns:minmax(0, 3fr) minmax(0, 2fr)">
-<div class="col"><figure class="figura ga" style="--alto:400px"><div class="lienzo"><svg class="ga-svg" viewBox="0 0 700 420" width="700" height="420" role="img" aria-label="Varianza del HT bajo Poisson según la π del elefante"><title>Varianza del HT bajo Poisson según la π del elefante</title><g class="ga-ejes"><line class="ga-rejilla" x1="92" y1="317.29" x2="660" y2="317.29"/><text class="ga-marca-eje" x="82" y="317.29" text-anchor="end" dominant-baseline="middle">0</text><line class="ga-rejilla" x1="92" y1="242.47" x2="660" y2="242.47"/><text class="ga-marca-eje" x="82" y="242.47" text-anchor="end" dominant-baseline="middle">4</text><line class="ga-rejilla" x1="92" y1="167.65" x2="660" y2="167.65"/><text class="ga-marca-eje" x="82" y="167.65" text-anchor="end" dominant-baseline="middle">8</text><line class="ga-rejilla" x1="92" y1="92.82" x2="660" y2="92.82"/><text class="ga-marca-eje" x="82" y="92.82" text-anchor="end" dominant-baseline="middle">12</text><line class="ga-rejilla" x1="92" y1="18" x2="660" y2="18"/><text class="ga-marca-eje" x="82" y="18" text-anchor="end" dominant-baseline="middle">16</text><line class="ga-eje" x1="92" y1="336" x2="660" y2="336"/><line class="ga-eje" x1="92" y1="18" x2="92" y2="336"/><line class="ga-eje" x1="92" y1="336" x2="92" y2="343"/><text class="ga-marca-eje" x="92" y="366" text-anchor="middle">0</text><line class="ga-eje" x1="205.6" y1="336" x2="205.6" y2="343"/><text class="ga-marca-eje" x="205.6" y="366" text-anchor="middle">10</text><line class="ga-eje" x1="319.2" y1="336" x2="319.2" y2="343"/><text class="ga-marca-eje" x="319.2" y="366" text-anchor="middle">20</text><line class="ga-eje" x1="432.8" y1="336" x2="432.8" y2="343"/><text class="ga-marca-eje" x="432.8" y="366" text-anchor="middle">30</text><line class="ga-eje" x1="546.4" y1="336" x2="546.4" y2="343"/><text class="ga-marca-eje" x="546.4" y="366" text-anchor="middle">40</text><line class="ga-eje" x1="660" y1="336" x2="660" y2="343"/><text class="ga-marca-eje" x="660" y="366" text-anchor="middle">50</text><text class="ga-titulo-eje" x="376" y="398" text-anchor="middle">π del elefante, en % (0,5 % es π = 0,005)</text><text class="ga-titulo-eje" x="30" y="177" text-anchor="middle" transform="rotate(-90 30 177)">varianza (miles de millones)</text></g><g class="ga-etapa paso" data-etapa="1"><g class="ga-el ga-linea s5"><path class="ga-trazo" d="M97.68 29.67 L98.02 46.04 L98.38 61.48 L98.77 76.05 L99.17 89.79 L99.6 102.75 L100.06 114.98 L100.54 126.52 L101.06 137.41 L101.6 147.67 L102.17 157.36 L102.79 166.5 L103.43 175.12 L104.12 183.25 L104.85 190.92 L105.62 198.16 L106.44 204.99 L107.3 211.43 L108.22 217.5 L109.19 223.24 L110.22 228.64 L111.32 233.74 L112.48 238.56 L113.71 243.1 L115.01 247.38 L116.39 251.42 L117.86 255.23 L119.41 258.83 L121.05 262.22 L122.8 265.42 L124.65 268.44 L126.61 271.29 L128.68 273.97 L130.89 276.51 L133.22 278.9 L135.69 281.15 L138.32 283.28 L141.1 285.29 L144.04 287.18 L147.17 288.97 L150.48 290.66 L153.99 292.24 L157.71 293.74 L161.66 295.16 L165.77 296.47 L165.84 296.49 L170.27 297.75 L174.97 298.94 L179.95 300.06 L185.23 301.12 L190.82 302.12 L196.75 303.06 L203.04 303.94 L209.71 304.78 L216.77 305.57 L224.26 306.32 L232.2 307.02 L240.62 307.68 L249.54 308.31 L258.99 308.9 L269.02 309.45 L279.64 309.98 L290.91 310.48 L302.85 310.94 L315.5 311.38 L328.92 311.8 L343.14 312.19 L358.22 312.56 L374.2 312.91 L391.13 313.24 L409.09 313.55 L428.12 313.84 L448.3 314.12 L469.69 314.38 L492.36 314.63 L516.39 314.86 L541.87 315.08 L568.87 315.29 L597.49 315.48 L627.84 315.66 L660 315.84" pathLength="1"/><circle class="ga-pto ga-retardo" cx="97.68" cy="29.67" r="0"/><circle class="ga-pto ga-retardo" cx="98.02" cy="46.04" r="0"/><circle class="ga-pto ga-retardo" cx="98.38" cy="61.48" r="0"/><circle class="ga-pto ga-retardo" cx="98.77" cy="76.05" r="0"/><circle class="ga-pto ga-retardo" cx="99.17" cy="89.79" r="0"/><circle class="ga-pto ga-retardo" cx="99.6" cy="102.75" r="0"/><circle class="ga-pto ga-retardo" cx="100.06" cy="114.98" r="0"/><circle class="ga-pto ga-retardo" cx="100.54" cy="126.52" r="0"/><circle class="ga-pto ga-retardo" cx="101.06" cy="137.41" r="0"/><circle class="ga-pto ga-retardo" cx="101.6" cy="147.67" r="0"/><circle class="ga-pto ga-retardo" cx="102.17" cy="157.36" r="0"/><circle class="ga-pto ga-retardo" cx="102.79" cy="166.5" r="0"/><circle class="ga-pto ga-retardo" cx="103.43" cy="175.12" r="0"/><circle class="ga-pto ga-retardo" cx="104.12" cy="183.25" r="0"/><circle class="ga-pto ga-retardo" cx="104.85" cy="190.92" r="0"/><circle class="ga-pto ga-retardo" cx="105.62" cy="198.16" r="0"/><circle class="ga-pto ga-retardo" cx="106.44" cy="204.99" r="0"/><circle class="ga-pto ga-retardo" cx="107.3" cy="211.43" r="0"/><circle class="ga-pto ga-retardo" cx="108.22" cy="217.5" r="0"/><circle class="ga-pto ga-retardo" cx="109.19" cy="223.24" r="0"/><circle class="ga-pto ga-retardo" cx="110.22" cy="228.64" r="0"/><circle class="ga-pto ga-retardo" cx="111.32" cy="233.74" r="0"/><circle class="ga-pto ga-retardo" cx="112.48" cy="238.56" r="0"/><circle class="ga-pto ga-retardo" cx="113.71" cy="243.1" r="0"/><circle class="ga-pto ga-retardo" cx="115.01" cy="247.38" r="0"/><circle class="ga-pto ga-retardo" cx="116.39" cy="251.42" r="0"/><circle class="ga-pto ga-retardo" cx="117.86" cy="255.23" r="0"/><circle class="ga-pto ga-retardo" cx="119.41" cy="258.83" r="0"/><circle class="ga-pto ga-retardo" cx="121.05" cy="262.22" r="0"/><circle class="ga-pto ga-retardo" cx="122.8" cy="265.42" r="0"/><circle class="ga-pto ga-retardo" cx="124.65" cy="268.44" r="0"/><circle class="ga-pto ga-retardo" cx="126.61" cy="271.29" r="0"/><circle class="ga-pto ga-retardo" cx="128.68" cy="273.97" r="0"/><circle class="ga-pto ga-retardo" cx="130.89" cy="276.51" r="0"/><circle class="ga-pto ga-retardo" cx="133.22" cy="278.9" r="0"/><circle class="ga-pto ga-retardo" cx="135.69" cy="281.15" r="0"/><circle class="ga-pto ga-retardo" cx="138.32" cy="283.28" r="0"/><circle class="ga-pto ga-retardo" cx="141.1" cy="285.29" r="0"/><circle class="ga-pto ga-retardo" cx="144.04" cy="287.18" r="0"/><circle class="ga-pto ga-retardo" cx="147.17" cy="288.97" r="0"/><circle class="ga-pto ga-retardo" cx="150.48" cy="290.66" r="0"/><circle class="ga-pto ga-retardo" cx="153.99" cy="292.24" r="0"/><circle class="ga-pto ga-retardo" cx="157.71" cy="293.74" r="0"/><circle class="ga-pto ga-retardo" cx="161.66" cy="295.16" r="0"/><circle class="ga-pto ga-retardo" cx="165.77" cy="296.47" r="0"/><circle class="ga-pto ga-retardo" cx="165.84" cy="296.49" r="0"/><circle class="ga-pto ga-retardo" cx="170.27" cy="297.75" r="0"/><circle class="ga-pto ga-retardo" cx="174.97" cy="298.94" r="0"/><circle class="ga-pto ga-retardo" cx="179.95" cy="300.06" r="0"/><circle class="ga-pto ga-retardo" cx="185.23" cy="301.12" r="0"/><circle class="ga-pto ga-retardo" cx="190.82" cy="302.12" r="0"/><circle class="ga-pto ga-retardo" cx="196.75" cy="303.06" r="0"/><circle class="ga-pto ga-retardo" cx="203.04" cy="303.94" r="0"/><circle class="ga-pto ga-retardo" cx="209.71" cy="304.78" r="0"/><circle class="ga-pto ga-retardo" cx="216.77" cy="305.57" r="0"/><circle class="ga-pto ga-retardo" cx="224.26" cy="306.32" r="0"/><circle class="ga-pto ga-retardo" cx="232.2" cy="307.02" r="0"/><circle class="ga-pto ga-retardo" cx="240.62" cy="307.68" r="0"/><circle class="ga-pto ga-retardo" cx="249.54" cy="308.31" r="0"/><circle class="ga-pto ga-retardo" cx="258.99" cy="308.9" r="0"/><circle class="ga-pto ga-retardo" cx="269.02" cy="309.45" r="0"/><circle class="ga-pto ga-retardo" cx="279.64" cy="309.98" r="0"/><circle class="ga-pto ga-retardo" cx="290.91" cy="310.48" r="0"/><circle class="ga-pto ga-retardo" cx="302.85" cy="310.94" r="0"/><circle class="ga-pto ga-retardo" cx="315.5" cy="311.38" r="0"/><circle class="ga-pto ga-retardo" cx="328.92" cy="311.8" r="0"/><circle class="ga-pto ga-retardo" cx="343.14" cy="312.19" r="0"/><circle class="ga-pto ga-retardo" cx="358.22" cy="312.56" r="0"/><circle class="ga-pto ga-retardo" cx="374.2" cy="312.91" r="0"/><circle class="ga-pto ga-retardo" cx="391.13" cy="313.24" r="0"/><circle class="ga-pto ga-retardo" cx="409.09" cy="313.55" r="0"/><circle class="ga-pto ga-retardo" cx="428.12" cy="313.84" r="0"/><circle class="ga-pto ga-retardo" cx="448.3" cy="314.12" r="0"/><circle class="ga-pto ga-retardo" cx="469.69" cy="314.38" r="0"/><circle class="ga-pto ga-retardo" cx="492.36" cy="314.63" r="0"/><circle class="ga-pto ga-retardo" cx="516.39" cy="314.86" r="0"/><circle class="ga-pto ga-retardo" cx="541.87" cy="315.08" r="0"/><circle class="ga-pto ga-retardo" cx="568.87" cy="315.29" r="0"/><circle class="ga-pto ga-retardo" cx="597.49" cy="315.48" r="0"/><circle class="ga-pto ga-retardo" cx="627.84" cy="315.66" r="0"/><circle class="ga-pto ga-retardo" cx="660" cy="315.84" r="0"/></g></g><g class="ga-etapa paso" data-etapa="2"><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="165.77" cy="296.47" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="199.77" y="233.47" text-anchor="start">su π por área, 0,0649: 1113 millones</text></g></g><g class="ga-etapa paso" data-etapa="3"><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="97.68" cy="29.67" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="131.68" y="36.67" text-anchor="start">π = 0,005: 15 376 millones, ×13,8</text></g></g><g class="ga-etapa paso" data-etapa="4"><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="660" cy="315.84" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="595" y="279.84" text-anchor="middle">π = 0,5: 78 millones</text></g></g></svg></div><figcaption>La varianza del HT bajo Poisson según la π del elefante, con tres puntos marcados uno a uno</figcaption></figure></div>
-<div class="col"><ul>
-<li><mark>Dato</mark> bajar su \(\pi\) a 0,005 multiplica la varianza por 13,8</li>
-<li><mark>Dato</mark> con \(\pi = 0{,}5\), la varianza es unas 200 veces menor que con 0,005</li>
-<li><kbd>Lectura</kbd> con \(\pi = 1\), su término desaparece: la \(\pi\) la elige el diseñador</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 8, bloque «La curva de la varianza explosiva» y simulador «El elefante y su π».</small></p></div>
-</div></div>
+        <div class="cuerpo"><figure class="figura ga" style="--alto:430px"><div class="lienzo"><svg class="ga-svg" viewBox="0 0 700 420" width="700" height="420" role="img" aria-label="Varianza del HT bajo Poisson según la π del elefante"><title>Varianza del HT bajo Poisson según la π del elefante</title><g class="ga-ejes"><line class="ga-rejilla" x1="92" y1="317.29" x2="660" y2="317.29"/><text class="ga-marca-eje" x="82" y="317.29" text-anchor="end" dominant-baseline="middle">0</text><line class="ga-rejilla" x1="92" y1="242.47" x2="660" y2="242.47"/><text class="ga-marca-eje" x="82" y="242.47" text-anchor="end" dominant-baseline="middle">4</text><line class="ga-rejilla" x1="92" y1="167.65" x2="660" y2="167.65"/><text class="ga-marca-eje" x="82" y="167.65" text-anchor="end" dominant-baseline="middle">8</text><line class="ga-rejilla" x1="92" y1="92.82" x2="660" y2="92.82"/><text class="ga-marca-eje" x="82" y="92.82" text-anchor="end" dominant-baseline="middle">12</text><line class="ga-rejilla" x1="92" y1="18" x2="660" y2="18"/><text class="ga-marca-eje" x="82" y="18" text-anchor="end" dominant-baseline="middle">16</text><line class="ga-eje" x1="92" y1="336" x2="660" y2="336"/><line class="ga-eje" x1="92" y1="18" x2="92" y2="336"/><line class="ga-eje" x1="92" y1="336" x2="92" y2="343"/><text class="ga-marca-eje" x="92" y="366" text-anchor="middle">0</text><line class="ga-eje" x1="205.6" y1="336" x2="205.6" y2="343"/><text class="ga-marca-eje" x="205.6" y="366" text-anchor="middle">10</text><line class="ga-eje" x1="319.2" y1="336" x2="319.2" y2="343"/><text class="ga-marca-eje" x="319.2" y="366" text-anchor="middle">20</text><line class="ga-eje" x1="432.8" y1="336" x2="432.8" y2="343"/><text class="ga-marca-eje" x="432.8" y="366" text-anchor="middle">30</text><line class="ga-eje" x1="546.4" y1="336" x2="546.4" y2="343"/><text class="ga-marca-eje" x="546.4" y="366" text-anchor="middle">40</text><line class="ga-eje" x1="660" y1="336" x2="660" y2="343"/><text class="ga-marca-eje" x="660" y="366" text-anchor="middle">50</text><text class="ga-titulo-eje" x="376" y="398" text-anchor="middle">π del elefante, en % (0,5 % es π = 0,005)</text><text class="ga-titulo-eje" x="30" y="177" text-anchor="middle" transform="rotate(-90 30 177)">varianza (miles de millones)</text></g><g class="ga-etapa paso" data-etapa="1"><g class="ga-el ga-linea s5"><path class="ga-trazo" d="M97.68 29.67 L98.02 46.04 L98.38 61.48 L98.77 76.05 L99.17 89.79 L99.6 102.75 L100.06 114.98 L100.54 126.52 L101.06 137.41 L101.6 147.67 L102.17 157.36 L102.79 166.5 L103.43 175.12 L104.12 183.25 L104.85 190.92 L105.62 198.16 L106.44 204.99 L107.3 211.43 L108.22 217.5 L109.19 223.24 L110.22 228.64 L111.32 233.74 L112.48 238.56 L113.71 243.1 L115.01 247.38 L116.39 251.42 L117.86 255.23 L119.41 258.83 L121.05 262.22 L122.8 265.42 L124.65 268.44 L126.61 271.29 L128.68 273.97 L130.89 276.51 L133.22 278.9 L135.69 281.15 L138.32 283.28 L141.1 285.29 L144.04 287.18 L147.17 288.97 L150.48 290.66 L153.99 292.24 L157.71 293.74 L161.66 295.16 L165.77 296.47 L165.84 296.49 L170.27 297.75 L174.97 298.94 L179.95 300.06 L185.23 301.12 L190.82 302.12 L196.75 303.06 L203.04 303.94 L209.71 304.78 L216.77 305.57 L224.26 306.32 L232.2 307.02 L240.62 307.68 L249.54 308.31 L258.99 308.9 L269.02 309.45 L279.64 309.98 L290.91 310.48 L302.85 310.94 L315.5 311.38 L328.92 311.8 L343.14 312.19 L358.22 312.56 L374.2 312.91 L391.13 313.24 L409.09 313.55 L428.12 313.84 L448.3 314.12 L469.69 314.38 L492.36 314.63 L516.39 314.86 L541.87 315.08 L568.87 315.29 L597.49 315.48 L627.84 315.66 L660 315.84" pathLength="1"/><circle class="ga-pto ga-retardo" cx="97.68" cy="29.67" r="0"/><circle class="ga-pto ga-retardo" cx="98.02" cy="46.04" r="0"/><circle class="ga-pto ga-retardo" cx="98.38" cy="61.48" r="0"/><circle class="ga-pto ga-retardo" cx="98.77" cy="76.05" r="0"/><circle class="ga-pto ga-retardo" cx="99.17" cy="89.79" r="0"/><circle class="ga-pto ga-retardo" cx="99.6" cy="102.75" r="0"/><circle class="ga-pto ga-retardo" cx="100.06" cy="114.98" r="0"/><circle class="ga-pto ga-retardo" cx="100.54" cy="126.52" r="0"/><circle class="ga-pto ga-retardo" cx="101.06" cy="137.41" r="0"/><circle class="ga-pto ga-retardo" cx="101.6" cy="147.67" r="0"/><circle class="ga-pto ga-retardo" cx="102.17" cy="157.36" r="0"/><circle class="ga-pto ga-retardo" cx="102.79" cy="166.5" r="0"/><circle class="ga-pto ga-retardo" cx="103.43" cy="175.12" r="0"/><circle class="ga-pto ga-retardo" cx="104.12" cy="183.25" r="0"/><circle class="ga-pto ga-retardo" cx="104.85" cy="190.92" r="0"/><circle class="ga-pto ga-retardo" cx="105.62" cy="198.16" r="0"/><circle class="ga-pto ga-retardo" cx="106.44" cy="204.99" r="0"/><circle class="ga-pto ga-retardo" cx="107.3" cy="211.43" r="0"/><circle class="ga-pto ga-retardo" cx="108.22" cy="217.5" r="0"/><circle class="ga-pto ga-retardo" cx="109.19" cy="223.24" r="0"/><circle class="ga-pto ga-retardo" cx="110.22" cy="228.64" r="0"/><circle class="ga-pto ga-retardo" cx="111.32" cy="233.74" r="0"/><circle class="ga-pto ga-retardo" cx="112.48" cy="238.56" r="0"/><circle class="ga-pto ga-retardo" cx="113.71" cy="243.1" r="0"/><circle class="ga-pto ga-retardo" cx="115.01" cy="247.38" r="0"/><circle class="ga-pto ga-retardo" cx="116.39" cy="251.42" r="0"/><circle class="ga-pto ga-retardo" cx="117.86" cy="255.23" r="0"/><circle class="ga-pto ga-retardo" cx="119.41" cy="258.83" r="0"/><circle class="ga-pto ga-retardo" cx="121.05" cy="262.22" r="0"/><circle class="ga-pto ga-retardo" cx="122.8" cy="265.42" r="0"/><circle class="ga-pto ga-retardo" cx="124.65" cy="268.44" r="0"/><circle class="ga-pto ga-retardo" cx="126.61" cy="271.29" r="0"/><circle class="ga-pto ga-retardo" cx="128.68" cy="273.97" r="0"/><circle class="ga-pto ga-retardo" cx="130.89" cy="276.51" r="0"/><circle class="ga-pto ga-retardo" cx="133.22" cy="278.9" r="0"/><circle class="ga-pto ga-retardo" cx="135.69" cy="281.15" r="0"/><circle class="ga-pto ga-retardo" cx="138.32" cy="283.28" r="0"/><circle class="ga-pto ga-retardo" cx="141.1" cy="285.29" r="0"/><circle class="ga-pto ga-retardo" cx="144.04" cy="287.18" r="0"/><circle class="ga-pto ga-retardo" cx="147.17" cy="288.97" r="0"/><circle class="ga-pto ga-retardo" cx="150.48" cy="290.66" r="0"/><circle class="ga-pto ga-retardo" cx="153.99" cy="292.24" r="0"/><circle class="ga-pto ga-retardo" cx="157.71" cy="293.74" r="0"/><circle class="ga-pto ga-retardo" cx="161.66" cy="295.16" r="0"/><circle class="ga-pto ga-retardo" cx="165.77" cy="296.47" r="0"/><circle class="ga-pto ga-retardo" cx="165.84" cy="296.49" r="0"/><circle class="ga-pto ga-retardo" cx="170.27" cy="297.75" r="0"/><circle class="ga-pto ga-retardo" cx="174.97" cy="298.94" r="0"/><circle class="ga-pto ga-retardo" cx="179.95" cy="300.06" r="0"/><circle class="ga-pto ga-retardo" cx="185.23" cy="301.12" r="0"/><circle class="ga-pto ga-retardo" cx="190.82" cy="302.12" r="0"/><circle class="ga-pto ga-retardo" cx="196.75" cy="303.06" r="0"/><circle class="ga-pto ga-retardo" cx="203.04" cy="303.94" r="0"/><circle class="ga-pto ga-retardo" cx="209.71" cy="304.78" r="0"/><circle class="ga-pto ga-retardo" cx="216.77" cy="305.57" r="0"/><circle class="ga-pto ga-retardo" cx="224.26" cy="306.32" r="0"/><circle class="ga-pto ga-retardo" cx="232.2" cy="307.02" r="0"/><circle class="ga-pto ga-retardo" cx="240.62" cy="307.68" r="0"/><circle class="ga-pto ga-retardo" cx="249.54" cy="308.31" r="0"/><circle class="ga-pto ga-retardo" cx="258.99" cy="308.9" r="0"/><circle class="ga-pto ga-retardo" cx="269.02" cy="309.45" r="0"/><circle class="ga-pto ga-retardo" cx="279.64" cy="309.98" r="0"/><circle class="ga-pto ga-retardo" cx="290.91" cy="310.48" r="0"/><circle class="ga-pto ga-retardo" cx="302.85" cy="310.94" r="0"/><circle class="ga-pto ga-retardo" cx="315.5" cy="311.38" r="0"/><circle class="ga-pto ga-retardo" cx="328.92" cy="311.8" r="0"/><circle class="ga-pto ga-retardo" cx="343.14" cy="312.19" r="0"/><circle class="ga-pto ga-retardo" cx="358.22" cy="312.56" r="0"/><circle class="ga-pto ga-retardo" cx="374.2" cy="312.91" r="0"/><circle class="ga-pto ga-retardo" cx="391.13" cy="313.24" r="0"/><circle class="ga-pto ga-retardo" cx="409.09" cy="313.55" r="0"/><circle class="ga-pto ga-retardo" cx="428.12" cy="313.84" r="0"/><circle class="ga-pto ga-retardo" cx="448.3" cy="314.12" r="0"/><circle class="ga-pto ga-retardo" cx="469.69" cy="314.38" r="0"/><circle class="ga-pto ga-retardo" cx="492.36" cy="314.63" r="0"/><circle class="ga-pto ga-retardo" cx="516.39" cy="314.86" r="0"/><circle class="ga-pto ga-retardo" cx="541.87" cy="315.08" r="0"/><circle class="ga-pto ga-retardo" cx="568.87" cy="315.29" r="0"/><circle class="ga-pto ga-retardo" cx="597.49" cy="315.48" r="0"/><circle class="ga-pto ga-retardo" cx="627.84" cy="315.66" r="0"/><circle class="ga-pto ga-retardo" cx="660" cy="315.84" r="0"/></g></g><g class="ga-etapa paso" data-etapa="2"><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="165.77" cy="296.47" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="199.77" y="233.47" text-anchor="start">su π por área, 0,0649: 1113 millones</text></g></g><g class="ga-etapa paso" data-etapa="3"><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="97.68" cy="29.67" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="131.68" y="36.67" text-anchor="start">π = 0,005: 15 376 millones, ×13,8</text></g></g><g class="ga-etapa paso" data-etapa="4"><g class="ga-el ga-marca s6"><circle class="ga-trazo ga-anillo" cx="660" cy="315.84" r="22" pathLength="1"/><text class="ga-nota ga-retardo" x="595" y="279.84" text-anchor="middle">π = 0,5: 78 millones</text></g></g></svg></div><figcaption>La varianza del HT bajo Poisson según la π del elefante, con tres puntos marcados uno a uno</figcaption></figure>
+<p><mark>Dato</mark> con \(\pi = 0{,}5\), la varianza es unas 200 veces menor que con 0,005. <kbd>Lectura</kbd> la \(\pi\) la elige el diseñador.</p></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">24 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 8, bloque «La curva de la varianza explosiva» y simulador «El elefante y su π».</span></span><span class="num">26 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1667,11 +1791,10 @@ svytotal(~acres92, dis_ht)
 <div class="paso-flujo"><span class="num">3</span><span class="t">Al estimar</span><span class="d">la razón (capítulo 3), si hay una auxiliar que sí acompañe a \(y\)</span></div>
 <div class="flecha-flujo">→</div>
 <div class="paso-flujo"><span class="num">4</span><span class="t">Después</span><span class="d">recortar el peso, a cambio de un pequeño sesgo (capítulo 7)</span></div>
-</div></div></div>
-<p><small>Fuente: cap. 6, módulo 8 (advertencia «Cuatro defensas, según el momento»); Lohr 3.ª ed., §6.7.</small></p></div>
+</div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">25 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 8 (advertencia «Cuatro defensas, según el momento»); Lohr (2022, §6.7).</span></span><span class="num">27 / 43</span></div>
 </section>
 <section class="diapo idea">
     <div class="marco">
@@ -1679,7 +1802,7 @@ svytotal(~acres92, dis_ht)
         <h2>Borrar la observación rara no es una defensa contra el elefante</h2>
         <div class="cuerpo"><p>La unidad es legítima: el problema fue el diseño que le dio una \(\pi\) pequeña.</p></div>
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">26 / 41</span></div>
+    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">28 / 43</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1691,11 +1814,12 @@ svytotal(~acres92, dis_ht)
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El diseño de Poisson</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar la varianza del HT</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuándo el HT se comporta mal</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>PPT en dos etapas</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-book-open"></i><span>Importancia y active learning</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre del capítulo 6</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 4 de 6</div>
             <div class="numero-grande">04</div>
             <h2>PPT en dos etapas</h2>
-            <div class="gancho"><p>Clases grandes con más probabilidad de salir y el mismo número de estudiantes en cada una: todos acaban con el mismo peso.</p></div>
+            <div class="gancho"><p>En schools, unos estudiantes pesaban más del triple que otros. ¿Se puede sortear de modo que todos pesen lo mismo?</p></div>
             <a class="enlace-material" href="../capitulo-6-probabilidades-desiguales.html#modulo-9" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: PPT en dos etapas <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">27 / 41</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">29 / 43</span></div>
         </div>
     </div>
 </section>
@@ -1711,11 +1835,10 @@ svytotal(~acres92, dis_ht)
 <li><strong>Etapa 1:</strong> \(n = 5\) clases sin reemplazo, con \(\pi_i = 5\,M_i/K\)</li>
 <li><strong>Etapa 2:</strong> \(m = 4\) estudiantes en cada clase sorteada, con probabilidad \(4/M_i\)</li>
 <li><strong>La muestra:</strong> <code>classpps</code>, con las horas que cada estudiante dedica a estadística</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 9; classes.csv y classpps.csv; Lohr 3.ª ed., Tabla 6.2 (el marco, ej. 6.2) y ej. 6.11 (la muestra).</small></p></div>
+</ul></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">28 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 9; classes.csv y classpps.csv; Lohr (2022, ejemplo 6.2 y tabla 6.2, el marco; ejemplo 6.11, la muestra).</span></span><span class="num">30 / 43</span></div>
 </section>
 <section class="diapo pregunta">
     
@@ -1725,11 +1848,10 @@ svytotal(~acres92, dis_ht)
             <div><div><span class="chip-ejercicio" style="background:var(--primary)"><i aria-hidden="true" class="fas fa-circle-question"></i>Pregunta para la clase</span></div><h2>¿Qué peso tiene un estudiante de la clase de 100? ¿Y de la de 22?</h2></div>
         </div>
         <div class="cuerpo"><p>Su probabilidad es la de su clase por la suya dentro de ella; el peso es el inverso.</p>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>Los dos, \(647/20 = 32{,}35\): \(\dfrac{5 \cdot 100}{647}\cdot\dfrac{4}{100} = \dfrac{5 \cdot 22}{647}\cdot\dfrac{4}{22} = \dfrac{20}{647} = 0{,}0309\). El \(M_i\) se cancela.</p></div></div></div>
-<p><small>Fuente: cap. 6, módulo 9 (la probabilidad de cada estudiante); las clases 14 (M = 100) y 4 (M = 22) están en classpps.</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>Los dos, \(647/20 = 32{,}35\): \(\dfrac{5 \cdot 100}{647}\cdot\dfrac{4}{100} = \dfrac{5 \cdot 22}{647}\cdot\dfrac{4}{22} = \dfrac{20}{647} = 0{,}0309\). El \(M_i\) se cancela.</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">29 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 9 (la probabilidad de cada estudiante); las clases 14 (M = 100) y 4 (M = 22) están en classpps.</span></span><span class="num">31 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1744,12 +1866,11 @@ svytotal(~acres92, dis_ht)
 <li><mark>Dato</mark> con probabilidades iguales, un estudiante de la clase de 100 pesa 6,7 veces uno de la de 15</li>
 <li><mark>Dato</mark> con PPT y \(m = 4\): 32,35 en las 15 clases</li>
 </ul>
-<div class="caja definicion"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-book"></i>Diseño autoponderado</span><div class="caja-cuerpo"><p>Todas las unidades observadas tienen el mismo peso: \(w = \dfrac{K}{nM_i}\cdot\dfrac{M_i}{m} = \dfrac{K}{nm}\).</p></div></div>
-<p><small>Fuente: cap. 6, módulo 9 (definición y simulador «La cancelación, en vivo»); classes.csv.</small></p></div>
+<div class="caja definicion"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-book"></i>Diseño autoponderado</span><div class="caja-cuerpo"><p>Todas las unidades observadas tienen el mismo peso. Con PPT y \(m\) fijo: \(w = \dfrac{K}{nM_i}\cdot\dfrac{M_i}{m} = \dfrac{K}{nm}\).</p></div></div></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">30 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 9 (definición y simulador «La cancelación, en vivo»); classes.csv.</span></span><span class="num">32 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1776,12 +1897,11 @@ unique(classpps$finalweight)
 <li>\(z_i = \hat{t}_i/\psi_i = 647\,\bar{y}_i\), con \(\psi_i = \pi_i/5 = M_i/647\)</li>
 <li><mark>Dato</mark> clase 14: \(M = 100\), \(\bar{y} = 2{,}0\) horas, \(z = 1294\)</li>
 <li><mark>Dato</mark> total de horas 2232,15, con error estándar (ee) de 311,8</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 9, bloques «HH de dos etapas a mano» y «survey y el diseño autoponderado» (recortados); Lohr 3.ª ed., ec. 6.30. Usa <code>por_clase</code>, del primer bloque del módulo, y <code>classpps</code>.</small></p></div>
+</ul></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">31 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 9, bloques «HH de dos etapas a mano» y «survey y el diseño autoponderado» (recortados); Lohr (2022, ejemplo 6.11). Usa <code>por_clase</code>, del primer bloque del módulo, y <code>classpps</code>.</span></span><span class="num">33 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1792,14 +1912,13 @@ unique(classpps$finalweight)
         </div>
         <div class="cuerpo"><ul>
 <li>Las <strong>UPM</strong>, unidades primarias de muestreo, son las que se sortean primero: aquí, las clases</li>
-<li>Lohr, ej. 6.12: la encuesta de seroprevalencia de COVID-19 en España sorteó secciones censales con PPT y 24 hogares en cada una</li>
-<li><kbd>Lectura</kbd> dentro de cada estrato, muestra casi autoponderada, y la misma carga de trabajo, conocida de antemano, en cada sección</li>
+<li>Lohr (2022, ejemplo 6.12): la encuesta de seroprevalencia de COVID-19 en España sorteó secciones censales con PPT y 24 hogares en cada una</li>
+<li><kbd>Lectura</kbd> en cada estrato, la muestra seleccionada era aproximadamente autoponderada, y cada sección daba más o menos la misma carga de trabajo, conocida de antemano</li>
 <li>Gutiérrez da el mismo motivo: fijar las entrevistas por UPM controla el trabajo de campo</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 9; Lohr 3.ª ed., ej. 6.12; Gutiérrez, §7.3.1.</small></p></div>
+</ul></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">32 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 9; Lohr (2022, ejemplo 6.12); Gutiérrez (2016, §7.3.1).</span></span><span class="num">34 / 43</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1811,11 +1930,12 @@ unique(classpps$finalweight)
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El diseño de Poisson</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar la varianza del HT</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuándo el HT se comporta mal</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>PPT en dos etapas</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-book-open"></i><span>Importancia y active learning</span></div><div class="item-seccion "><i aria-hidden="true" class="fas fa-award"></i><span>Cierre del capítulo 6</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 5 de 6</div>
             <div class="numero-grande">05</div>
             <h2>Importancia y active learning</h2>
-            <div class="gancho"><p>El Hansen–Hurwitz de la sesión 1 se usa fuera de las encuestas con otro nombre: muestreo por importancia.</p></div>
+            <div class="gancho"><p>¿Qué tiene que ver sortear estados con estimar una integral por Monte Carlo?</p></div>
             <a class="enlace-material" href="../capitulo-6-probabilidades-desiguales.html#modulo-10" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: Importancia y active learning <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">33 / 41</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">35 / 43</span></div>
         </div>
     </div>
 </section>
@@ -1834,11 +1954,10 @@ unique(classpps$finalweight)
 <tr><td>Hansen–Hurwitz, \(\dfrac{1}{n}\sum y_i/\psi_i\)</td><td>estimador por importancia</td></tr>
 </tbody></table>
 <p><kbd>Lectura</kbd> La propuesta ideal, \(\psi_i = y_i/t\), da varianza cero, pero exige conocer \(y\).</p>
-<p><mark>Dato</mark> Con los estados, para el total de condados, la propuesta \(\psi \propto\) población da 963 006, y la uniforme, 557 287: lo que anticipaba Raj.</p>
-<p><small>Fuente: cap. 6, módulo 10 (tabla de traducción y bloque «Tres propuestas y sus varianzas exactas»).</small></p></div>
+<p><mark>Dato</mark> Con los estados, para el total de condados, la propuesta \(\psi \propto\) población da 963 006, y la uniforme, 557 287: lo que anticipaba Raj.</p></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">34 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 10 (tabla de traducción y bloque «Tres propuestas y sus varianzas exactas»).</span></span><span class="num">36 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1854,12 +1973,11 @@ unique(classpps$finalweight)
 <li>\(\alpha\) mezcla las propuestas: 0, uniforme; 1, \(\psi \propto\) empleados; 2, \(\psi \propto\) ingreso</li>
 <li><mark>Dato</mark> \(\alpha = 0{,}6\): 1,8 veces menos varianza que la uniforme; \(\alpha = 1\): 1,3 veces</li>
 <li><kbd>Lectura</kbd> la recta del ingreso sobre los empleados corta el eje en 99,9, el 23 % de su media</li>
-</ul>
-<p><small>Fuente: cap. 6, módulo 10 (simulador «El camino hacia la propuesta perfecta»); BigLucy (<code>TeachingSampling</code>), que Gutiérrez, §4.2.4, usa con el ingreso como tamaño.</small></p></div>
+</ul></div>
 </div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">35 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 10 (simulador «El camino hacia la propuesta perfecta»); BigLucy (<code>TeachingSampling</code>), que Gutiérrez (2016, §4.2.4) usa con el ingreso como tamaño.</span></span><span class="num">37 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1873,11 +1991,10 @@ unique(classpps$finalweight)
 <tr><td>sin pesos</td><td>0,288</td><td>0,046</td></tr>
 <tr><td>con pesos \(1/\psi\) (HH)</td><td>0,162</td><td>0,033</td></tr>
 <tr><td>MAS con reemplazo</td><td>0,162</td><td>0,036</td></tr>
-</tbody></table>
-<p><small>Fuente: cap. 6, módulo 10, bloque «Active learning: la tasa de error con y sin pesos» (semilla 2026).</small></p></div>
+</tbody></table></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">36 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 10, bloque «Active learning: la tasa de error con y sin pesos» (semilla 2026).</span></span><span class="num">38 / 43</span></div>
 </section>
 <section class="diapo pregunta">
     
@@ -1892,11 +2009,10 @@ unique(classpps$finalweight)
 <li>Una propuesta con correlación 0,46 con \(y\) puede ser peor que la uniforme</li>
 <li>Con cualquier \(\psi\) conocida y positiva, el estimador es insesgado</li>
 </ol>
-<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>Todas menos la 2: una \(\psi\) que nadie anotó no se puede invertir. La 1, la 3 y la 4 son el resumen de la sección.</p></div></div></div>
-<p><small>Fuente: cap. 6, módulo 11, pregunta 13 de la autoevaluación.</small></p></div>
+<div class="paso"><div class="caja respuesta"><span class="caja-etiqueta"><i aria-hidden="true" class="fas fa-check"></i>Respuesta</span><div class="caja-cuerpo"><p>Todas menos la 2: una \(\psi\) que nadie anotó no se puede invertir. La 1, la 3 y la 4 son el resumen de la sección.</p></div></div></div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">37 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 11, pregunta 13 de la autoevaluación.</span></span><span class="num">39 / 43</span></div>
 </section>
 <section class="diapo idea">
     <div class="marco">
@@ -1904,7 +2020,7 @@ unique(classpps$finalweight)
         <h2>La condición que no se negocia: \(\psi\) conocida y positiva</h2>
         <div class="cuerpo"><p>Una unidad con \(\psi = 0\) no entra en ninguna estimación, y un conjunto de datos recogido «según llegaba» no tiene \(\psi\) conocida: ninguna ponderación posterior lo arregla del todo.</p></div>
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">38 / 41</span></div>
+    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">40 / 43</span></div>
 </section>
 <section class="diapo dividida seccion" data-tipo="seccion">
     <div class="marco">
@@ -1916,11 +2032,12 @@ unique(classpps$finalweight)
             <div class="lista-secciones"><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>El diseño de Poisson</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Estimar la varianza del HT</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Cuándo el HT se comporta mal</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>PPT en dos etapas</span></div><div class="item-seccion hecha"><i aria-hidden="true" class="fas fa-book-open"></i><span>Importancia y active learning</span></div><div class="item-seccion actual"><i aria-hidden="true" class="fas fa-award"></i><span>Cierre del capítulo 6</span></div></div>
         </div>
         <div class="principal">
+            <div class="parte">Parte 6 de 6</div>
             <div class="numero-grande">06</div>
             <h2>Cierre del capítulo 6</h2>
-            
+            <div class="gancho"><p>Un elefante pesado, cincuenta por estimar y un estimador insesgado. ¿Te fías?</p></div>
             <a class="enlace-material" href="../capitulo-6-probabilidades-desiguales.html#modulo-11" target="_blank" rel="noopener"><i aria-hidden="true" class="fas fa-book-open"></i> Leer en el material: Autoevaluación y ejercicios guiados <i aria-hidden="true" class="fas fa-arrow-right"></i></a>
-            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">39 / 41</span></div>
+            <div class="pie" style="left:72px;right:72px"><span></span><span></span><span class="num">41 / 43</span></div>
         </div>
     </div>
 </section>
@@ -1929,18 +2046,18 @@ unique(classpps$finalweight)
     <div class="marco">
         <div class="cabecera">
             <div class="ficha-icono"><i aria-hidden="true" class="fas fa-award"></i></div>
-            <div><div class="antetitulo">Cierre del capítulo 6</div><h2>Lo que te llevas del capítulo</h2></div>
+            <div><div class="antetitulo">Cierre del capítulo 6</div><h2>Lo que te llevas del capítulo: insesgado no basta</h2></div>
         </div>
         <div class="cuerpo"><ul>
-<li>Poisson regala la varianza más simple, a cambio de un \(n\) aleatorio que la razón corrige</li>
-<li>La varianza del HT pide \(\pi_{kl}\); sin ellas, la aproximación <strong>con reemplazo</strong>, conservadora</li>
-<li>El elefante es \(y\) grande con \(\pi\) pequeña: se evita <strong>al diseñar</strong>, no borrando datos</li>
+<li><strong>¿Te fías del elefante?</strong> No: una \(y\) grande con \(\pi\) pequeña arruina el HT. Se evita sobre todo <strong>al diseñar</strong>, nunca borrando datos</li>
+<li>Para saber cuánto fiarse hay que estimar la varianza: pide \(\pi_{kl}\); sin ellas, la aproximación <strong>con reemplazo</strong>, que suele ser conservadora</li>
+<li>Poisson da la varianza más simple, a cambio de un \(n\) aleatorio que la razón corrige</li>
 <li>PPT arriba y \(m\) fijo abajo: diseño <strong>autoponderado</strong>, el de las encuestas de hogares</li>
 <li>En ciencia de datos, pesos \(1/\psi\) con \(\psi\) <strong>conocida y positiva</strong></li>
 </ul></div>
         <div class="firma-cierre">Javier Mauricio Sierra</div>
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">40 / 41</span></div>
+    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">42 / 43</span></div>
 </section>
 <section class="diapo ">
     
@@ -1956,14 +2073,13 @@ unique(classpps$finalweight)
 <div class="flecha-flujo">→</div>
 <div class="paso-flujo"><span class="num">3</span><span class="t">Ejercicio guiado 4</span><span class="d">Poisson frente al sistemático, con counties y waterarea</span></div>
 <div class="flecha-flujo">→</div>
-<div class="paso-flujo"><span class="num">4</span><span class="t">Ejercicios 5 y 6</span><span class="d">Gutiérrez §4.5, a mano y con el código que lo comprueba</span></div>
+<div class="paso-flujo"><span class="num">4</span><span class="t">Ejercicios 5 y 6</span><span class="d">Gutiérrez (2016, §4.5), a mano y con el código que lo comprueba</span></div>
 <div class="flecha-flujo">→</div>
 <div class="paso-flujo"><span class="num">5</span><span class="t">Hacia el capítulo 7</span><span class="d">estratos, UPM con PPT, submuestreo y pesos ajustados, todo a la vez</span></div>
-</div>
-<p><small>Fuente: cap. 6, módulo 11 (autoevaluación, ejercicios guiados y «Hacia el capítulo 7»).</small></p></div>
+</div></div>
         
     </div>
-    <div class="pie"><span class="sello">Capítulo 6 · Probabilidades desiguales</span><span>Muestreo Estadístico · UnBosque</span><span class="num">41 / 41</span></div>
+    <div class="pie con-fuente"><span class="sello fuente"><span>Fuente: cap. 6, módulo 11 (autoevaluación, ejercicios guiados y «Hacia el capítulo 7»).</span></span><span class="num">43 / 43</span></div>
 </section>
         </div>
     </main>
@@ -1998,7 +2114,7 @@ unique(classpps$finalweight)
 
     <div id="panel-presentador">
         <div class="barra">
-            <div><span id="p-contador"></span> · <span id="p-titulo"></span></div>
+            <div><span id="p-contador"></span> · <span id="p-titulo"></span> <span id="p-ritmo" class="ritmo"></span></div>
             <div class="reloj"><span id="p-cronometro">00:00</span><small id="p-hora"></small></div>
         </div>
         <div class="hueco" id="p-hueco"></div>
@@ -2012,7 +2128,7 @@ unique(classpps$finalweight)
         </div>
     </div>
 
-    <script id="datos-mazo" type="application/json">{"config": {"asignatura": "Muestreo Estadístico", "numero": "6", "titulo": "Probabilidades desiguales", "ra": "", "horas": "", "stack": [], "institucion": "Universidad El Bosque", "sigla": "UnBosque", "unidad": "Capítulo", "storageKey": "unbosque_muestreo_estadístico_6"}, "diapos": [{"titulo": "Portada", "seccion": "", "k": -1, "notas": ""}, {"titulo": "Hoja de ruta", "seccion": "", "k": -1, "notas": ""}, {"titulo": "El diseño de Poisson", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Minuto 0. Pregunta de arranque: ¿cómo se sortea una muestra de transacciones que todavía no han ocurrido?<\/p>"}, {"titulo": "Lo que traemos de la sesión 1", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Repaso de dos minutos. Si alguien no estuvo en la sesión 1, su diapositiva 4 explica las marcas. Los divisores de hoy van de 01 a 05: en el capítulo son los módulos 6 a 10, que es lo que dicen las fuentes al pie. Los bloques de código son una sola sesión de R; el pie de cada código dice qué objetos toma de bloques anteriores. Cerrar el repaso con la pregunta de las transacciones, que contesta la diapositiva siguiente.<\/p>"}, {"titulo": "Poisson: cada unidad lanza su propia moneda", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Cada unidad se decide en el momento, sin conocer las que vendrán. Ningún diseño de tamaño fijo puede decidir así, de forma definitiva, cada unidad al llegar: los que hay para flujos, como el muestreo de reservorio, deciden de forma provisional y pueden sacar después una unidad de la muestra. El nombre viene de los «ensayos de Poisson», ensayos de Bernoulli independientes con probabilidades distintas; no tiene que ver con la distribución de Poisson. California, con \\(\\pi = 1\\), es una moneda que siempre sale cara.<\/p>"}, {"titulo": "El tamaño de muestra es aleatorio: con los estados, \\(n_s = 10\\) solo el 16 % de las veces", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Con monedas independientes las probabilidades se multiplican: \\(0{,}7 \\times 0{,}5\\), \\(0{,}3 \\times 0{,}5 + 0{,}7 \\times 0{,}5\\) y \\(0{,}3 \\times 0{,}5\\). Con 51 monedas, la pestaña Python hace lo mismo moneda por moneda (programación dinámica). La leyenda de la foto dice \\(n\\); es el \\(n_s\\) del título. En vivo, el deslizador del simulador multiplica todas las \\(\\pi\\): preguntar qué le pasa al cv de \\(n_s\\) si el presupuesto baja a la mitad.<\/p>"}, {"titulo": "Con \\(\\pi_{kl} = \\pi_k\\pi_l\\), la independencia da la varianza más simple", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>\\(\\Delta_{kl} = \\pi_{kl} - \\pi_k\\pi_l\\) es la covarianza de las indicadoras, y en Poisson vale 0. \\(V\\) suma sobre toda la población; su estimador, solo sobre la muestra, con \\(\\pi_k^2\\) abajo. Es la varianza más simple del capítulo, y vuelve en el módulo 8: deja ver el elefante término a término.<\/p>"}, {"titulo": "Con esta semilla salieron 8 estados, y el HT quedó a menos de un error estándar", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Proyectar. Recortado: se quitan los comentarios y la cuenta de las dos monedas. Usa las \\(\\pi\\) del módulo 5 (\\(n = 10\\), California forzosa). La diferencia, 3143 − 1896 = 1247, es menos de un error estándar. <code>rbinom(51, 1, π)<\/code> es la moneda de la diapositiva del algoritmo con otro flujo de números: con la misma semilla da 8 estados, y <code>runif(51) &lt; π<\/code> da 15, la primera de las cinco muestras del bloque del módulo 6. Las dos son Poisson; solo cambia qué números consume cada una.<\/p>"}, {"titulo": "Con \\(\\pi_k = n\\,y_k/t\\), ¿qué pasa con la varianza del HT de Poisson?", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p><strong>Uso:<\/strong> un minuto, por escrito; después, revelar. Lo esperable es que muchos digan «cero». Son tres de las cuatro opciones del material. La idea central del capítulo da varianza cero solo con tamaño fijo. La diapositiva siguiente lo muestra con los estados. La pregunta 8, numérica, sale de aquí: con las 51 \\(\\pi\\) iguales a 10/51, \\(V(n_s) = 8{,}04\\), frente a 5,83 con \\(\\pi \\propto\\) población.<\/p>"}, {"titulo": "Con \\(\\pi \\propto y\\), el HT de Poisson solo depende de cuántas unidades salen", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Con tamaño fijo esas \\(\\pi\\) darían varianza cero; con Poisson, todo el error viene del tamaño aleatorio. No es exactamente 50 % y 80 % porque California entra siempre y aporta lo mismo en todas las muestras. El corrector de Gutiérrez, \\(N\\,\\hat{t}_{y,\\pi}/\\hat{N}_\\pi\\), deja el ECM en 959 401. La razón queda cerca de los diseños de tamaño fijo del módulo 5, a cambio de un sesgo pequeño (capítulo 3). La varianza exacta del HT es 1 604 349; el ECM de 1 574 244 es su versión simulada.<\/p>"}, {"titulo": "Poisson paga su \\(n\\) aleatorio: deff 3,51, y con la razón, 1,69", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Solo el sistemático con la lista ordenada le gana al MAS sin reemplazo. El de Tillé es un πPT de tamaño fijo con todas las \\(\\pi_{kl}\\) positivas; está en el «Para profundizar» del módulo 5 y no se expone. Faltan tres filas de la tabla del material: el MAS con reemplazo (557 287; 1,22), Brewer (715 020; 1,56, con 4000 réplicas) y el de máxima entropía (723 607; 1,58). Las cifras son <code>disenosCounties<\/code> de <code>cap6_datos.json<\/code>. El ejercicio 4 compara Poisson con el sistemático: no hacer aquí esa cuenta. Transición: varianzas exactas como estas solo existen cuando se conoce la población; con una muestra, hay que estimarlas.<\/p>"}, {"titulo": "Estimar la varianza del HT", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Minuto 22. Pregunta de arranque: el HT suma términos \\((y_k/\\pi_k)\\,I_k\\); ¿qué hace falta saber de dos indicadoras para la varianza de una suma?<\/p>"}, {"titulo": "La varianza del HT se puede escribir de dos maneras", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Son la misma varianza escrita de dos maneras. \\(\\pi_k\\pi_l - \\pi_{kl}\\) mide cuánto se excluyen las dos unidades; en Poisson vale 0. SYG apareció en el capítulo 2, módulo 3.<\/p>"}, {"titulo": "Con las tiendas, los pares con D aportan casi toda la varianza", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Cada barra es \\((\\pi_k\\pi_l - \\pi_{kl})(y_k/\\pi_k - y_l/\\pi_l)^2\\). En los tres pares con D el primer factor es menor que en los otros tres. El módulo 4 cargaba las tres cuartas partes de la varianza a las muestras sin D, y aquí casi toda va a los pares con D: no se contradicen, son dos maneras de repartir la misma suma (entre muestras o entre pares). Las dos señalan que el cociente de D queda demasiado lejos.<\/p>"}, {"titulo": "Estimada con una muestra, la forma HT puede salir negativa; SYG, en este diseño, no", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Las dos son insesgadas si todas las \\(\\pi_{kl}\\) son positivas; la de SYG, además, solo con tamaño fijo. En la forma HT, el término de \\(k = l\\) es \\((1 - \\pi_k)\\,y_k^2/\\pi_k^2\\). Una varianza negativa no tiene sentido, y aquí sale en tres de las seis muestras.<\/p>"}, {"titulo": "agpps: con las mismas \\(\\pi_{kl}\\), la forma HT da un error estándar seis veces mayor", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Proyectar. <code>Pmat<\/code> lo arma el bloque anterior del material: las columnas <code>JtProb<\/code> del archivo como matriz, con la diagonal sustituida por las \\(\\pi\\) (<code>diag(Pmat) &lt;- agpps$SelectionProb<\/code>); en el archivo la diagonal vale 0, y sin ese paso <code>survey<\/code> devuelve <code>NaN<\/code>. El archivo trae algo que casi ningún archivo trae. Con SYG, el intervalo es 936,3 ± 23 millones de acres, y el total verdadero de agpop (capítulo 1), 943 951 718, cae dentro. La aproximación con reemplazo queda cerca de SYG; se explica dos diapositivas más adelante.<\/p>"}, {"titulo": "Mismos datos, mismas \\(\\pi_{kl}\\), errores estándar de 70,5 y 11,7 millones: ¿qué pasa?", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p><strong>Uso:<\/strong> un minuto, voto a mano alzada; después, revelar. La tentación es la 1, el error de programación. Lohr (§6.4.1 y ej. 6.10) señala la forma HT como la errática. Son tres de las cuatro opciones del material. Un error estándar de 70 millones implicaría un cv de cerca del 7,5 % para un diseño construido para ser preciso. La cuarta opción del material dice que SYG deja fuera los términos de \\(k = l\\): no, los absorbe al escribir la suma con diferencias al cuadrado. Cuenta propia, que no está en el capítulo: con <code>acres87<\/code>, la variable con que se hicieron las \\(\\pi\\), la forma HT da un ee de 71,6 millones y SYG, de 1,24 acres. Es el ejercicio 3: no decir las cifras.<\/p>"}, {"titulo": "Casi nunca hay \\(\\pi_{kl}\\): se estima como si fuera con reemplazo", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Lohr la recomienda en general. Con cientos de UPM, el exceso se vuelve despreciable; por eso las encuestas reales declaran sus UPM «con reemplazo» (capítulo 7). Así se estimó el error estándar del sistemático en el módulo 5 (unos 1005). El «Para profundizar» del módulo 7 trae la aproximación de Hájek–Deville, más fina y también sin \\(\\pi_{kl}\\): con los estados, 726 308 frente a la exacta de 723 607; no se expone.<\/p>"}, {"titulo": "Qué estimador usar depende de lo que se sepa del diseño", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>La tabla del material añade, en la última fila, la de Hájek–Deville de su «Para profundizar». El sistemático ni siquiera tiene todas sus \\(\\pi_{kl}\\) positivas. Transición: con tamaño fijo y todo bien estimado, ¿puede el HT seguir siendo un mal estimador?<\/p>"}, {"titulo": "Cuándo el HT se comporta mal", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Minuto 42. El módulo 5 lo anticipa: con <code>waterarea<\/code>, el πPT pierde (deff 9) por un solo estado, Alaska, con una \\(\\pi\\) de 0,023 y el 36 % del agua del país. Salió en la sesión 1: recordarlo en una frase.<\/p>"}, {"titulo": "Bajo Poisson, cada unidad aporta \\((1/\\pi_k - 1)\\,y_k^2\\) a la varianza", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Es la varianza de Poisson del módulo 6, la más simple, que deja ver el problema término a término. El título no da la respuesta a propósito: la pregunta llega después de los veinte negocios. El total buscado son unas 50 veces el peso de un elefante: con el mediano se queda casi 50 veces corto, con otro se pasa casi 100 veces. Si \\(\\pi_k = 1\\), el término vale cero.<\/p>"}, {"titulo": "Veinte negocios y un elefante con el área mínima y el 82 % de las ventas", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Es la tienda D del módulo 1 al revés: allí el área anticipaba las ventas; aquí las contradice. El HT oscila entre dos mundos.<\/p>"}, {"titulo": "El elefante pone el 99,95 % de la varianza: ¿por qué?", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p><strong>Uso:<\/strong> un minuto, por escrito, razonando con la fórmula de Poisson; después, revelar. Son tres de las cuatro opciones del material, sin su gráfico: en el material la pregunta se hace sobre el gráfico de aportes con la \\(\\pi\\) del elefante en 0,02. Aquí va antes del gráfico, y la diapositiva siguiente lo muestra moviendo su \\(\\pi\\).<\/p>"}, {"titulo": "Subir la \\(\\pi\\) del elefante hunde la varianza; con \\(\\pi = 1\\), su término vale cero", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Cuatro pasos: la curva, el punto de su \\(\\pi\\) por área (1113 millones), el de 0,005 (15 376 millones) y el de 0,5 (78 millones). El material dice «casi 200»: 15 376/78. El eje está en porcentaje para que se lea; el simulador del material lo dibuja en escala logarítmica, aporte por aporte. La curva es la fórmula de la diapositiva con <code>elefante.y<\/code> y <code>piBase<\/code> de <code>cap6_datos.json<\/code>, en una malla densa que pasa por los ocho puntos de <code>elefante.malla<\/code>.<\/p>"}, {"titulo": "El elefante se evita antes, al diseñar, al estimar o después", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Son reglas prácticas del autor, ordenadas por el momento en que se aplican. Lohr cierra así la historia de Basu: con el peso de cada elefante hace tres años, conocido para los 50, el estimador de razón es razonable salga el que salga. No salva el ejemplo de los 20 negocios: allí la auxiliar sería la misma área que no anticipa las ventas del elefante.<\/p>"}, {"titulo": "Borrar la observación rara no es una defensa contra el elefante", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Cierra la advertencia del módulo 8. El mismo problema aparece en ciencia de datos con pesos \\(1/\\psi\\) y \\(\\psi\\) muy pequeñas: lo retoma la última sección.<\/p>"}, {"titulo": "PPT en dos etapas", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>Minuto 56. En el capítulo 5, las escuelas se sorteaban con probabilidades iguales y los pesos quedaban muy desiguales (40,9 a 137,6 en schools). Aquí se arregla sorteando las UPM con PPT.<\/p>"}, {"titulo": "classes: 5 de 15 clases con PPT y 4 estudiantes en cada una", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>\\(M_i\\) y \\(K\\) se escriben como en el capítulo 5. Salieron las clases 1, 4, 9, 10 y 14. Lohr no dice con qué algoritmo las sorteó; con esas \\(\\pi\\) serviría cualquiera de los del módulo 5. Una clase grande tiene más probabilidad de salir y, dentro de ella, cada estudiante tiene menos, en la misma proporción.<\/p>"}, {"titulo": "¿Qué peso tiene un estudiante de la clase de 100? ¿Y de la de 22?", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p><strong>Uso:<\/strong> dos minutos, en papel; después, revelar. Quien termine pronto, que pruebe con la clase 1 (M = 44). Es la cuenta que el módulo 9 hace en general. La diapositiva siguiente lo muestra para las 15 clases del marco y lo contrasta con el sorteo de probabilidades iguales.<\/p>"}, {"titulo": "Con PPT y \\(m\\) fijo, todos los estudiantes pesan lo mismo", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>Dos pasos: primero las barras con probabilidades iguales, \\(w = (N/n)\\,M_i/m = 0{,}75\\,M_i\\), de 11,25 a 75; después la línea de 32,35. Las barras usan las fórmulas del simulador. Contra las clases sorteadas, la razón es 4,5 (la de 100 frente a la de 22). Con un peso común, la media estimada es la media simple de los datos.<\/p>"}, {"titulo": "Cada clase estima el total, y la varianza sale de su dispersión", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>Proyectar. <code>por_clase<\/code> lo arma el primer bloque del módulo, con \\(M_i\\), \\(\\bar{y}_i\\) y \\(\\hat{t}_i = M_i\\,\\bar{y}_i\\) de cada clase; la línea de <code>svydesign<\/code> se partió en dos. Las clases se sortearon sin reemplazo, pero se analizan como si fuera con reemplazo: la dispersión de los \\(z_i\\) entre clases recoge las dos etapas a la vez. Con \\(n/N = 5/15\\), Lohr advierte que este ee probablemente sobrestima. La media es 3,45 horas (ee 0,48). Para cerrar, la pregunta 12 del material: ¿por qué pesan todos exactamente 32,35? Es estructura, no suerte, y <code>survey<\/code> usa los pesos tal como llegan (en schools, capítulo 5, siguen dispares).<\/p>"}, {"titulo": "Muchas encuestas grandes en persona sortean sus unidades primarias con PPT", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>Lo de la encuesta española no se recalcula: es lo que cuenta Lohr, por eso no lleva Dato. Analizar las UPM como si se hubieran sorteado con reemplazo, y estimar la varianza solo con la dispersión entre ellas, es la base de las encuestas complejas: en esa literatura se llama «conglomerado último» (<em>ultimate cluster<\/em>), y el capítulo 7 (módulo 1) lo usa con los totales de las UPM dentro de cada estrato.<\/p>"}, {"titulo": "Importancia y active learning", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Minuto 70. Pregunta de arranque: ¿qué tiene que ver sortear estados con estimar una integral por Monte Carlo?<\/p>"}, {"titulo": "El PPT con reemplazo es el muestreo por importancia", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Con \\(y \\ge 0\\) y \\(\\psi_i = y_i/t\\), cada extracción da \\(y_i/\\psi_i = t\\): siempre la misma cifra. Es la idea central del módulo 1 llevada al extremo. En la práctica se busca una \\(\\psi\\) parecida a \\(y\\) con una variable barata que se conozca para todas las unidades. La tabla del material tiene una fila más: el total \\(t\\), que en importancia es la suma o la integral de \\(f\\). El bloque de las tres propuestas añade la tercera, \\(\\psi \\propto\\) condados, la propia \\(y\\), con varianza 0; las otras dos son las del criterio de Raj de la sesión 1, con 10 extracciones: una correlación de 0,46 con la población no basta.<\/p>"}, {"titulo": "BigLucy: mezclar la propuesta con algo de uniforme le gana a la propuesta sola", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Abrir el simulador desde el divisor y mover \\(\\alpha\\): en 0, la varianza es 5,1 × 10¹²; en 0,6, 2,9 × 10¹², el mínimo de la malla; en 1, sube a 4,0 × 10¹²; de 1 a 2 cae a cero, pero ese tramo exige conocer el ingreso. La correlación de los empleados con el ingreso es 0,64, y aun así la propuesta sola mejora poco: una empresa pequeña tiene más ingreso por empleado que una grande. No hay un elefante; la varianza está repartida entre miles de empresas. La parte uniforme hace el papel de ese intercepto. Es la <strong>mezcla defensiva<\/strong> (<em>defensive mixture<\/em>): pone un piso a las \\(\\psi\\) y un techo a los pesos \\(1/\\psi\\), como la inclusión forzosa del módulo 8.<\/p>"}, {"titulo": "Active learning: con pesos \\(1/\\psi\\), la tasa de error sale insesgada", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Sin pesos, la muestra está llena de imágenes difíciles y la tasa sale casi al doble. Con pesos es insesgada y algo más precisa que el MAS. En la práctica, las etiquetas que elige el <em>active learning<\/em> sirven para reentrenar; si con ellas mismas se mide el error, el modelo parece mejor de lo que es. El <em>replay<\/em> priorizado del aprendizaje por refuerzo y la evaluación <em>off-policy<\/em> usan el mismo esquema, y pesos con \\(\\psi\\) muy pequeñas reproducen el elefante.<\/p>"}, {"titulo": "Sobre muestreo por importancia, ¿qué es cierto?", "seccion": "Importancia y active learning", "k": 4, "notas": "<p><strong>Uso:<\/strong> dos minutos, marcar en papel; después, revelar. Es de repaso: cuatro afirmaciones sobre lo visto en esta sección; esperar el desacuerdo en la 2. Son las cuatro opciones del material, en otro orden, y es la última pregunta de su autoevaluación.<\/p>"}, {"titulo": "La condición que no se negocia: \\(\\psi\\) conocida y positiva", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Es el sesgo de selección del capítulo 1. Ponderar después (capítulo 8) es una reparación aproximada, no una garantía.<\/p>"}, {"titulo": "Cierre del capítulo 6", "seccion": "Cierre del capítulo 6", "k": 5, "notas": "<p>Minuto 85.<\/p>"}, {"titulo": "Lo que te llevas del capítulo", "seccion": "Cierre del capítulo 6", "k": 5, "notas": "<p>Retomar las dos sesiones con la idea central: la varianza es pequeña cuando \\(y_k/\\pi_k\\) cambia poco. El capítulo 7 junta estratos, conglomerados y probabilidades desiguales en las encuestas complejas.<\/p>"}, {"titulo": "Para la próxima semana", "seccion": "Cierre del capítulo 6", "k": 5, "notas": "<p>El ejercicio 3 es el πPT en estado puro, con la variable con la que se construyeron las \\(\\pi\\): anunciarlo sin dar el resultado. El 4 compara las dos varianzas exactas: tampoco adelantar la cifra. Los ejercicios 5 y 6 se pueden hacer a mano; sus soluciones corren solas. El capítulo 7 responde la pregunta que el software hace inevitable: cómo se estima la varianza cuando el diseño es todo eso a la vez y nadie conoce las \\(\\pi_{kl}\\).<\/p>"}], "secciones": [{"titulo": "El diseño de Poisson", "icono": "fa-book-open", "primera": 2, "diapos": [2, 3, 4, 5, 6, 7, 8, 9, 10]}, {"titulo": "Estimar la varianza del HT", "icono": "fa-book-open", "primera": 11, "diapos": [11, 12, 13, 14, 15, 16, 17, 18]}, {"titulo": "Cuándo el HT se comporta mal", "icono": "fa-book-open", "primera": 19, "diapos": [19, 20, 21, 22, 23, 24, 25]}, {"titulo": "PPT en dos etapas", "icono": "fa-book-open", "primera": 26, "diapos": [26, 27, 28, 29, 30, 31]}, {"titulo": "Importancia y active learning", "icono": "fa-book-open", "primera": 32, "diapos": [32, 33, 34, 35, 36, 37]}, {"titulo": "Cierre del capítulo 6", "icono": "fa-award", "primera": 38, "diapos": [38, 39, 40]}], "iconos": {}, "graficas": {}}</script>
+    <script id="datos-mazo" type="application/json">{"config": {"asignatura": "Muestreo Estadístico", "numero": "6", "titulo": "Probabilidades desiguales", "ra": "", "horas": "", "stack": [], "institucion": "Universidad El Bosque", "sigla": "UnBosque", "unidad": "Capítulo", "duracion": 90.0, "storageKey": "unbosque_muestreo_estadístico_6"}, "diapos": [{"titulo": "Portada", "seccion": "", "k": -1, "notas": ""}, {"titulo": "Hoja de ruta", "seccion": "", "k": -1, "notas": ""}, {"titulo": "Pesas un elefante para estimar los 50 del circo. Tu estimador es insesgado: ¿te fías?", "seccion": "", "k": -1, "notas": "<p>Minuto 0. Votación rápida: ¿se fían o no? Pedir una razón a cada bando. Recordar que «insesgado» salió bien parado en la sesión 1. No hacer la cuenta: llega en el módulo 8, y el cierre vuelve a la votación.<\/p>\n<p><strong>Transición:<\/strong> para juzgar un estimador hay que leer su varianza, y el diseño donde se lee mejor es el de Poisson.<\/p>"}, {"titulo": "El diseño de Poisson", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Minuto 3. Con una moneda distinta para cada unidad: el diseño más fácil de sortear y de analizar, a cambio de no saber cuántas unidades saldrán.<\/p>"}, {"titulo": "Lo que traemos de la sesión 1", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Repaso de dos minutos. Si alguien no estuvo en la sesión 1, su diapositiva «Cada cifra trae su fuente…» explica las marcas. Los divisores de hoy van de 01 a 05: en el capítulo son los módulos 6 a 10, que es lo que dicen las fuentes al pie. Los bloques de código son una sola sesión de R; el pie de cada código dice qué objetos toma de bloques anteriores. Cerrar el repaso con la pregunta de las transacciones, que contesta la diapositiva siguiente.<\/p>"}, {"titulo": "Poisson: cada unidad lanza su propia moneda", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Cada unidad se decide en el momento, sin conocer las que vendrán. Ningún diseño de tamaño fijo puede decidir así, de forma definitiva, cada unidad al llegar: los que hay para flujos, como el muestreo de reservorio, deciden de forma provisional y pueden sacar después una unidad de la muestra. El nombre viene de los «ensayos de Poisson», ensayos de Bernoulli independientes con probabilidades distintas; no tiene que ver con la distribución de Poisson. California, con \\(\\pi = 1\\), es una moneda que siempre sale cara.<\/p>"}, {"titulo": "El tamaño de muestra es aleatorio: con los estados, \\(n_s = 10\\) solo el 16 % de las veces", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Con monedas independientes las probabilidades se multiplican: \\(0{,}7 \\times 0{,}5\\), \\(0{,}3 \\times 0{,}5 + 0{,}7 \\times 0{,}5\\) y \\(0{,}3 \\times 0{,}5\\). Con 51 monedas, la pestaña Python hace lo mismo moneda por moneda (programación dinámica). La leyenda de la foto dice \\(n\\); es el \\(n_s\\) del título. En vivo, el deslizador del simulador multiplica todas las \\(\\pi\\): preguntar qué le pasa al cv de \\(n_s\\) si el presupuesto baja a la mitad.<\/p>"}, {"titulo": "Con \\(\\pi_{kl} = \\pi_k\\pi_l\\), la independencia da la varianza más simple", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>\\(\\Delta_{kl} = \\pi_{kl} - \\pi_k\\pi_l\\) es la covarianza de las indicadoras, y en Poisson vale 0. \\(V\\) suma sobre toda la población; su estimador, solo sobre la muestra, con \\(\\pi_k^2\\) abajo. Es la varianza más simple del capítulo, y vuelve en el módulo 8: deja ver el elefante término a término.<\/p>"}, {"titulo": "Con esta semilla salieron 8 estados, y el HT quedó a menos de un error estándar", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Proyectar. Recortado: se quitan los comentarios y la cuenta de las dos monedas. Usa las \\(\\pi\\) del módulo 5 (\\(n = 10\\), California forzosa). La diferencia, 3143 − 1896 = 1247, es menos de un error estándar. <code>rbinom(51, 1, π)<\/code> es la moneda de la diapositiva del algoritmo con otro flujo de números: con la misma semilla da 8 estados, y <code>runif(51) &lt; π<\/code> da 15, la primera de las cinco muestras del bloque del módulo 6. Las dos son Poisson; solo cambia qué números consume cada una.<\/p>"}, {"titulo": "Con \\(\\pi_k = n\\,y_k/t\\), ¿qué pasa con la varianza del HT de Poisson?", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p><strong>Uso:<\/strong> un minuto, por escrito; después, revelar. Lo esperable es que muchos digan «cero». Son tres de las cuatro opciones del material. La idea central del capítulo da varianza cero solo con tamaño fijo. La diapositiva siguiente lo muestra con los estados. La pregunta 8, numérica, sale de aquí: con las 51 \\(\\pi\\) iguales a 10/51, \\(V(n_s) = 8{,}04\\), frente a 5,83 con \\(\\pi \\propto\\) población.<\/p>"}, {"titulo": "Con \\(\\pi \\propto y\\), el HT de Poisson solo depende de cuántas unidades salen", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Con tamaño fijo esas \\(\\pi\\) darían varianza cero; con Poisson, todo el error viene del tamaño aleatorio. No es exactamente 50 % y 80 % porque California entra siempre y aporta lo mismo en todas las muestras. El corrector de Gutiérrez, \\(N\\,\\hat{t}_{y,\\pi}/\\hat{N}_\\pi\\), deja el ECM en 959 401. La razón queda cerca de los diseños de tamaño fijo del módulo 5, a cambio de un sesgo pequeño (capítulo 3). La varianza exacta del HT es 1 604 349; el ECM de 1 574 244 es su versión simulada.<\/p>"}, {"titulo": "Poisson paga su \\(n\\) aleatorio: deff 3,51, y con la razón, 1,69", "seccion": "El diseño de Poisson", "k": 0, "notas": "<p>Solo el sistemático con la lista ordenada le gana al MAS sin reemplazo. El de Tillé es un πPT de tamaño fijo con todas las \\(\\pi_{kl}\\) positivas; está en el «Para profundizar» del módulo 5 y no se expone. Faltan tres filas de la tabla del material: el MAS con reemplazo (557 287; 1,22), Brewer (715 020; 1,56, con 4000 réplicas) y el de máxima entropía (723 607; 1,58). Las cifras son <code>disenosCounties<\/code> de <code>cap6_datos.json<\/code>. El ejercicio 4 compara Poisson con el sistemático: no hacer aquí esa cuenta. Transición: varianzas exactas como estas solo existen cuando se conoce la población; con una muestra, hay que estimarlas.<\/p>"}, {"titulo": "Estimar la varianza del HT", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Minuto 24. Estimar el total pide las \\(\\pi\\); estimar su varianza pide además las \\(\\pi_{kl}\\), las probabilidades de que cada par salga junto. Preguntar: el HT suma términos \\((y_k/\\pi_k)\\,I_k\\); ¿qué hace falta saber de dos indicadoras para la varianza de una suma?<\/p>"}, {"titulo": "La varianza del HT se puede escribir de dos maneras", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Son la misma varianza escrita de dos maneras. \\(\\pi_k\\pi_l - \\pi_{kl}\\) mide cuánto se excluyen las dos unidades; en Poisson vale 0. SYG apareció en el capítulo 2, módulo 3.<\/p>"}, {"titulo": "Con las tiendas, los pares con D aportan casi toda la varianza", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Cada barra es \\((\\pi_k\\pi_l - \\pi_{kl})(y_k/\\pi_k - y_l/\\pi_l)^2\\). En los tres pares con D el primer factor es menor que en los otros tres. El módulo 4 cargaba las tres cuartas partes de la varianza a las muestras sin D, y aquí casi toda va a los pares con D: no se contradicen, son dos maneras de repartir la misma suma (entre muestras o entre pares). Las dos señalan que el cociente de D queda demasiado lejos.<\/p>"}, {"titulo": "Estimada con una muestra, la forma HT puede salir negativa; SYG, en este diseño, no", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Las dos son insesgadas si todas las \\(\\pi_{kl}\\) son positivas; la de SYG, además, solo con tamaño fijo. En la forma HT, el término de \\(k = l\\) es \\((1 - \\pi_k)\\,y_k^2/\\pi_k^2\\). Una varianza negativa no tiene sentido, y aquí sale en tres de las seis muestras.<\/p>"}, {"titulo": "agpps: con las mismas \\(\\pi_{kl}\\), la forma HT da un error estándar seis veces mayor", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Proyectar. <code>Pmat<\/code> lo arma el bloque anterior del material: las columnas <code>JtProb<\/code> del archivo como matriz, con la diagonal sustituida por las \\(\\pi\\) (<code>diag(Pmat) &lt;- agpps$SelectionProb<\/code>); en el archivo la diagonal vale 0, y sin ese paso <code>survey<\/code> devuelve <code>NaN<\/code>. El archivo trae algo que casi ningún archivo trae. Con SYG, el intervalo es 936,3 ± 23 millones de acres, y el total verdadero de agpop (capítulo 1), 943 951 718, cae dentro. La aproximación con reemplazo queda cerca de SYG; se explica dos diapositivas más adelante.<\/p>"}, {"titulo": "Mismos datos, mismas \\(\\pi_{kl}\\), errores estándar de 70,5 y 11,7 millones: ¿qué pasa?", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p><strong>Uso:<\/strong> un minuto, voto a mano alzada; después, revelar. La tentación es la 1, el error de programación. Lohr (2022, §6.4.1; ejemplo 6.10) descarta la forma HT por inestable. Son tres de las cuatro opciones del material. Un error estándar de 70 millones implicaría un cv de cerca del 7,5 % para un diseño construido para ser preciso. La cuarta opción del material dice que SYG deja fuera los términos de \\(k = l\\): no, los absorbe al escribir la suma con diferencias al cuadrado. El ejercicio 3 calcula SYG con <code>acres87<\/code>, la variable con que se hicieron las \\(\\pi\\): no adelantar qué sale.<\/p>"}, {"titulo": "Casi nunca hay \\(\\pi_{kl}\\): se estima como si fuera con reemplazo", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>Lohr (2022, ec. 6.24) la recomienda en general. El exceso suele ser pequeño si \\(n/N\\) es pequeño y puede ser apreciable si es grande. Con cientos de UPM, se vuelve despreciable; por eso las encuestas reales declaran sus UPM «con reemplazo» (capítulo 7). Así se estimó el error estándar del sistemático en el módulo 5 (unos 1005). El «Para profundizar» del módulo 7 trae la aproximación de Hájek–Deville (Gutiérrez, 2016, §4.4.3), para diseños exponenciales: también sin \\(\\pi_{kl}\\), pero más fina, porque tiene en cuenta que una unidad con \\(\\pi\\) cerca de 1 casi no aporta varianza: para el diseño de máxima entropía con los estados, la de Hájek da 726 308, frente a la varianza exacta de 723 607; no se expone.<\/p>"}, {"titulo": "Qué estimador usar depende de lo que se sepa del diseño", "seccion": "Estimar la varianza del HT", "k": 1, "notas": "<p>La tabla del material añade, en la última fila, la de Hájek–Deville de su «Para profundizar». El sistemático ni siquiera tiene todas sus \\(\\pi_{kl}\\) positivas: se ve par por par en la pestaña 3 del laboratorio πPT (<code>laboratorio-ppt.html<\/code>). Transición: con tamaño fijo y todo bien estimado, ¿puede el HT seguir siendo un mal estimador?<\/p>"}, {"titulo": "Cuándo el HT se comporta mal", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Minuto 43. Insesgado no quiere decir útil. El módulo 5 lo anticipa: con <code>waterarea<\/code>, el πPT pierde (deff 9) por un solo estado, Alaska, con una \\(\\pi\\) de 0,023 y el 36 % del agua del país. Salió en la sesión 1: recordarlo en una frase.<\/p>"}, {"titulo": "Bajo Poisson, cada unidad aporta \\((1/\\pi_k - 1)\\,y_k^2\\) a la varianza", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Es la varianza de Poisson del módulo 6, la más simple, que deja ver el problema término a término. El título no da la respuesta a propósito: la pregunta llega después de los veinte negocios. El total buscado son unas 50 veces el peso de un elefante: con el mediano se queda casi 50 veces corto, con otro se pasa casi 100 veces. Si \\(\\pi_k = 1\\), el término vale cero.<\/p>"}, {"titulo": "Veinte negocios y un elefante con el área mínima y el 82 % de las ventas", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Es la tienda D del módulo 1 al revés: allí el área anticipaba las ventas; aquí las contradice. El HT oscila entre dos mundos.<\/p>"}, {"titulo": "de la varianza la pone un solo negocio de los veinte", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Dejar la cifra en pantalla y preguntar a cuántos de los otros 19 negocios habría que conocer mejor para arreglar el estimador: a ninguno.<\/p>\n<p><strong>Transición:<\/strong> ¿es culpa de sus ventas, de su probabilidad o de las dos cosas?<\/p>"}, {"titulo": "¿Por qué un solo negocio pone casi toda la varianza?", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p><strong>Uso:<\/strong> un minuto, por escrito, razonando con la fórmula de Poisson; después, revelar. Son tres de las cuatro opciones del material, sin su gráfico: en el material la pregunta se hace sobre el gráfico de aportes con la \\(\\pi\\) del elefante en 0,02. Aquí va antes del gráfico, y la diapositiva siguiente lo muestra moviendo su \\(\\pi\\).<\/p>"}, {"titulo": "Subir la \\(\\pi\\) del elefante hunde la varianza; con \\(\\pi = 1\\), su término vale cero", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Bajar su \\(\\pi\\) a 0,005 multiplica la varianza por 13,8. Cuatro pasos: la curva, el punto de su \\(\\pi\\) por área (1113 millones), el de 0,005 (15 376 millones) y el de 0,5 (78 millones). El material dice «casi 200»: 15 376/78. El eje está en porcentaje para que se lea; el simulador del material lo dibuja en escala logarítmica, aporte por aporte. La curva es la fórmula de la diapositiva con <code>elefante.y<\/code> y <code>piBase<\/code> de <code>cap6_datos.json<\/code>, en una malla densa que pasa por los ocho puntos de <code>elefante.malla<\/code>.<\/p>"}, {"titulo": "El elefante se evita antes, al diseñar, al estimar o después", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Son reglas prácticas del autor, ordenadas por el momento en que se aplican. Lohr (2022, §6.7) cierra así la historia de Basu: con el peso de cada elefante hace tres años, conocido para los 50, el estimador de razón multiplica el peso de la manada de entonces por cuánto cambió el elefante pesado; con él, el estadístico quizá habría conservado su puesto, aun con aquel mal diseño. No salva el ejemplo de los 20 negocios: allí la auxiliar sería la misma área que no anticipa las ventas del elefante.<\/p>"}, {"titulo": "Borrar la observación rara no es una defensa contra el elefante", "seccion": "Cuándo el HT se comporta mal", "k": 2, "notas": "<p>Cierra la advertencia del módulo 8. El mismo problema aparece en ciencia de datos con pesos \\(1/\\psi\\) y \\(\\psi\\) muy pequeñas: lo retoma la última sección.<\/p>"}, {"titulo": "PPT en dos etapas", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>Minuto 58. En el capítulo 5, las escuelas se sorteaban con probabilidades iguales y los pesos quedaban muy desiguales (40,9 a 137,6 en schools). Aquí se arregla sorteando las UPM con PPT.<\/p>"}, {"titulo": "classes: 5 de 15 clases con PPT y 4 estudiantes en cada una", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>\\(M_i\\) y \\(K\\) se escriben como en el capítulo 5. Salieron las clases 1, 4, 9, 10 y 14. Lohr no dice con qué algoritmo las sorteó; con esas \\(\\pi\\) serviría cualquiera de los del módulo 5. Una clase grande tiene más probabilidad de salir y, dentro de ella, cada estudiante tiene menos, en la misma proporción.<\/p>"}, {"titulo": "¿Qué peso tiene un estudiante de la clase de 100? ¿Y de la de 22?", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p><strong>Uso:<\/strong> dos minutos, en papel; después, revelar. Quien termine pronto, que pruebe con la clase 1 (M = 44). Es la cuenta que el módulo 9 hace en general. La diapositiva siguiente lo muestra para las 15 clases del marco y lo contrasta con el sorteo de probabilidades iguales.<\/p>"}, {"titulo": "Con PPT y \\(m\\) fijo, todos los estudiantes pesan lo mismo", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>Dos pasos: primero las barras con probabilidades iguales, \\(w = (N/n)\\,M_i/m = 0{,}75\\,M_i\\), de 11,25 a 75; después la línea de 32,35. Las barras usan las fórmulas del simulador. Contra las clases sorteadas, la razón es 4,5 (la de 100 frente a la de 22). Con un peso común, la media estimada es la media simple de los datos.<\/p>"}, {"titulo": "Cada clase estima el total, y la varianza sale de su dispersión", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>Proyectar. <code>por_clase<\/code> lo arma el primer bloque del módulo, con \\(M_i\\), \\(\\bar{y}_i\\) y \\(\\hat{t}_i = M_i\\,\\bar{y}_i\\) de cada clase; la línea de <code>svydesign<\/code> se partió en dos. Las clases se sortearon sin reemplazo, pero se analizan como si fuera con reemplazo: la dispersión de los \\(z_i\\) entre clases recoge las dos etapas a la vez. Con \\(n/N = 5/15\\), Lohr (2022, ejemplo 6.11) advierte que este ee probablemente sobrestima. La media es 3,45 horas (ee 0,48). Para cerrar, la pregunta 12 del material: ¿por qué pesan todos exactamente 32,35? Es estructura, no suerte, y <code>survey<\/code> usa los pesos tal como llegan (en schools, capítulo 5, siguen dispares).<\/p>"}, {"titulo": "Muchas encuestas grandes en persona sortean sus unidades primarias con PPT", "seccion": "PPT en dos etapas", "k": 3, "notas": "<p>Lo de la encuesta española no se recalcula: es lo que cuenta Lohr, por eso no lleva Dato. Analizar las UPM como si se hubieran sorteado con reemplazo, y estimar la varianza solo con la dispersión entre ellas, es la base de las encuestas complejas: en esa literatura se llama «conglomerado último» (<em>ultimate cluster<\/em>), y el capítulo 7 (módulo 1) lo usa con los totales de las UPM dentro de cada estrato.<\/p>"}, {"titulo": "Importancia y active learning", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Minuto 72. Es el Hansen–Hurwitz de la sesión 1, usado fuera de las encuestas con otro nombre: muestreo por importancia.<\/p>"}, {"titulo": "El PPT con reemplazo es el muestreo por importancia", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Con \\(y \\ge 0\\) y \\(\\psi_i = y_i/t\\), cada extracción da \\(y_i/\\psi_i = t\\): siempre la misma cifra. Es la idea central del módulo 1 llevada al extremo. En la práctica se busca una \\(\\psi\\) parecida a \\(y\\) con una variable barata que se conozca para todas las unidades. La tabla del material tiene una fila más: el total \\(t\\), que en importancia es la suma o la integral de \\(f\\). El bloque de las tres propuestas añade la tercera, \\(\\psi \\propto\\) condados, la propia \\(y\\), con varianza 0; las otras dos son las del criterio de Raj de la sesión 1, con 10 extracciones: una correlación de 0,46 con la población no basta.<\/p>"}, {"titulo": "BigLucy: mezclar la propuesta con algo de uniforme le gana a la propuesta sola", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Abrir el simulador desde el divisor y mover \\(\\alpha\\): en 0, la varianza es 5,1 × 10¹²; en 0,6, 2,9 × 10¹², el mínimo entre 0 y 1; en 1, sube a 4,0 × 10¹²; de 1 a 2 cae a cero, pero ese tramo exige conocer el ingreso. La correlación de los empleados con el ingreso es 0,64, y aun así la propuesta sola mejora poco: una empresa pequeña tiene más ingreso por empleado que una grande. No hay un elefante; la varianza está repartida entre miles de empresas. La parte uniforme hace el papel de ese intercepto. Es la <strong>mezcla defensiva<\/strong> (<em>defensive mixture<\/em>): pone un piso a las \\(\\psi\\) y un techo a los pesos \\(1/\\psi\\), como la inclusión forzosa del módulo 8.<\/p>"}, {"titulo": "Active learning: con pesos \\(1/\\psi\\), la tasa de error sale insesgada", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Sin pesos, la muestra está llena de imágenes difíciles y la tasa sale casi al doble. Con pesos es insesgada y algo más precisa que el MAS. En la práctica, las etiquetas que elige el <em>active learning<\/em> sirven para reentrenar; si con ellas mismas se mide el error, el modelo parece mejor de lo que es. El <em>replay<\/em> priorizado del aprendizaje por refuerzo y la evaluación <em>off-policy<\/em> usan el mismo esquema, y pesos con \\(\\psi\\) muy pequeñas reproducen el elefante.<\/p>"}, {"titulo": "Sobre muestreo por importancia, ¿qué es cierto?", "seccion": "Importancia y active learning", "k": 4, "notas": "<p><strong>Uso:<\/strong> dos minutos, marcar en papel; después, revelar. Es de repaso: cuatro afirmaciones sobre lo visto en esta sección; esperar el desacuerdo en la 2. Son las cuatro opciones del material, en otro orden, y es la última pregunta de su autoevaluación.<\/p>"}, {"titulo": "La condición que no se negocia: \\(\\psi\\) conocida y positiva", "seccion": "Importancia y active learning", "k": 4, "notas": "<p>Es el sesgo de selección del capítulo 1. Ponderar después (capítulo 8) es una reparación aproximada, no una garantía.<\/p>"}, {"titulo": "Cierre del capítulo 6", "seccion": "Cierre del capítulo 6", "k": 5, "notas": "<p>Minuto 85.<\/p>"}, {"titulo": "Lo que te llevas del capítulo: insesgado no basta", "seccion": "Cierre del capítulo 6", "k": 5, "notas": "<p>Volver a la votación del principio. Después, retomar las dos sesiones con la idea central: la varianza es pequeña cuando \\(y_k/\\pi_k\\) cambia poco. El capítulo 7 junta estratos, conglomerados y probabilidades desiguales en las encuestas complejas.<\/p>"}, {"titulo": "Para la próxima semana", "seccion": "Cierre del capítulo 6", "k": 5, "notas": "<p>El ejercicio 3 es el πPT en estado puro, con la variable con la que se construyeron las \\(\\pi\\): anunciarlo sin dar el resultado. El 4 compara las dos varianzas exactas: tampoco adelantar la cifra. Los ejercicios 5 y 6 se pueden hacer a mano; sus soluciones corren solas. El capítulo 7 responde la pregunta que el software hace inevitable: cómo se estima la varianza cuando el diseño es todo eso a la vez y nadie conoce las \\(\\pi_{kl}\\).<\/p>"}], "secciones": [{"titulo": "El diseño de Poisson", "icono": "fa-book-open", "primera": 3, "diapos": [3, 4, 5, 6, 7, 8, 9, 10, 11]}, {"titulo": "Estimar la varianza del HT", "icono": "fa-book-open", "primera": 12, "diapos": [12, 13, 14, 15, 16, 17, 18, 19]}, {"titulo": "Cuándo el HT se comporta mal", "icono": "fa-book-open", "primera": 20, "diapos": [20, 21, 22, 23, 24, 25, 26, 27]}, {"titulo": "PPT en dos etapas", "icono": "fa-book-open", "primera": 28, "diapos": [28, 29, 30, 31, 32, 33]}, {"titulo": "Importancia y active learning", "icono": "fa-book-open", "primera": 34, "diapos": [34, 35, 36, 37, 38, 39]}, {"titulo": "Cierre del capítulo 6", "icono": "fa-award", "primera": 40, "diapos": [40, 41, 42]}], "iconos": {}, "graficas": {}}</script>
 
     <script>
     (() => {
@@ -2151,6 +2267,28 @@ unique(classpps$finalweight)
             });
         };
 
+        /* Lo que queda corto crece. Tres viñetas a 23 px en una lámina de 720
+           dejan media pantalla vacía y un texto que no se lee desde el fondo:
+           si el cuerpo ocupa menos de `LLENO` (el 80 %) de su alto, se agranda de 4 en 4 %
+           hasta ocuparlo, hasta `K_MAX` o hasta que algo desborde (a lo ancho
+           también: un bloque de código no crece más allá de su columna). No
+           crecen las diapositivas con `escala=` o `.denso` (lo pidió la fuente),
+           ni las que no tienen cabecera corriente (idea, gancho, dato), ni
+           `.plena`, que ya reparte su alto. */
+        const K_MAX = 1.24;
+        const LLENO = 0.8;
+        const puedeCrecer = (d) => !d.dataset.k && !d.classList.contains('denso') && !d.classList.contains('plena')
+            && !!d.querySelector(':scope > .marco > .cabecera') && !!d.querySelector(':scope > .marco > .cuerpo');
+        const ocupacion = (d) => {
+            const c = d.querySelector(':scope > .marco > .cuerpo');
+            const hijos = Array.from(c.children).filter((el) => el.offsetHeight > 0);
+            if (!hijos.length) return 1;
+            const caja = c.getBoundingClientRect();
+            const arriba = Math.min(...hijos.map((el) => el.getBoundingClientRect().top));
+            const abajo = Math.max(...hijos.map((el) => el.getBoundingClientRect().bottom));
+            return caja.height > 0 ? (abajo - arriba) / caja.height : 1;
+        };
+
         const ajustar = () => {
             const informe = [];
             diapos.forEach((d, i) => {
@@ -2161,6 +2299,15 @@ unique(classpps$finalweight)
                     k = Math.max(K_MIN, +(k - 0.03).toFixed(3));
                     d.style.setProperty('--k', k);
                 }
+                if (k === 1 && puedeCrecer(d) && !desborda(d)) {
+                    while (k < K_MAX - 1e-6 && ocupacion(d) < LLENO) {
+                        const previo = k;
+                        k = Math.min(K_MAX, +(k + 0.04).toFixed(3));
+                        d.style.setProperty('--k', k);
+                        if (desborda(d)) { k = previo; d.style.setProperty('--k', k); break; }
+                    }
+                }
+                d.dataset.escala = k;
                 const sigue = desborda(d);
                 if (sigue || k < 0.88) informe.push({ n: i + 1, titulo: DATOS.diapos[i].titulo, escala: k, desborda: sigue });
                 if (MODO_REVISION && (sigue || k < 0.88)) {
@@ -2261,6 +2408,15 @@ unique(classpps$finalweight)
             });
             html += `</nav><div class="pie-indice"><p style="margin:0">${CFG.ra || ''}${CFG.horas ? ' · ' + CFG.horas + ' horas' : ''}</p><p style="margin:4px 0 0">${Array.isArray(CFG.stack) ? CFG.stack.join(' · ') : (CFG.stack || '')}</p></div>`;
             ind.innerHTML = html;
+            // Muescas de sección en la barra de progreso (no en la del presentador, que no la muestra)
+            const barra = $('progreso');
+            secciones.forEach((s) => {
+                if (s.primera <= 0 || N < 2) return;
+                const m = document.createElement('span');
+                m.className = 'muesca';
+                m.style.left = `calc(${(s.primera / N) * 100}% - 1px)`;
+                barra.appendChild(m);
+            });
             ind.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-ir]');
                 if (!b) return;
@@ -2311,12 +2467,29 @@ unique(classpps$finalweight)
             escalarPresentador();
         };
 
+        /* Con `duracion:` en la fuente, el presentador ve si va al ritmo: la
+           lámina en la que debería ir a esta hora, repartiendo el tiempo por
+           igual, frente a la que tiene delante. Dos de margen no son retraso. */
+        const DURACION = parseFloat(CFG.duracion) || 0;
+        const pintarRitmo = () => {
+            const el = $('p-ritmo');
+            if (!el || !DURACION) return;
+            const min = (Date.now() - t0) / 60000;
+            const prevista = Math.min(N, Math.max(1, Math.round((min / DURACION) * N)));
+            const dif = (actual + 1) - prevista;
+            el.textContent = min > DURACION ? `tiempo cumplido (${DURACION} min)`
+                : Math.abs(dif) <= 2 ? `al ritmo · ${DURACION} min`
+                : dif > 0 ? `${dif} láminas por delante` : `${-dif} láminas por detrás`;
+            el.className = 'ritmo' + (min > DURACION || dif < -2 ? ' atras' : '');
+        };
+
         if (MODO_PRESENTADOR) {
             document.body.classList.add('presentador');
             setInterval(() => {
                 const s = Math.floor((Date.now() - t0) / 1000);
                 $('p-cronometro').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
                 $('p-hora').textContent = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+                pintarRitmo();
             }, 1000);
             mazo.style.boxShadow = 'none';
             mazo.style.borderRadius = '10px';

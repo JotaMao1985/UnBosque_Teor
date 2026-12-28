@@ -43,7 +43,7 @@ T = pre["tiendas"]
 guarda("m1_tiendas.json", {
     "tipo": "animado", "titulo": "La estimación del total según qué tienda salga", **LIENZO,
     "x": {"categorias": [f"tienda {n}" for n in T["nombres"]]},
-    "y": {"titulo": "estimación (miles de USD)", "min": 0, "max": 1050,   # 1050: el rótulo «980» cabe
+    "y": {"titulo": "estimación (en miles)", "min": 0, "max": 1050,   # 1050: el rótulo «980» cabe
           "marcas": [0, 250, 500, 750, 1000]},
     "base": [{"tipo": "referencia", "y": T["total"]},
              {"tipo": "texto", "x": -0.42, "y": 330, "texto": f"total verdadero: t = {T['total']}",
