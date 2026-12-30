@@ -10825,7 +10825,7 @@ Javier, el 28 dic: «Comprueba si las diapositivas siguen coincidiendo con los c
 - Cap. 5, M11: «ambos son insesgados», pero el de los 6 estados es una razón y se desvía cerca de un 1 %; «π condicionales en cero» es inexacto.
 - Cap. 6, M5: «no la manera de sortear las π» choca con el efecto del orden de la lista; con Brewer y Sunter «todas las π_kl son positivas» no vale en el ejemplo de las tiendas, con D forzosa.
 
-### T7.174 — Los errores que señalaron las diapositivas, corregidos en los capítulos 3, 4, 5 y 6 (hecha, sin publicar, 2026-12-28)
+### T7.174 — Los errores que señalaron las diapositivas, corregidos en los capítulos 3, 4, 5 y 6 (hecha y publicada, 2026-12-28 y 29)
 
 Javier, el 28 dic: «Sí, empieza» (propuesta, `PLAN_Correcciones_Cap4_5_6.md`, fuera de git) y «Sí, aplícalas» (las 16 y los enlaces).
 
@@ -10848,3 +10848,5 @@ Javier, el 28 dic: «Sí, empieza» (propuesta, `PLAN_Correcciones_Cap4_5_6.md`,
 **Sin tocar.** El preparcial del corte 2 (cap. 4, M14) sigue hablando de «30 casos esperados por celda» y se lo atribuye al módulo 10, que dice «de la muestra».
 
 **Ojo.** `verifica_bloques.py` y `verifica_publicado.py` usan una carpeta temporal fija: dos copias a la vez se pisan y dan discrepancias falsas.
+
+**Publicado.** Commit cad2361. `main` `54f6c21..cad2361`, el 28 dic, y `gh-pages` `0997fb4..d0aa21f`, el 29 dic. Los 19 archivos cambiados en vivo son idénticos a los del repo.
