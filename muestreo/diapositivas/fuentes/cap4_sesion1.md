@@ -472,7 +472,7 @@ La menor varianza del **agregado**: más muestra donde hay más unidades y más 
 :::
 
 ???
-Definición «Las tres asignaciones» del módulo 4. Ojo: el capítulo dice que la igual «reparte precisión por igual», pero reparte **tamaño**: con 75 por región, el error estándar de la media del Oeste es mucho mayor que el del Nordeste, porque su desviación es diez veces mayor. Un aparte: si lo que se pide es una precisión dada **dentro de cada** estrato (el Servicio Postal de EE. UU. pedía ±3 puntos porcentuales en cada área; Lohr, 2022, ejemplo 3.11), la cuenta es la del tamaño de muestra del capítulo 2 aplicada a cada estrato. Puede coincidir con la igual, pero responde a otra pregunta.
+Definición «Las tres asignaciones» del módulo 4. Ojo: la igual reparte **tamaño**, no precisión: con 75 por región, el error estándar de la media del Oeste es mucho mayor que el del Nordeste, porque su desviación es diez veces mayor. Un aparte: si lo que se pide es una precisión dada **dentro de cada** estrato (el Servicio Postal de EE. UU. pedía ±3 puntos porcentuales en cada área; Lohr, 2022, ejemplo 3.11), la cuenta es la del tamaño de muestra del capítulo 2 aplicada a cada estrato. Puede coincidir con la igual, pero responde a otra pregunta.
 
 **Transición:** ¿de dónde sale la de Neyman? De minimizar la varianza.
 
@@ -635,7 +635,7 @@ Que el Oeste cueste el triple divide su muestra, **en relación con la de los de
 :::
 
 ???
-Fórmula del módulo 5 («Asignación óptima con costos desiguales»): la misma cuenta de Lagrange con la restricción nueva. Con el presupuesto fijo, la muestra **absoluta** del Oeste cae algo más que \(\sqrt 3\): con los costos del módulo y \(C = 3\,000\), pasar \(c_W\) de 18 a 54 la baja de 73,4 a 32,0 (factor 2,29), mientras que su cociente con el Norte-Centro cae exactamente \(\sqrt 3\) (cálculo de verificación con R; el capítulo y su autoevaluación lo dicen sin ese matiz). Advertencia del módulo: el óptimo puede pedir \(n_h > N_h\) o \(n_h < 2\); se truncan esos estratos y se reoptimiza el resto.
+Fórmula del módulo 5 («Asignación óptima con costos desiguales»): la misma cuenta de Lagrange con la restricción nueva. Con el presupuesto fijo, la muestra **absoluta** del Oeste cae algo más que \(\sqrt 3\): con los costos del módulo y \(C = 3\,000\), pasar \(c_W\) de 18 a 54 la baja de 73,4 a 32,0 (factor 2,29), mientras que su cociente con el Norte-Centro cae exactamente \(\sqrt 3\) (cálculo de verificación con R). Advertencia del módulo: el óptimo puede pedir \(n_h > N_h\) o \(n_h < 2\); se truncan esos estratos y se reoptimiza el resto.
 
 **Transición:** con números del módulo: un presupuesto de 3 000.
 
@@ -792,4 +792,4 @@ Antes de la sesión 2, las tres preguntas de la autoevaluación que no hicimos e
 
 Las soluciones están en el módulo 13, con el código real del capítulo: pedir que las intenten antes de abrir la pista. Las otras cinco preguntas de la autoevaluación de los módulos 1 a 5 ya se hicieron en clase.
 
-**Aviso para el docente:** en la pregunta del módulo 4 de la autoevaluación, la opción «Calcular la Neyman de farms92 y quedarse con ella» está marcada como falsa, y con estos datos es la mejor en las dos variables (deff 0,6305 en `acres92` y 0,8992 en `farms92`). Es un error del capítulo, pendiente de corregir: avisarlo al asignar la tarea.
+En la pregunta del módulo 4, la retroalimentación menciona una cuarta salida: medir también la Neyman de `farms92`, que con estos datos resulta buena en las dos variables (deff 0,6305 en `acres92` y 0,8992 en `farms92`). No se sabe de antemano: hay que medirlo.

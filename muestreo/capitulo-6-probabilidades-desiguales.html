@@ -4031,7 +4031,7 @@ library(sampling)             # inclusionprobabilities() y los algoritmos PPT
 options(scipen = 8)           # cifras grandes sin notacion cientifica
 tiendas &lt;- data.frame(tienda = c("A", "B", "C", "D"),
                       m2 = c(100, 200, 300, 1000),
-                      ventas = c(11, 20, 24, 245))   # miles de USD
+                      ventas = c(11, 20, 24, 245))   # en miles
 t_total &lt;- sum(tiendas$ventas)
 tiendas$psi &lt;- tiendas$m2 / sum(tiendas$m2)          # psi_i prop. al tamano
 tiendas
@@ -5068,8 +5068,8 @@ c(ee_aprox_WR = sqrt(var(z) / sum(nf)))
         830 de las 1225 parejas tienen $\pi_{kl} = 0$ (828 con la lista ordenada por población), y sin
         $\pi_{kl} > 0$ no hay forma insesgada de estimar la varianza (módulo 7).
         <span data-afirma="c6-m5-02"><cite class="cita" data-ref="gutierrez2016estrategias" data-loc="§4.4" data-modo="narrativa"><a class="cita-enlace" href="#pie-gutierrez2016estrategias" title="Gutiérrez, H. A. (2016). Estrategias de muestreo: diseño de encuestas y estimación de parámetros (2.ª ed.). Ediciones de la U. https://psirusteam.github.io/EstrategiasDeMuestreo/">Gutiérrez (2016, §4.4)</a></cite> presenta varios algoritmos πPT de tamaño fijo, entre ellos el de
-        Brewer, el de Sunter y la escisión.</span> Los dos primeros son los más sencillos, y con los dos todas las
-        $\pi_{kl}$ son positivas.</p>
+        Brewer, el de Sunter y la escisión.</span> Los dos primeros son los más sencillos y, con los 50 estados que se
+        sortean, los dos dejan todas las $\pi_{kl}$ positivas.</p>
 
       <div class="definition">
         <h4>Algoritmo: Brewer, para $n = 2$</h4>
@@ -5107,7 +5107,9 @@ c(ee_aprox_WR = sqrt(var(z) / sum(nf)))
       </ul>
 
       <p>Cada muestra sale con la probabilidad pedida: {C, D} con 1/2; {B, D} con
-        $\tfrac12 \times \tfrac23 = \tfrac13$; y {A, D} con $\tfrac12 \times \tfrac13 = \tfrac16$.</p>
+        $\tfrac12 \times \tfrac23 = \tfrac13$; y {A, D} con $\tfrac12 \times \tfrac13 = \tfrac16$.
+        Aquí A, B y C nunca coinciden, porque D ocupa siempre uno de los dos cupos: eso lo impone el diseño, no el
+        algoritmo.</p>
 
       <p>Recorrer la lista con umbrales tiene un límite. Si hacia el final de una lista larga un umbral pasa de 1,
         la unidad entra con seguridad, y las $\pi$ de las unidades más pequeñas se apartan un poco de las pedidas.
@@ -5355,8 +5357,8 @@ signif(raj(statepps$waterarea), 4)
         chicos, medianos y grandes, como un estratificado implícito (capítulo 2, módulo 9).</p>
 
       <p><strong>Cambiar de algoritmo no lo arregla.</strong> Brewer, con 715 020, también pierde frente a los
-        456 975 del MAS sin reemplazo. Lo que decide es si $y$ es casi proporcional a $x$, no la manera de sortear
-        las $\pi$.</p>
+        456 975 del MAS sin reemplazo. Lo que más pesa es si $y$ es casi proporcional a $x$: si no lo es, pasar a
+        otro algoritmo no basta. Ordenar la lista sí ayudó, porque estratifica.</p>
 
       <p><strong>Un estado puede arruinarlo todo.</strong> Con <code>waterarea</code> el deff es 9 en cualquier
         orden, por un solo estado: Alaska, con poca población y mucha agua. El módulo 8 explica el mecanismo.</p>
@@ -7260,10 +7262,23 @@ print(f"total con la razon = {8182 * t_ht6 / (xs / ps).sum():.0f}")
     const moduleNav = document.getElementById('module-nav');
     const scrollToTopBtn = document.getElementById('scrollToTopBtn');
 
+    // Un enlace puede llevar a un módulo: «capitulo-N.html#modulo-4», como los
+    // «Leer en el material» de las diapositivas. Devuelve 0 si la dirección no
+    // nombra un módulo que exista; las demás anclas (#pie-…) no casan.
+    function moduloDeLaDireccion() {
+      const m = /^#modulo-(\d+)$/.exec(window.location.hash);
+      return m && document.getElementById(`module-${Number(m[1])}`) ? Number(m[1]) : 0;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderNavigation();
-      loadModule(1);
+      loadModule(moduloDeLaDireccion() || 1);
       setupEventListeners();
+    });
+
+    window.addEventListener('hashchange', () => {
+      const id = moduloDeLaDireccion();
+      if (id) loadModule(id);
     });
 
     // ================================================================

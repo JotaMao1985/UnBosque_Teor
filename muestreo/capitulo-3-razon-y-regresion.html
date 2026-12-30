@@ -6375,8 +6375,8 @@ print(pd.DataFrame({
           cuantil estimado. Fíjate en que la escalera verde va <strong>por debajo</strong> de la gris en casi todo el
           rango: el grueso de esta muestra salió algo más arriba de la cuenta, y por eso sus cuantiles sobrestiman.
           Y sin embargo su <strong>media</strong> se queda por debajo de la real, como se vio en el módulo 2: a la
-          muestra no le tocó ninguno de los condados más grandes del país, que pesan mucho en la media y nada en la
-          mediana. Sobrestimar la una y subestimar la otra a la vez no es una contradicción; es la razón de que
+          muestra solo le tocó uno de los 31 condados más grandes del país, cuando se esperaban unos tres; esos
+          condados pesan mucho en la media y nada en la mediana. Sobrestimar la una y subestimar la otra a la vez no es una contradicción; es la razón de que
           existan las dos.</p>
         <div class="simulador-controles"></div>
         <div class="grafico-wrapper" style="height:280px;">
@@ -7064,10 +7064,23 @@ round(c(B_razon = mean(deadtrees$field) / mean(deadtrees$photo),
     const moduleNav = document.getElementById('module-nav');
     const scrollToTopBtn = document.getElementById('scrollToTopBtn');
 
+    // Un enlace puede llevar a un módulo: «capitulo-N.html#modulo-4», como los
+    // «Leer en el material» de las diapositivas. Devuelve 0 si la dirección no
+    // nombra un módulo que exista; las demás anclas (#pie-…) no casan.
+    function moduloDeLaDireccion() {
+      const m = /^#modulo-(\d+)$/.exec(window.location.hash);
+      return m && document.getElementById(`module-${Number(m[1])}`) ? Number(m[1]) : 0;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderNavigation();
-      loadModule(1);
+      loadModule(moduloDeLaDireccion() || 1);
       setupEventListeners();
+    });
+
+    window.addEventListener('hashchange', () => {
+      const id = moduloDeLaDireccion();
+      if (id) loadModule(id);
     });
 
     // ================================================================

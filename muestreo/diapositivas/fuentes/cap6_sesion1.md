@@ -458,7 +458,7 @@ Proyectar. `inclusionprobabilities` calcula \(n\,x_k/t_x\), trunca en 1 y repart
 :::
 
 - <mark>Dato</mark> con la lista alfabética, 830 de las 1225 parejas de estados no forzosos nunca salen juntas: su probabilidad conjunta \(\pi_{kl}\) es 0
-- Brewer y Sunter, los otros dos algoritmos del módulo, dejan todas las \(\pi_{kl} > 0\)
+- Con esos estados, Brewer y Sunter, los otros dos algoritmos del módulo, dejan todas las \(\pi_{kl} > 0\)
 
 <small>Fuente: cap. 6, módulo 5 (algoritmos y bloque «El mismo piPT con distintos algoritmos»); para Brewer y Sunter, Gutiérrez (2016, §4.4).</small>
 
@@ -538,7 +538,7 @@ La correlación de `waterarea` con la población es 0,045 (la de `counties`, 0,4
 
 ## Correlación no es proporcionalidad {.idea etiqueta="Idea clave · lectura del material"}
 
-Lo que decide si el πPT gana es que \(y\) sea casi proporcional a \(x\). Si no lo es, no basta con que estén correlacionadas ni con cambiar de algoritmo; ordenar la lista ayuda, porque estratifica.
+Lo que más pesa para que el πPT gane es que \(y\) sea casi proporcional a \(x\). Si no lo es, no basta con que estén correlacionadas ni con cambiar de algoritmo; ordenar la lista ayuda, porque estratifica.
 
 ???
 El material lo dice en «Diez mil réplicas lo confirman» (módulo 5): «Cambiar de algoritmo no lo arregla». Retomar la idea central: proporcional significa que los cocientes \(y_k/\pi_k\) cambian poco.
